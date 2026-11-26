@@ -20,7 +20,8 @@ def is_clean(fault):
 
 def main():
     folder = Path(sys.argv[1])
-    records = sorted((json.loads(p.read_text(encoding="utf-8")) for p in folder.glob("w*.json")),
+    records = sorted((r for r in (json.loads(p.read_text(encoding="utf-8")) for p in folder.glob("w*.json"))
+                      if not r.get("is_confirmation")),  # confirmations are reported inside their window
                      key=lambda r: r.get("slot", 0))
     rows, by_fault = [], defaultdict(lambda: {"windows": 0, "flagged": 0, "checks": defaultdict(int)})
     clean = flagged_clean = faulty = caught = 0

@@ -75,6 +75,7 @@ def run_window(settings, fault_name="none", n=400, seed=1, conversion_rate=0.2, 
         "failed": outcome["failed"],
         "checks": outcome["checks"],
         "thresholds": settings.thresholds,
+        "is_confirmation": confirming,
     }
     if not confirming and needs_confirmation(outcome["failed"], settings.thresholds):
         # A statistics-only failure on its own is often chance. Run one fresh window through the
