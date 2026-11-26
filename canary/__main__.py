@@ -1,5 +1,6 @@
 """Command line: python -m canary <command>
 
+  init     prepare an existing Flagsmith project (trust flag, warehouse check)
   window   run one A/A window, verify it, update the trust flag
   watch    run windows forever (the permanent canary)
   matrix   run a schedule of windows (clean and faulty) and store every record
@@ -29,14 +30,53 @@ def cmd_window(args):
 
 
 def cmd_watch(args):
+    from .flagsmith_api import Admin
     from .window import run_window
     settings = load_settings()
     seed = args.seed
     while True:
-        record = run_window(settings, n=args.n, seed=seed)
-        print(f"verdict: {record['verdict']} {record['failed'] or ''}", flush=True)
+        try:
+            record = run_window(settings, n=args.n, seed=seed)
+            print(f"verdict: {record['verdict']} {record['failed'] or ''}", flush=True)
+        except Exception as error:  # keep watching; a window that can't finish is a red result
+            print(f"window failed: {error.__class__.__name__}: {str(error)[:200]}", flush=True)
+            try:
+                trust.publish(Admin(settings.api, api_key=settings.admin_key), settings, "NO_DATA",
+                              f"error-{int(time.time())}", {"failed": ["window_error"], "error": str(error)[:200]})
+            except Exception:
+                pass  # Flagsmith unreachable: the verdict goes stale and the gate closes on its own
         seed += 1
         time.sleep(args.every * 60)
+
+
+def cmd_init(_args):
+    """Prepare an existing Flagsmith project: trust flag present, warehouse connected."""
+    from .flagsmith_api import Admin, find_feature
+    settings = load_settings()
+    admin = Admin(settings.api, api_key=settings.admin_key)
+    feature = find_feature(admin, settings.project_id, settings.trust_feature)
+    if feature:
+        print(f"trust flag {settings.trust_feature!r} exists")
+    else:
+        admin.post(f"/projects/{settings.project_id}/features/", {
+            "name": settings.trust_feature, "default_enabled": False,
+            "initial_value": json.dumps({"verdict": "NO_DATA"}),
+            "description": "Written by aa-canary. Enabled only while the experiment pipeline passes its A/A checks.",
+        })
+        print(f"created trust flag {settings.trust_feature!r} (off until the first TRUSTED window)")
+    connections = admin.call("GET", f"/environments/{settings.environment_key}/warehouse-connections/",
+                             allow=(404, 405)) or []
+    if isinstance(connections, list) and connections:
+        c = connections[0]
+        print(f"warehouse: {c.get('warehouse_type')} ({c.get('status')}), "
+              f"{c.get('total_events_received')} events received")
+    else:
+        print("no warehouse connection: Experimentation needs one. On self-hosted, POST "
+              '{"warehouse_type": "postgres", "config": {"source": "flagsmith_database"}} to '
+              "/api/v1/environments/<key>/warehouse-connections/")
+        return 1
+    print("ready: run `python -m canary window`, then `python -m canary watch --every 15`")
+    return 0
 
 
 def cmd_matrix(args):
@@ -128,6 +168,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(prog="canary", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
+    p = sub.add_parser("init")
+    p.set_defaults(func=cmd_init)
     p = sub.add_parser("window")
     p.add_argument("--fault", default="none", choices=sorted(FAULTS))
     p.add_argument("--n", type=int, default=400)

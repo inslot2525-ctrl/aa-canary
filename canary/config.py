@@ -10,7 +10,9 @@ import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+_REPO = Path(__file__).resolve().parent.parent
+# Running from a clone uses the repo folder; an installed copy (pip install) uses the working directory.
+ROOT = _REPO if (_REPO / "compose.yaml").exists() else Path.cwd()
 LOCAL_ENV = ROOT / ".env.local"
 THRESHOLDS_FILE = ROOT / "experiment" / "thresholds.json"
 RESULTS = ROOT / "results"

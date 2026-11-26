@@ -191,18 +191,38 @@ environment's client-side key, never an admin key.
 
 ### Use it on your own Flagsmith
 
-Set `CANARY_FLAGSMITH_URL`, `CANARY_ADMIN_KEY` (organisation API key),
-`CANARY_PROJECT_ID` and `CANARY_ENVIRONMENT_KEY`. Create a boolean flag named
-`canary_pipeline_trusted`, then run `python -m canary watch --every 15`. Gate
-your rollouts with `python -m canary ship --experiment <id> --winner <variant>`,
-or read the flag yourself and treat off, missing or stale as "do not ship".
+```bash
+pip install git+https://github.com/inslot2525-ctrl/aa-canary
+export CANARY_FLAGSMITH_URL=https://flagsmith.example.com
+export CANARY_ADMIN_KEY=...            # organisation API key (keep it in a secret store)
+export CANARY_PROJECT_ID=12
+export CANARY_ENVIRONMENT_KEY=...      # the environment your experiments run in
+canary init                            # creates the trust flag, checks the warehouse connection
+canary window                          # one A/A window
+canary watch --every 15                # the permanent canary
+```
+
+Gate rollouts with `canary ship --experiment <id> --winner <variant>`, the
+GitHub Action below, or by reading the `canary_pipeline_trusted` flag yourself:
+treat off, missing or stale as "do not ship".
 
 ## How the evaluation was protected
 
-Thresholds are tuned on the dev faults in `canary/faults.py` only. Om wrote a
-holdout schedule of clean and faulty windows with parameters the builder never
-saw, and committed only its hash before the lock. Verdicts stayed hidden until
-the full run finished. See `experiment/PREREGISTRATION.md`.
+**Status: the holdout has not run yet. This section is filled in from
+`results/holdout/` once it has.**
+
+The protocol, fixed in `experiment/PREREGISTRATION.md`:
+
+- Thresholds may be tuned only on the dev faults (`canary/faults.py`). They
+  weren't tuned at all: every dev run used the defaults.
+- One team member who didn't build the verifier writes a holdout schedule of
+  clean and faulty windows, with fault parameters the builder never sees.
+  Only its SHA-256 is committed (`experiment/holdout.sha256`) before the lock.
+- The thresholds and code are frozen at the `prereg-lock` tag. `canary matrix
+  --sealed` refuses to run a schedule that doesn't match the committed hash,
+  and records the schedule hash and code commit with the results.
+- Verdicts stay hidden until every window has run. Then the schedule is
+  published, and every miss and false alarm is reported.
 
 ## Limits
 
