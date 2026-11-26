@@ -41,3 +41,11 @@ canary: canary verdict TRUSTED (0 min old, window w20261126165540)
 experiment 5: declared {'treatment': 50.0, 'control': 50.0}, counted {'control': 476, 'treatment': 374}, our SRM p=0.0004677582918104789, Flagsmith SRM p=None
 REFUSED: experiment 5 failed: sample_ratio
 exit=2
+## 8. real ship (not a dry run): keep control for experiment 12, since the button had no effect
+canary: canary verdict TRUSTED (1 min old, window w20261126165540)
+experiment 12: declared {'treatment': 50.0, 'control': 50.0}, counted {'control': 504, 'treatment': 496}, our SRM p=0.8002819583293617, Flagsmith SRM p=None
+paused (paused). Pause does not stop serving, so stop new sessions before this step.
+rollout set: control at 100%
+20/20 new identities get the winner
+experiment ended (completed). Shipped 'control'.
+exit=0
