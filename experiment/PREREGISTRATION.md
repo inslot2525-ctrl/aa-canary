@@ -36,8 +36,13 @@ reconciliation, which should never fire on a clean pipeline).
 ## What we will report whatever happens
 
 - Every window, including misses and false alarms.
-- Faults the canary is not designed to see (fill in, e.g. a bug that loses
-  identities and their conversions equally in both arms *and* in our ledger).
+- Faults the canary is not designed to see (drafted by the builder from the design; Om: edit or add):
+  - loss below the tolerance (2% of exposures or conversions per arm), by design;
+  - loss that happens before the app writes its ledger (the app never calls the SDK), because the ledger
+    and Flagsmith then agree;
+  - faults in parts of the pipeline the canary's traffic doesn't use: other SDKs, other apps, other event
+    names, client-side code;
+  - problems with real users' behaviour (bots, novelty effects), since the canary's traffic is synthetic.
 - Flagsmith's own `srm_p_value` next to ours for every window.
 
 ## Decisions Om must make before the lock
@@ -50,7 +55,8 @@ reconciliation, which should never fire on a clean pipeline).
    turns red only if that also fails.
    Pick one **before** the holdout and write it here. If (b), the code change
    lands before `prereg-lock`.
-2. Holdout size and the mix of clean and faulty windows.
+2. Holdout size and the mix of clean and faulty windows (suggested: 12-16 windows, about a third clean).
+3. What counts as a detection: any verdict other than TRUSTED (UNTRUSTED or NO_DATA). Suggested as written.
 
 ## Deviations
 
