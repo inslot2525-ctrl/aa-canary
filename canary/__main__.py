@@ -82,9 +82,28 @@ def cmd_matrix(args):
 def cmd_verify(args):
     from .ship import gate
     settings = load_settings()
-    allowed, reasons, details = gate(settings, args.experiment)
-    print(json.dumps({"experiment_checks": details["own"]["checks"]}, indent=2, default=str))
-    print("ALLOWED" if allowed else "BLOCKED: " + "; ".join(reasons))
+    allowed, reasons, details = gate(settings, args.experiment, log=(lambda *_: None))
+    if args.json:
+        print(json.dumps({"allowed": allowed, "reasons": reasons, "experiment_checks": details["own"]["checks"]},
+                         indent=2, default=str))
+        return 0 if allowed else 2
+    own = details["own"]
+    by_name = {c["check"]: c for c in own["checks"]}
+    sample = by_name["sample_ratio"]["detail"]
+    data = by_name["results_available"]["detail"]
+    print(f"Experiment {args.experiment}: {details['experiment'].get('name')}")
+    chances = {arm: v.get("chance_to_win") for arm, v in (details.get("inference") or {}).items() if isinstance(v, dict)}
+    if chances:
+        print("  Flagsmith says: " + ", ".join(f"{arm} {c:.1%} chance to win" for arm, c in chances.items() if c is not None)
+              + f"; conversions counted {details.get('conversions')}")
+    print(f"  {'PASS' if by_name['results_available']['ok'] else 'FAIL'}  results computed "
+          f"({data['identities_counted']} identities, as of {data['as_of']})")
+    p_value = sample["p_value"]
+    print(f"  {'PASS' if by_name['sample_ratio']['ok'] else 'FAIL'}  split {sample['counted']} vs declared "
+          f"{sample['declared_split']}: p = {'n/a' if p_value is None else f'{p_value:.3g}'} "
+          f"(Flagsmith's own value: {sample['flagsmith_srm_p_value']})")
+    print("  Experiment checks: " + ("all pass" if own["verdict"] == "TRUSTED" else "FAILED: " + ", ".join(own["failed"])))
+    print("Gate: " + ("ALLOWED" if allowed else "BLOCKED: " + "; ".join(reasons)))
     return 0 if allowed else 2
 
 
@@ -129,6 +148,7 @@ def main(argv=None):
     p.set_defaults(func=cmd_matrix)
     p = sub.add_parser("verify")
     p.add_argument("--experiment", type=int, required=True)
+    p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_verify)
     p = sub.add_parser("status")
     p.set_defaults(func=cmd_status)

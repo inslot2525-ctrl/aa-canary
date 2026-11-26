@@ -51,7 +51,8 @@ def gate(settings, experiment_id, log=print):
     if trust.tainted_by_red_canary(experiment.get("started_at"), document):
         reasons.append(f"experiment {experiment_id} started {experiment.get('started_at')} and was collecting data "
                        f"while the canary was red (last red {document.get('last_untrusted_at')}); rerun it")
-    return not reasons, reasons, {"experiment": experiment, "canary": document, "own": own}
+    return not reasons, reasons, {"experiment": experiment, "canary": document, "own": own,
+                                  "inference": inference, "conversions": conversions}
 
 
 def ship(settings, experiment_id, winner, dry_run=False, log=print):
