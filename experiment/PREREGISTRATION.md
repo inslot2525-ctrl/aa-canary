@@ -47,14 +47,13 @@ reconciliation, which should never fire on a clean pipeline).
 
 ## Decisions Om must make before the lock
 
-1. **SRM-only failures.** In the dev clean run, one clean window was flagged
-   only by the sample-ratio check: Flagsmith served 235/165 against a declared
-   50/50 (p = 0.00047), with every sent identity counted. Options:
-   (a) keep as is: any failed check turns the canary red;
-   (b) an SRM-only failure triggers one confirmation window, and the canary
-   turns red only if that also fails.
-   Pick one **before** the holdout and write it here. If (b), the code change
-   lands before `prereg-lock`.
+1. **Statistics-only failures.** In the dev run of 20 clean windows (`results/dev-clean-20/`), 2 were
+   flagged by statistical checks alone: one by the sample-ratio check (235/165 against 50/50, p = 0.00047)
+   and one by the A/A check (chance to win 0.0028). Reconciliation never fired on a clean window. Options:
+   (a) `"confirm_statistical_failures": false`: any failed check turns the canary red;
+   (b) `"confirm_statistical_failures": true`: a window that fails only `sample_ratio` and/or
+   `aa_no_winner` is confirmed with one more window, and the canary turns red only if that one fails too.
+   Both are implemented. Set the value in `thresholds.json` and write the reason here, **before** the holdout.
 2. Holdout size and the mix of clean and faulty windows (suggested: 12-16 windows, about a third clean).
 3. What counts as a detection: any verdict other than TRUSTED (UNTRUSTED or NO_DATA). Suggested as written.
 
