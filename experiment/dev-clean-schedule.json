@@ -1,0 +1,86 @@
+{
+ "_note": "Dev: 20 clean windows to measure the false-alarm rate. No thresholds are tuned on these.",
+ "n": 400,
+ "windows": [
+  {
+   "fault": "none",
+   "seed": 101
+  },
+  {
+   "fault": "none",
+   "seed": 102
+  },
+  {
+   "fault": "none",
+   "seed": 103
+  },
+  {
+   "fault": "none",
+   "seed": 104
+  },
+  {
+   "fault": "none",
+   "seed": 105
+  },
+  {
+   "fault": "none",
+   "seed": 106
+  },
+  {
+   "fault": "none",
+   "seed": 107
+  },
+  {
+   "fault": "none",
+   "seed": 108
+  },
+  {
+   "fault": "none",
+   "seed": 109
+  },
+  {
+   "fault": "none",
+   "seed": 110
+  },
+  {
+   "fault": "none",
+   "seed": 111
+  },
+  {
+   "fault": "none",
+   "seed": 112
+  },
+  {
+   "fault": "none",
+   "seed": 113
+  },
+  {
+   "fault": "none",
+   "seed": 114
+  },
+  {
+   "fault": "none",
+   "seed": 115
+  },
+  {
+   "fault": "none",
+   "seed": 116
+  },
+  {
+   "fault": "none",
+   "seed": 117
+  },
+  {
+   "fault": "none",
+   "seed": 118
+  },
+  {
+   "fault": "none",
+   "seed": 119
+  },
+  {
+   "fault": "none",
+   "seed": 120
+  }
+ ]
+}

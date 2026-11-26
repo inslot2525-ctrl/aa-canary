@@ -1,0 +1,49 @@
+{
+  "run": "demo1126164511",
+  "fault": "none",
+  "true_rates": {
+    "control": 0.1,
+    "treatment": 0.1
+  },
+  "experiment": {
+    "experiment_id": 12,
+    "feature_id": 13,
+    "option_id": 12,
+    "metric_id": 12,
+    "flag": "checkout_button_1126164511",
+    "event": "checkout_completed_1126164511"
+  },
+  "sent": {
+    "identities": 1000,
+    "exposures": {
+      "treatment": 496,
+      "control": 504
+    },
+    "conversions": {
+      "control": 51,
+      "treatment": 47
+    },
+    "not_in_experiment": 0,
+    "sdk_dropped_events": 0,
+    "seconds": 67.9
+  },
+  "counted": {
+    "exposures": {
+      "control": 504,
+      "treatment": 496
+    },
+    "conversions": {
+      "control": 51,
+      "treatment": 47
+    }
+  },
+  "flagsmith_inference": {
+    "treatment": {
+      "lift": -0.06356736242884252,
+      "ci_low": -0.41640883654993716,
+      "ci_high": 0.2892741116922521,
+      "chance_to_win": 0.3620052317264254
+    }
+  },
+  "flagsmith_srm_p_value": null
+}

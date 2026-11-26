@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>aa-canary results</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--ok:#1f7a4d;--bad:#b3261e;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#151513;--fg:#ecebe6;--muted:#a3a29c;--line:#33322e;--ok:#5cc28d;--bad:#ff8a80;--card:#1d1d1a}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:28px;margin:0 0 8px} h2{font-size:20px;margin:40px 0 8px} h3{margin:0 0 8px;font-size:16px}
+.lede{color:var(--muted);margin:0 0 16px}
+.scroll{overflow-x:auto} table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600} .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{font-weight:700;font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid currentColor}
+.ok{color:var(--ok)} .bad{color:var(--bad)} .null{color:var(--bad);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card p{margin:4px 0} .big{font-size:36px;font-weight:700}
+footer{margin-top:48px;color:var(--muted);font-size:14px}
+</style></head><body><main>
+<h1>aa-canary results</h1>
+<p class="lede">Every number on this page is read from <code>results/</code> in the repository. All traffic is
+synthetic and labelled. A TRUSTED verdict means no fault was detected in the tested paths.</p>
+
+<section>
+  <h2>Demo Shop: a fake win</h2>
+  <p class="lede">A product experiment with no real effect, run once through a pipeline that loses some
+  treatment exposures and once through a clean one.</p>
+  <div class="cards">
+  <div class="card">
+    <h3>Broken pipeline <small>(nonconverter_loss)</small></h3>
+    <p>True conversion rates: control 0.1 / treatment 0.1. The button does nothing.</p>
+    <p>Sent: control 476 / treatment 524. Counted: control 476 / treatment 374.</p>
+    <p class="big">97.0%</p>
+    <p>Flagsmith's chance that treatment wins. Flagsmith SRM p: <span class="null">null</span></p>
+  </div>
+  <div class="card">
+    <h3>Clean pipeline <small>(none)</small></h3>
+    <p>True conversion rates: control 0.1 / treatment 0.1. The button does nothing.</p>
+    <p>Sent: control 504 / treatment 496. Counted: control 504 / treatment 496.</p>
+    <p class="big">36.2%</p>
+    <p>Flagsmith's chance that treatment wins. Flagsmith SRM p: <span class="null">null</span></p>
+  </div></div>
+</section>
+<section>
+  <h2>Dev run: dev-sweep-1</h2>
+  <p class="lede">Faulty windows flagged: <b>7/7</b>.
+  Clean windows flagged (false alarms): <b>0/2</b>.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Fault</th><th>Sent exposures</th><th>Counted by Flagsmith</th><th>Our SRM p</th>
+    <th>Flagsmith SRM p</th><th>Chance to win (A/A)</th><th>Verdict</th><th>Failed checks</th></tr></thead>
+    <tbody><tr><td>none</td><td class='num'>control 203 / treatment 197</td><td class='num'>control 203 / treatment 197</td><td class='num'>0.764</td><td class='num'><span class="null">null</span></td><td class='num'>0.552</td><td><span class='pill ok'>TRUSTED</span></td><td>-</td></tr><tr><td>skewed_loss</td><td class='num'>control 200 / treatment 200</td><td class='num'>control 200 / treatment 157</td><td class='num'>0.023</td><td class='num'><span class="null">null</span></td><td class='num'>0.017</td><td><span class='pill bad'>UNTRUSTED</span></td><td>exposure_reconciliation, conversion_reconciliation</td></tr><tr><td>nonconverter_loss</td><td class='num'>control 190 / treatment 210</td><td class='num'>control 190 / treatment 152</td><td class='num'>0.040</td><td class='num'><span class="null">null</span></td><td class='num'>0.977</td><td><span class='pill bad'>UNTRUSTED</span></td><td>exposure_reconciliation</td></tr><tr><td>symmetric_loss</td><td class='num'>control 205 / treatment 195</td><td class='num'>control 163 / treatment 149</td><td class='num'>0.428</td><td class='num'><span class="null">null</span></td><td class='num'>0.580</td><td><span class='pill bad'>UNTRUSTED</span></td><td>exposure_reconciliation, conversion_reconciliation</td></tr><tr><td>conversion_loss</td><td class='num'>control 208 / treatment 192</td><td class='num'>control 208 / treatment 192</td><td class='num'>0.424</td><td class='num'><span class="null">null</span></td><td class='num'>0.846</td><td><span class='pill bad'>UNTRUSTED</span></td><td>conversion_reconciliation</td></tr><tr><td>event_rename</td><td class='num'>control 205 / treatment 195</td><td class='num'>control 205 / treatment 195</td><td class='num'>0.617</td><td class='num'><span class="null">null</span></td><td class='num'>-</td><td><span class='pill bad'>UNTRUSTED</span></td><td>conversion_reconciliation</td></tr><tr><td>tiny_buffer</td><td class='num'>control 192 / treatment 208</td><td class='num'>control 147 / treatment 147</td><td class='num'>1.000</td><td class='num'><span class="null">null</span></td><td class='num'>-</td><td><span class='pill bad'>UNTRUSTED</span></td><td>exposure_reconciliation, conversion_reconciliation</td></tr><tr><td>stop_reporting</td><td class='num'>control 194 / treatment 206</td><td class='num'>control 100 / treatment 100</td><td class='num'>1.000</td><td class='num'><span class="null">null</span></td><td class='num'>0.371</td><td><span class='pill bad'>UNTRUSTED</span></td><td>exposure_reconciliation, conversion_reconciliation</td></tr><tr><td>none</td><td class='num'>control 206 / treatment 194</td><td class='num'>control 206 / treatment 194</td><td class='num'>0.549</td><td class='num'><span class="null">null</span></td><td class='num'>0.567</td><td><span class='pill ok'>TRUSTED</span></td><td>-</td></tr></tbody>
+  </table></div>
+</section>
+<footer>Flagsmith 2.294.0, self-hosted. Sample-ratio check on rollout experiments: see Flagsmith draft PR #8798.</footer>
+</main></body></html>

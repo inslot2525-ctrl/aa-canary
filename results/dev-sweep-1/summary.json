@@ -1,0 +1,249 @@
+{
+  "windows": 9,
+  "clean_windows": 2,
+  "false_alarms": 0,
+  "faulty_windows": 7,
+  "detected": 7,
+  "by_fault": {
+    "none": {
+      "windows": 2,
+      "flagged": 0,
+      "checks": {}
+    },
+    "skewed_loss": {
+      "windows": 1,
+      "flagged": 1,
+      "checks": {
+        "exposure_reconciliation": 1,
+        "conversion_reconciliation": 1
+      }
+    },
+    "nonconverter_loss": {
+      "windows": 1,
+      "flagged": 1,
+      "checks": {
+        "exposure_reconciliation": 1
+      }
+    },
+    "symmetric_loss": {
+      "windows": 1,
+      "flagged": 1,
+      "checks": {
+        "exposure_reconciliation": 1,
+        "conversion_reconciliation": 1
+      }
+    },
+    "conversion_loss": {
+      "windows": 1,
+      "flagged": 1,
+      "checks": {
+        "conversion_reconciliation": 1
+      }
+    },
+    "event_rename": {
+      "windows": 1,
+      "flagged": 1,
+      "checks": {
+        "conversion_reconciliation": 1
+      }
+    },
+    "tiny_buffer": {
+      "windows": 1,
+      "flagged": 1,
+      "checks": {
+        "exposure_reconciliation": 1,
+        "conversion_reconciliation": 1
+      }
+    },
+    "stop_reporting": {
+      "windows": 1,
+      "flagged": 1,
+      "checks": {
+        "exposure_reconciliation": 1,
+        "conversion_reconciliation": 1
+      }
+    }
+  },
+  "rows": [
+    {
+      "slot": 0,
+      "window": "w20261126161024",
+      "fault": "none",
+      "verdict": "TRUSTED",
+      "failed": [],
+      "sent": {
+        "control": 203,
+        "treatment": 197
+      },
+      "counted": {
+        "control": 203,
+        "treatment": 197
+      },
+      "own_srm_p": 0.7641771556220948,
+      "flagsmith_srm_p": null,
+      "chance_to_win": 0.5521366490611368
+    },
+    {
+      "slot": 1,
+      "window": "w20261126161140",
+      "fault": "skewed_loss",
+      "verdict": "UNTRUSTED",
+      "failed": [
+        "exposure_reconciliation",
+        "conversion_reconciliation"
+      ],
+      "sent": {
+        "treatment": 200,
+        "control": 200
+      },
+      "counted": {
+        "control": 200,
+        "treatment": 157
+      },
+      "own_srm_p": 0.022857902914644266,
+      "flagsmith_srm_p": null,
+      "chance_to_win": 0.017138616725042966
+    },
+    {
+      "slot": 2,
+      "window": "w20261126161811",
+      "fault": "nonconverter_loss",
+      "verdict": "UNTRUSTED",
+      "failed": [
+        "exposure_reconciliation"
+      ],
+      "sent": {
+        "treatment": 210,
+        "control": 190
+      },
+      "counted": {
+        "control": 190,
+        "treatment": 152
+      },
+      "own_srm_p": 0.03989787520140323,
+      "flagsmith_srm_p": null,
+      "chance_to_win": 0.9773345527724236
+    },
+    {
+      "slot": 3,
+      "window": "w20261126162445",
+      "fault": "symmetric_loss",
+      "verdict": "UNTRUSTED",
+      "failed": [
+        "exposure_reconciliation",
+        "conversion_reconciliation"
+      ],
+      "sent": {
+        "treatment": 195,
+        "control": 205
+      },
+      "counted": {
+        "control": 163,
+        "treatment": 149
+      },
+      "own_srm_p": 0.42801444993475557,
+      "flagsmith_srm_p": null,
+      "chance_to_win": 0.5799080087516965
+    },
+    {
+      "slot": 4,
+      "window": "w20261126163120",
+      "fault": "conversion_loss",
+      "verdict": "UNTRUSTED",
+      "failed": [
+        "conversion_reconciliation"
+      ],
+      "sent": {
+        "treatment": 192,
+        "control": 208
+      },
+      "counted": {
+        "control": 208,
+        "treatment": 192
+      },
+      "own_srm_p": 0.4237107971667937,
+      "flagsmith_srm_p": null,
+      "chance_to_win": 0.8459036458783784
+    },
+    {
+      "slot": 5,
+      "window": "w20261126163251",
+      "fault": "event_rename",
+      "verdict": "UNTRUSTED",
+      "failed": [
+        "conversion_reconciliation"
+      ],
+      "sent": {
+        "control": 205,
+        "treatment": 195
+      },
+      "counted": {
+        "control": 205,
+        "treatment": 195
+      },
+      "own_srm_p": 0.617075077451974,
+      "flagsmith_srm_p": null,
+      "chance_to_win": null
+    },
+    {
+      "slot": 6,
+      "window": "w20261126163411",
+      "fault": "tiny_buffer",
+      "verdict": "UNTRUSTED",
+      "failed": [
+        "exposure_reconciliation",
+        "conversion_reconciliation"
+      ],
+      "sent": {
+        "control": 192,
+        "treatment": 208
+      },
+      "counted": {
+        "control": 147,
+        "treatment": 147
+      },
+      "own_srm_p": 1.0,
+      "flagsmith_srm_p": null,
+      "chance_to_win": null
+    },
+    {
+      "slot": 7,
+      "window": "w20261126164037",
+      "fault": "stop_reporting",
+      "verdict": "UNTRUSTED",
+      "failed": [
+        "exposure_reconciliation",
+        "conversion_reconciliation"
+      ],
+      "sent": {
+        "treatment": 206,
+        "control": 194
+      },
+      "counted": {
+        "control": 100,
+        "treatment": 100
+      },
+      "own_srm_p": 1.0,
+      "flagsmith_srm_p": null,
+      "chance_to_win": 0.3711420790594098
+    },
+    {
+      "slot": 8,
+      "window": "w20261126164706",
+      "fault": "none",
+      "verdict": "TRUSTED",
+      "failed": [],
+      "sent": {
+        "treatment": 194,
+        "control": 206
+      },
+      "counted": {
+        "control": 206,
+        "treatment": 194
+      },
+      "own_srm_p": 0.5485062355001472,
+      "flagsmith_srm_p": null,
+      "chance_to_win": 0.5670111559810339
+    }
+  ]
+}

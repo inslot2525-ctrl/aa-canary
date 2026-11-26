@@ -1,0 +1,29 @@
+{
+  "experiment": {
+    "experiment_id": 13,
+    "feature_id": 14,
+    "option_id": 13,
+    "metric_id": 13,
+    "flag": "order_check_1126164540",
+    "event": "order_check_event_1126164540"
+  },
+  "running": {
+    "treatment": 28,
+    "control": 32
+  },
+  "pause_status": "paused",
+  "paused_new_identities": {
+    "treatment": 33,
+    "control": 27
+  },
+  "after_100_percent": {
+    "treatment": 20
+  },
+  "end_status": "completed",
+  "rollout_change_after_end": {
+    "http": 400,
+    "body": "[\"Cannot change the rollout of a completed experiment.\"]"
+  },
+  "A_pause_still_serves_both": true,
+  "B_rollout_locked_after_end": true
+}
