@@ -20,18 +20,21 @@ from .faults import Fault
 
 
 class _LossyProcessor:
-    """Wraps the SDK event processor and drops events according to a fault plan."""
+    """Wraps the SDK event processor and drops events according to a fault plan.
+
+    The exposure event carries the variant the SDK just served, so the filter
+    knows the arm without any extra API call."""
 
     def __init__(self, inner, plan):
         self._inner = inner
         self._plan = plan
 
-    def track_exposure_event(self, feature_name, identifier=None, **kwargs):
-        if self._plan.deliver(identifier, "exposure"):
-            self._inner.track_exposure_event(feature_name=feature_name, identifier=identifier, **kwargs)
+    def track_exposure_event(self, feature_name, identifier=None, value=None, **kwargs):
+        if self._plan.deliver(identifier, "exposure", None if value is None else str(value)):
+            self._inner.track_exposure_event(feature_name=feature_name, identifier=identifier, value=value, **kwargs)
 
     def track_event(self, event, identifier=None, **kwargs):
-        if self._plan.deliver(identifier, "conversion"):
+        if self._plan.deliver(identifier, "conversion", self._plan.arm.get(identifier)):
             self._inner.track_event(event=event, identifier=identifier, **kwargs)
 
     def __getattr__(self, name):
@@ -39,29 +42,46 @@ class _LossyProcessor:
 
 
 class _Plan:
-    def __init__(self):
-        self.drop = set()
+    """Per-identity random draws, made in a fixed order, and the rules that turn them into losses."""
 
-    def deliver(self, identifier, kind):
-        return (identifier, kind) not in self.drop
+    def __init__(self, fault, rate_for):
+        self.fault, self.rate_for = fault, rate_for
+        self.draws, self.arm = {}, {}
+
+    def converts(self, identifier, arm):
+        return self.draws[identifier]["conversion_0"] < self.rate_for(arm)
+
+    def deliver(self, identifier, kind, arm):
+        draw = self.draws.get(identifier)
+        if draw is None or arm is None:
+            return True
+        if draw["pipeline_down"]:
+            return False
+        if kind == "exposure":
+            lost = draw["exposure"] < self.fault.exposure_loss_for(arm)
+            if lost and self.fault.loss_only_nonconverters and self.converts(identifier, arm):
+                lost = False
+            return not lost
+        return not draw["conversion"] < self.fault.conversion_loss_for(arm)
 
 
 def run_traffic(env_key, api_url, events_url, flag, event, window_id, n, conversion_rate, fault: Fault,
                 seed, ledger_path=None, log=print):
-    """Send one window of A/A traffic. Returns the sent summary and the ledger rows."""
+    """Send one window of traffic. Returns the sent summary; writes the ledger if a path is given."""
     rng = random.Random(seed)
     sdk = Flagsmith(environment_key=env_key, api_url=api_url, enable_events=True,
                     event_processor_config=EventProcessorConfig(events_api_url=events_url,
                                                                 max_buffer_items=fault.buffer_items))
-    plan = _Plan()
-    if fault.exposure_loss or fault.conversion_loss or fault.stop_after < 1.0:
-        sdk._event_processor = _LossyProcessor(sdk._event_processor, plan)
-    conversion_event = event + fault.event_suffix
     # A/A traffic uses one rate. A per-arm dict is only for demo experiments with a real difference.
     per_arm = isinstance(conversion_rate, dict)
 
     def rate_for(arm):
         return conversion_rate.get(arm, 0.0) if per_arm else conversion_rate
+
+    plan = _Plan(fault, rate_for)
+    if fault.exposure_loss or fault.conversion_loss or fault.stop_after < 1.0:
+        sdk._event_processor = _LossyProcessor(sdk._event_processor, plan)
+    conversion_event = event + fault.event_suffix
 
     rows = []
     started = time.time()
@@ -69,28 +89,15 @@ def run_traffic(env_key, api_url, events_url, flag, event, window_id, n, convers
         identity = f"aa-{window_id}-{i:05d}"
         # Every random draw happens in the same order whatever the fault, so the
         # same seed gives the same people and conversions with or without a fault.
-        conversion_draw_0 = rng.random()
+        conversion_0 = rng.random()
         exposure_draw, conversion_draw = rng.random(), rng.random()
-
-        # Decide losses before the SDK call, using the arm the identity will get.
-        pipeline_down = i >= fault.stop_after * n
-        arm_preview = None
-        if fault.exposure_loss or fault.conversion_loss or per_arm:
-            preview = sdk.get_identity_flags(identity).get_flag(flag)
-            arm_preview = str(preview.variant or preview.value)
-        converts = conversion_draw_0 < rate_for(arm_preview)
-        lose_exposure = pipeline_down or (
-            arm_preview is not None and exposure_draw < fault.exposure_loss_for(arm_preview)
-            and not (fault.loss_only_nonconverters and converts))
-        lose_conversion = pipeline_down or (
-            arm_preview is not None and conversion_draw < fault.conversion_loss_for(arm_preview))
-        if lose_exposure:
-            plan.drop.add((identity, "exposure"))
-        if lose_conversion:
-            plan.drop.add((identity, "conversion"))
+        plan.draws[identity] = {"conversion_0": conversion_0, "exposure": exposure_draw,
+                                "conversion": conversion_draw, "pipeline_down": i >= fault.stop_after * n}
 
         served = sdk.get_experiment_flag(flag, identifier=identity)
         arm = str(served.variant or served.value)
+        plan.arm[identity] = arm
+        converts = plan.converts(identity, arm)
         if converts:
             sdk.track_event(conversion_event, identifier=identity)
         rows.append({"identity": identity, "arm": arm, "exposure_sent": True, "converted": converts,

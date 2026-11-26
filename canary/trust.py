@@ -10,18 +10,32 @@ from datetime import datetime, timezone
 
 from flagsmith import Flagsmith
 
-from .flagsmith_api import find_feature, set_feature_state
+from .flagsmith_api import environment_feature_state, find_feature, set_feature_state
 
 
 def now_iso():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+def _current_document(admin, settings, feature_id):
+    state = environment_feature_state(admin, settings.environment_key, feature_id)
+    try:
+        return json.loads((state or {}).get("feature_state_value") or "{}")
+    except (TypeError, ValueError):
+        return {}
+
+
 def publish(admin, settings, verdict, window_id, summary):
     feature = find_feature(admin, settings.project_id, settings.trust_feature)
     if feature is None:
         raise RuntimeError(f"trust flag {settings.trust_feature!r} does not exist; run scripts/bootstrap.py")
-    document = {"verdict": verdict, "window": window_id, "checked_at": now_iso(), "summary": summary}
+    checked_at = now_iso()
+    previous = _current_document(admin, settings, feature["id"])
+    # Remember the last time the pipeline was not trusted, so an experiment that collected data
+    # during that time can be refused even after the canary turns green again.
+    last_untrusted = checked_at if verdict != "TRUSTED" else previous.get("last_untrusted_at")
+    document = {"verdict": verdict, "window": window_id, "checked_at": checked_at, "summary": summary,
+                "last_untrusted_at": last_untrusted}
     set_feature_state(admin, settings.environment_key, feature["id"], verdict == "TRUSTED",
                       json.dumps(document, separators=(",", ":")))
     return document
@@ -51,3 +65,12 @@ def read(settings, sdk=None):
         failed = (document.get("summary") or {}).get("failed") or []
         return False, f"canary verdict {document.get('verdict')}" + (f": {', '.join(failed)}" if failed else ""), document
     return True, f"canary verdict TRUSTED ({age:.0f} min old, window {document.get('window')})", document
+
+
+def tainted_by_red_canary(experiment_started_at, document):
+    """True if the experiment was collecting data at or before the canary's last red verdict."""
+    last = (document or {}).get("last_untrusted_at")
+    if not last or not experiment_started_at:
+        return False
+    started = datetime.fromisoformat(str(experiment_started_at).replace("Z", "+00:00"))
+    return started <= datetime.fromisoformat(last)

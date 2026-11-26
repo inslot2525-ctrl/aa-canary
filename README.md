@@ -31,8 +31,10 @@ keeps a ledger of what it sent, and checks what Flagsmith counted:
 - **data present:** results computed and fresh
 
 The verdict is written to a Flagsmith flag, `canary_pipeline_trusted`. Any deploy
-script reads it with a normal SDK call, and `canary ship` refuses to roll out a
-winner while it's red, missing or stale.
+script reads it with a normal SDK call. `canary ship` refuses to roll out a
+winner while the flag is red, missing or stale, and it keeps refusing an
+experiment that was collecting data while the canary was red, even after the
+pipeline is fixed: that data is already damaged, so the experiment must be rerun.
 
 > Built during Toggle Wars (Nov 26-29, 2026), Track 03. All traffic is synthetic
 > and labelled. Every number in this README comes from a file in `results/`.

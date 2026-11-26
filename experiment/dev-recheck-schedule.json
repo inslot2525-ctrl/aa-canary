@@ -1,0 +1,8 @@
+{"_note": "Dev re-check after removing the per-identity preview call. Same faults, new seeds.",
+ "n": 400,
+ "windows": [
+  {"fault": "nonconverter_loss", "seed": 41},
+  {"fault": "conversion_loss", "seed": 42},
+  {"fault": "symmetric_loss", "seed": 43},
+  {"fault": "none", "seed": 44}
+ ]}

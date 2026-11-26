@@ -48,6 +48,9 @@ def gate(settings, experiment_id, log=print):
         f"our SRM p={sample['p_value']}, Flagsmith SRM p={sample['flagsmith_srm_p_value']}")
     if own["verdict"] != "TRUSTED":
         reasons.append(f"experiment {experiment_id} failed: {', '.join(own['failed'])}")
+    if trust.tainted_by_red_canary(experiment.get("started_at"), document):
+        reasons.append(f"experiment {experiment_id} started {experiment.get('started_at')} and was collecting data "
+                       f"while the canary was red (last red {document.get('last_untrusted_at')}); rerun it")
     return not reasons, reasons, {"experiment": experiment, "canary": document, "own": own}
 
 

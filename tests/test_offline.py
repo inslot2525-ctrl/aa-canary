@@ -131,6 +131,33 @@ class Faults(unittest.TestCase):
         self.assertTrue(FAULTS["nonconverter_loss"].loss_only_nonconverters)
 
 
+class LossPlan(unittest.TestCase):
+    def plan(self, fault, rate=0.5):
+        from canary.traffic import _Plan
+        plan = _Plan(fault, lambda arm: rate)
+        plan.draws["a"] = {"conversion_0": 0.9, "exposure": 0.1, "conversion": 0.1, "pipeline_down": False}
+        plan.draws["b"] = {"conversion_0": 0.1, "exposure": 0.1, "conversion": 0.1, "pipeline_down": False}
+        plan.draws["c"] = {"conversion_0": 0.1, "exposure": 0.9, "conversion": 0.9, "pipeline_down": True}
+        return plan
+
+    def test_rules(self):
+        from canary.faults import get_fault
+        p = self.plan(get_fault("nonconverter_loss"))
+        self.assertFalse(p.deliver("a", "exposure", "treatment"))   # non-converter in treatment: lost
+        self.assertTrue(p.deliver("b", "exposure", "treatment"))    # converter: kept
+        self.assertTrue(p.deliver("a", "exposure", "control"))      # control untouched
+        p = self.plan(get_fault("conversion_loss"))
+        self.assertFalse(p.deliver("b", "conversion", "control"))
+        self.assertTrue(p.deliver("b", "conversion", "treatment"))
+        p = self.plan(get_fault("stop_reporting"))
+        self.assertFalse(p.deliver("c", "exposure", "control"))
+        self.assertTrue(p.deliver("a", "exposure", "control"))
+        p = self.plan(get_fault({"name": "sym", "exposure_loss": {"control": 0.2, "treatment": 0.2}}))
+        self.assertFalse(p.deliver("a", "exposure", "control"))
+        self.assertFalse(p.deliver("a", "exposure", "treatment"))
+        self.assertTrue(p.deliver("unknown", "exposure", "control"))
+
+
 class _Flag:
     def __init__(self, enabled, value, is_default=False):
         self.enabled, self.value, self.is_default = enabled, value, is_default
@@ -171,6 +198,13 @@ class TrustReader(unittest.TestCase):
         ]
         for sdk in cases:
             self.assertFalse(trust.read(self.settings, sdk)[0])
+
+    def test_experiment_started_before_last_red_is_tainted(self):
+        doc = {"last_untrusted_at": "2026-11-27T10:00:00+00:00"}
+        self.assertTrue(trust.tainted_by_red_canary("2026-11-27T09:00:00.123Z", doc))
+        self.assertFalse(trust.tainted_by_red_canary("2026-11-27T10:30:00Z", doc))
+        self.assertFalse(trust.tainted_by_red_canary("2026-11-27T09:00:00Z", {}))
+        self.assertFalse(trust.tainted_by_red_canary(None, doc))
 
     def test_flagsmith_unreachable_closes_the_gate(self):
         # Delete-Flagsmith test: nothing listens on port 9, so the real SDK call fails.

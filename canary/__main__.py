@@ -42,9 +42,27 @@ def cmd_watch(args):
 def cmd_matrix(args):
     from .window import run_window
     settings = load_settings()
-    schedule = json.loads(open(args.schedule, encoding="utf-8").read())
+    import hashlib
+    raw = open(args.schedule, "rb").read()
+    sha = hashlib.sha256(raw).hexdigest()
+    if args.sealed:
+        expected = open(args.sealed, encoding="utf-8").read().split()[0].lstrip("\\").lower()
+        if sha != expected:
+            print(f"REFUSED: schedule does not match the sealed hash in {args.sealed}", file=sys.stderr)
+            return 2
+        print("schedule matches the sealed hash", flush=True)
+    schedule = json.loads(raw.decode("utf-8"))
     out = RESULTS / args.name
     out.mkdir(parents=True, exist_ok=True)
+    run_info = out / "run.json"
+    if not run_info.exists():
+        import subprocess
+        try:
+            commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+        except OSError:
+            commit = None
+        run_info.write_text(json.dumps({"schedule_sha256": sha, "sealed": bool(args.sealed), "code_commit": commit,
+                                        "thresholds": settings.thresholds}, indent=2), encoding="utf-8")
     done = {json.loads(p.read_text())["slot"] for p in out.glob("w*.json") if "slot" in json.loads(p.read_text())}
     for slot, entry in enumerate(schedule["windows"]):
         if slot in done:
@@ -107,6 +125,7 @@ def main(argv=None):
     p.add_argument("schedule")
     p.add_argument("--name", required=True, help="results/<name>/")
     p.add_argument("--show", action="store_true", help="print verdicts as they happen")
+    p.add_argument("--sealed", help="hash file the schedule must match, e.g. experiment/holdout.sha256")
     p.set_defaults(func=cmd_matrix)
     p = sub.add_parser("verify")
     p.add_argument("--experiment", type=int, required=True)
