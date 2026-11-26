@@ -160,6 +160,13 @@ class TrustReader(unittest.TestCase):
         for sdk in cases:
             self.assertFalse(trust.read(self.settings, sdk)[0])
 
+    def test_flagsmith_unreachable_closes_the_gate(self):
+        # Delete-Flagsmith test: nothing listens on port 9, so the real SDK call fails.
+        down = Settings(url="http://127.0.0.1:9", admin_key="k", project_id=1, environment_key="e")
+        trusted, why, _ = trust.read(down)
+        self.assertFalse(trusted)
+        self.assertIn("cannot read trust flag", why)
+
 
 if __name__ == "__main__":
     unittest.main()

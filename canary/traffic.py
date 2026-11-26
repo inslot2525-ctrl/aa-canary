@@ -57,6 +57,11 @@ def run_traffic(env_key, api_url, events_url, flag, event, window_id, n, convers
     if fault.exposure_loss or fault.conversion_loss or fault.stop_after < 1.0:
         sdk._event_processor = _LossyProcessor(sdk._event_processor, plan)
     conversion_event = event + fault.event_suffix
+    # A/A traffic uses one rate. A per-arm dict is only for demo experiments with a real difference.
+    per_arm = isinstance(conversion_rate, dict)
+
+    def rate_for(arm):
+        return conversion_rate.get(arm, 0.0) if per_arm else conversion_rate
 
     rows = []
     started = time.time()
@@ -64,15 +69,16 @@ def run_traffic(env_key, api_url, events_url, flag, event, window_id, n, convers
         identity = f"aa-{window_id}-{i:05d}"
         # Every random draw happens in the same order whatever the fault, so the
         # same seed gives the same people and conversions with or without a fault.
-        converts = rng.random() < conversion_rate
+        conversion_draw_0 = rng.random()
         exposure_draw, conversion_draw = rng.random(), rng.random()
 
         # Decide losses before the SDK call, using the arm the identity will get.
         pipeline_down = i >= fault.stop_after * n
         arm_preview = None
-        if fault.exposure_loss or fault.conversion_loss:
+        if fault.exposure_loss or fault.conversion_loss or per_arm:
             preview = sdk.get_identity_flags(identity).get_flag(flag)
             arm_preview = str(preview.variant or preview.value)
+        converts = conversion_draw_0 < rate_for(arm_preview)
         lose_exposure = pipeline_down or (
             arm_preview is not None and exposure_draw < fault.exposure_loss_for(arm_preview)
             and not (fault.loss_only_nonconverters and converts))
