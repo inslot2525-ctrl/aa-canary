@@ -56,6 +56,39 @@ declares, so it does not depend on that fix.
 | `conversion_reconciliation` | dropped or renamed conversion events | — |
 | `aa_no_winner` | bias that makes identical arms "win" | small biases inside the noise |
 
+## What happened
+
+**A fake win, blocked.** Demo Shop tested a checkout button that does nothing
+(both arms convert at 10%). With a pipeline that loses 30% of treatment
+exposures from people who don't convert, Flagsmith reported a **97.0% chance
+that treatment wins**, with `srm_p_value: null`. `canary ship` refused it.
+Through a clean pipeline, the same button scored 36.2%: no winner
+(`results/demo/`, `results/gate-demo/transcript.txt`).
+
+**Dev fault sweep** (400 identities per window, thresholds untouched, `results/dev-sweep-1/`):
+
+| Fault | Sent → counted (control / treatment) | Verdict | Caught by |
+|---|---|---|---|
+| none | 203/197 → 203/197 | TRUSTED | — |
+| skewed_loss | 200/200 → 200/157 | UNTRUSTED | exposure + conversion reconciliation |
+| nonconverter_loss | 190/210 → 190/152 | UNTRUSTED | exposure reconciliation |
+| symmetric_loss | 205/195 → 163/149 | UNTRUSTED | exposure + conversion reconciliation |
+| conversion_loss | 208/192 → 208/192 | UNTRUSTED | conversion reconciliation |
+| event_rename | 205/195 → 205/195 | UNTRUSTED | conversion reconciliation |
+| tiny_buffer (real SDK, `max_buffer_items=1`) | 192/208 → 147/147, 0 of 74 conversions | UNTRUSTED | exposure + conversion reconciliation |
+| stop_reporting | 194/206 → 100/100 | UNTRUSTED | exposure + conversion reconciliation |
+| none | 206/194 → 206/194 | TRUSTED | — |
+
+7 of 7 faulty windows flagged, 0 of 2 clean windows flagged. These are **dev**
+faults that the thresholds could be tuned on (they weren't). The sealed holdout
+result is reported separately below once it runs.
+
+What this shows, and what it doesn't: at 400 identities, **reconciliation did
+all of the catching**. The sample-ratio check never fired on its own, even for
+a 21% one-sided loss (p ≈ 0.02). A ratio test needs much more traffic to see
+moderate loss, while counting what was sent sees it immediately. More findings
+about Flagsmith itself are in [`docs/FLAGSMITH_NOTES.md`](docs/FLAGSMITH_NOTES.md).
+
 ## Where Flagsmith does the work
 
 - **Assignment and exposure:** every canary identity is assigned and exposed by

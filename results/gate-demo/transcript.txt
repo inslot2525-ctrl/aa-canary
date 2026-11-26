@@ -1,0 +1,43 @@
+## 1. canary window through a broken pipeline (nonconverter_loss)
+window w20261126164853: creating A/A experiment aa_canary_w20261126164853
+window w20261126164853: sending 400 known identities
+  sent 100/400 identities (9s)
+  sent 200/400 identities (16s)
+  sent 300/400 identities (23s)
+  sent 400/400 identities (29s)
+window w20261126164853: sent {'control': 187, 'treatment': 213} exposures, {'control': 37, 'treatment': 39} conversions
+  results attempt 1: 357 identities counted (sent 400)
+  waiting 299s for Flagsmith's refresh limit
+  results attempt 2: 357 identities counted (sent 400)
+window w20261126164853: trust flag updated
+verdict: UNTRUSTED (failed: exposure_reconciliation)
+## 2. status
+RED    canary verdict UNTRUSTED: exposure_reconciliation
+## 3. ship the CLEAN experiment 12 while the canary is red
+canary: canary verdict UNTRUSTED: exposure_reconciliation
+experiment 12: declared {'treatment': 50.0, 'control': 50.0}, counted {'control': 504, 'treatment': 496}, our SRM p=0.8002819583293617, Flagsmith SRM p=None
+REFUSED: canary verdict UNTRUSTED: exposure_reconciliation
+exit=2
+## 4. canary window through a clean pipeline
+window w20261126165540: creating A/A experiment aa_canary_w20261126165540
+window w20261126165540: sending 400 known identities
+  sent 100/400 identities (4s)
+  sent 200/400 identities (7s)
+  sent 300/400 identities (10s)
+  sent 400/400 identities (14s)
+window w20261126165540: sent {'treatment': 196, 'control': 204} exposures, {'treatment': 41, 'control': 45} conversions
+  results attempt 1: 400 identities counted (sent 400)
+window w20261126165540: trust flag updated
+verdict: TRUSTED
+## 5. status
+GREEN  canary verdict TRUSTED (0 min old, window w20261126165540)
+## 6. ship the clean experiment 12
+canary: canary verdict TRUSTED (0 min old, window w20261126165540)
+experiment 12: declared {'treatment': 50.0, 'control': 50.0}, counted {'control': 504, 'treatment': 496}, our SRM p=0.8002819583293617, Flagsmith SRM p=None
+ALLOWED (dry run): would ship 'treatment' for experiment 12
+exit=0
+## 7. ship the FAKE-WIN experiment 5 with a green canary
+canary: canary verdict TRUSTED (0 min old, window w20261126165540)
+experiment 5: declared {'treatment': 50.0, 'control': 50.0}, counted {'control': 476, 'treatment': 374}, our SRM p=0.0004677582918104789, Flagsmith SRM p=None
+REFUSED: experiment 5 failed: sample_ratio
+exit=2
