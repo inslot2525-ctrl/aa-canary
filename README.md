@@ -3,6 +3,8 @@
 **Experiment gates check the numbers Flagsmith shows you. aa-canary checks
 whether those numbers are complete.**
 
+![Flagsmith reports a 99.3% chance the new button wins; 23 of 94 control conversion events never reached it](docs/fake-win.svg)
+
 A Demo Shop experiment tested a checkout button with **no effect**: both arms
 convert at the same true rate. The pipeline lost 30% of the control arm's
 conversion events on the way to Flagsmith. Flagsmith reported:
