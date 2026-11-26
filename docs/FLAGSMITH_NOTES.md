@@ -16,10 +16,16 @@ depend on it: it reads the split each experiment declares and computes its own.
 
 ## 2. A broken pipeline produces a confident fake winner
 
-In the Demo Shop run, both arms converted at the same true rate (10%). A fault
-dropped 30% of treatment exposures from people who did not convert. Flagsmith
-reported a 97.0% chance that treatment wins (`results/demo/`). Nothing in the
-results payload flagged the data as suspect.
+In the Demo Shop runs, both arms converted at the same true rate (10%)
+(`results/demo/`):
+
+- A fault dropped 30% of treatment exposures from people who did not convert.
+  Flagsmith reported a 97.0% chance that treatment wins.
+- A fault dropped 30% of control's conversion events. Flagsmith reported a
+  **99.3%** chance that treatment wins. The split stayed healthy (972/1028,
+  p = 0.21) and both arms had plenty of conversions (71/116), so nothing in the
+  experiment's own numbers looks wrong. Only comparing against what was sent
+  (94 control conversions sent, 71 counted) reveals it.
 
 ## 3. The Python SDK can lose events silently
 

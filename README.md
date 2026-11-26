@@ -1,37 +1,56 @@
 # aa-canary
 
-**A permanent A/A experiment that tells you when your self-hosted Flagsmith
-experiment data can't be trusted, and blocks shipping a winner until it can.**
+**Experiment gates check the numbers Flagsmith shows you. aa-canary checks
+whether those numbers are complete.**
 
-aa-canary runs a permanent A/A experiment on self-hosted Flagsmith with known
-identities. It recomputes the sample-ratio check against the experiment's own
-declared split and reconciles what the app sent against what Flagsmith counted.
-The verdict goes into a Flagsmith flag, and `canary ship` refuses to roll out
-any experiment's winner while that flag is red, missing or stale.
+A Demo Shop experiment tested a checkout button with **no effect**: both arms
+convert at the same true rate. The pipeline lost 30% of the control arm's
+conversion events on the way to Flagsmith. Flagsmith reported:
 
-> Status: built during Toggle Wars (Nov 26-29, 2026), Track 03.
-> Results and the demo video are being added. Every number below comes from `results/`.
+| | |
+|---|---|
+| Chance that treatment wins | **99.3%** |
+| Traffic split (sample-ratio check) | 972 / 1028, p = 0.21: **looks healthy** |
+| Conversions per arm | 71 / 116: **well above the minimums** |
 
-## Why
+Every check that only reads the experiment's own results passes this one.
+aa-canary doesn't, because it **counts what was sent**: 94 control conversions
+left the app, and Flagsmith counted 71. Its verdict is red, and `canary ship`
+refuses the rollout (`results/demo/`, `results/dev-sweep-1/`).
 
-An experiment platform can only be as good as the data reaching it. Exposures
-get lost to ad blockers, slow pages, SDK buffers and broken collectors.
-Conversion events get renamed. When that loss is uneven between arms, the
-dashboard shows a confident winner that does not exist. Nothing on the page
-looks wrong.
+## What it is
 
-The standard defence is an A/A test (two identical arms, so any "winner" is a
-pipeline problem) plus a sample-ratio mismatch (SRM) check. aa-canary runs that
-defence continuously next to your real experiments and adds one check a ratio
-test cannot do. **It counts what was actually sent.** If 25% of exposures vanish
-from *both* arms, the ratio stays 50/50 and SRM passes, but sent-versus-counted
-reconciliation catches it.
+A permanent A/A experiment on self-hosted Flagsmith. Every few minutes it sends
+known identities through the same SDK and pipeline as your real experiments,
+keeps a ledger of what it sent, and checks what Flagsmith counted:
 
-On Flagsmith 2.294.0 we observed `srm_p_value: null` on rollout-based
-experiments, including our clean A/A windows. Flagsmith's draft PR
-[#8798](https://github.com/Flagsmith/flagsmith/pull/8798) works on that
-upstream. aa-canary computes its own SRM against the split each experiment
-declares, so it does not depend on that fix.
+- **sent vs counted, per arm:** exposures and conversions (catches loss that
+  ratio tests can't see, including loss in both arms at once)
+- **sample ratio against the declared split**, computed independently
+- **A/A sanity:** two identical arms shouldn't produce a confident winner
+- **data present:** results computed and fresh
+
+The verdict is written to a Flagsmith flag, `canary_pipeline_trusted`. Any deploy
+script reads it with a normal SDK call, and `canary ship` refuses to roll out a
+winner while it's red, missing or stale.
+
+> Built during Toggle Wars (Nov 26-29, 2026), Track 03. All traffic is synthetic
+> and labelled. Every number in this README comes from a file in `results/`.
+
+## Why a canary, not just a better gate
+
+Exposures get lost to ad blockers, slow pages, SDK buffers and broken
+collectors, and conversion events get renamed or dropped. When that loss is
+uneven between arms, the dashboard shows a winner that doesn't exist. A gate
+that reads only Flagsmith's own numbers can catch a skewed split or an arm with
+zero conversions. It can't see **partial** loss that keeps the split balanced:
+for that you need to know what was sent. An A/A test with a ledger is the
+cheapest way to know.
+
+On Flagsmith 2.294.0 the results API returned `srm_p_value: null` for every
+experiment we ran (see Flagsmith draft PR
+[#8798](https://github.com/Flagsmith/flagsmith/pull/8798)), so aa-canary
+computes its own sample-ratio check from each experiment's declared split.
 
 ## How it works
 
@@ -58,12 +77,17 @@ declares, so it does not depend on that fix.
 
 ## What happened
 
-**A fake win, blocked.** Demo Shop tested a checkout button that does nothing
-(both arms convert at 10%). With a pipeline that loses 30% of treatment
-exposures from people who don't convert, Flagsmith reported a **97.0% chance
-that treatment wins**, with `srm_p_value: null`. `canary ship` refused it.
-Through a clean pipeline, the same button scored 36.2%: no winner
-(`results/demo/`, `results/gate-demo/transcript.txt`).
+**Fake wins, blocked.** Demo Shop tested a checkout button that does nothing
+(both arms convert at 10%), through three pipelines (`results/demo/`):
+
+| Pipeline | Flagsmith: chance treatment wins | Split check | What catches it |
+|---|---|---|---|
+| 30% of control conversions lost | **99.3%** | passes (p = 0.21) | only conversion reconciliation |
+| 30% of treatment non-converter exposures lost | **97.0%** | fails (p = 0.00047) | reconciliation and our SRM check |
+| clean | 36.2% | passes | nothing to catch: no winner |
+
+The red/green gate behaviour, including a real rollout through the gate, is in
+`results/gate-demo/transcript.txt`.
 
 **Dev fault sweep** (400 identities per window, thresholds untouched, `results/dev-sweep-1/`):
 
@@ -110,6 +134,17 @@ about Flagsmith itself are in [`docs/FLAGSMITH_NOTES.md`](docs/FLAGSMITH_NOTES.m
   has nothing to measure and the gate stays shut.
 - **Rollout:** `canary ship` uses Flagsmith's Pause, rollout and End endpoints.
 
+## See the results without installing anything
+
+Every window, ledger and verdict is in `results/` as JSON. With Python only (no
+Docker, no Flagsmith, no keys):
+
+```bash
+python scripts/report.py results/dev-sweep-1     # fault sweep table
+python scripts/report.py results/dev-clean-20    # false-alarm run
+python scripts/build_site.py                     # rebuild site/index.html from results/
+```
+
 ## Quickstart (about 5 minutes, needs Docker and Python 3.10+)
 
 ```bash
@@ -132,6 +167,18 @@ Offline tests: `python -m unittest discover -s tests`.
 ```bash
 docker compose --env-file .env.stack --profile canary up -d   # one A/A window every 15 minutes
 docker compose --env-file .env.stack --profile canary run --rm canary status
+```
+
+### Gate a deploy in GitHub Actions
+
+The job fails when the trust flag is red, missing or stale. It needs only your
+environment's client-side key, never an admin key.
+
+```yaml
+- uses: inslot2525-ctrl/aa-canary@main
+  with:
+    flagsmith-url: https://flagsmith.example.com
+    environment-key: ${{ secrets.FLAGSMITH_ENVIRONMENT_KEY }}
 ```
 
 ### Use it on your own Flagsmith

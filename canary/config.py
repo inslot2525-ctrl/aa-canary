@@ -70,19 +70,29 @@ def load_thresholds():
     return thresholds
 
 
-def load_settings():
+def load_settings(read_only=False):
+    """read_only=True needs only the URL and environment key: enough to read the trust flag,
+    so a deploy pipeline never has to hold an admin key."""
     values = _read_env_file(LOCAL_ENV)
     values.update({k: v for k, v in os.environ.items() if k.startswith("CANARY_")})
-    missing = [k for k in ("CANARY_FLAGSMITH_URL", "CANARY_ADMIN_KEY", "CANARY_PROJECT_ID",
-                           "CANARY_ENVIRONMENT_KEY") if not values.get(k)]
+    required = ("CANARY_FLAGSMITH_URL", "CANARY_ENVIRONMENT_KEY") if read_only else (
+        "CANARY_FLAGSMITH_URL", "CANARY_ADMIN_KEY", "CANARY_PROJECT_ID", "CANARY_ENVIRONMENT_KEY")
+    missing = [k for k in required if not values.get(k)]
     if missing:
         raise SystemExit(f"missing settings: {', '.join(missing)}. Run scripts/bootstrap.py "
                          f"or set them as environment variables.")
     return Settings(
         url=values["CANARY_FLAGSMITH_URL"],
-        admin_key=values["CANARY_ADMIN_KEY"],
-        project_id=int(values["CANARY_PROJECT_ID"]),
+        admin_key=values.get("CANARY_ADMIN_KEY", ""),
+        project_id=int(values.get("CANARY_PROJECT_ID") or 0),
         environment_key=values["CANARY_ENVIRONMENT_KEY"],
         trust_feature=values.get("CANARY_TRUST_FEATURE", "canary_pipeline_trusted"),
-        thresholds=load_thresholds(),
+        thresholds=_thresholds_with_env(values),
     )
+
+
+def _thresholds_with_env(values):
+    thresholds = load_thresholds()
+    if values.get("CANARY_MAX_AGE_MINUTES"):
+        thresholds["verdict_max_age_minutes"] = float(values["CANARY_MAX_AGE_MINUTES"])
+    return thresholds

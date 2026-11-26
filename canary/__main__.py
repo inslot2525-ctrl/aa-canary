@@ -71,7 +71,7 @@ def cmd_verify(args):
 
 
 def cmd_status(_args):
-    trusted, why, document = trust.read(load_settings())
+    trusted, why, document = trust.read(load_settings(read_only=True))
     print(("GREEN  " if trusted else "RED    ") + why)
     return 0 if trusted else 2
 

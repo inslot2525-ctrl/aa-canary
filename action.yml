@@ -1,0 +1,34 @@
+name: aa-canary gate
+description: Fail the job when the aa-canary trust flag in Flagsmith is red, missing or stale.
+branding:
+  icon: shield
+  color: green
+inputs:
+  flagsmith-url:
+    description: Base URL of your Flagsmith instance, e.g. https://flagsmith.example.com
+    required: true
+  environment-key:
+    description: Client-side environment key of the environment the canary writes to (not an admin key)
+    required: true
+  trust-feature:
+    description: Name of the trust flag
+    default: canary_pipeline_trusted
+  max-age-minutes:
+    description: Treat a verdict older than this as missing
+    default: "90"
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - shell: bash
+      run: pip install --quiet -r "${{ github.action_path }}/requirements.txt"
+    - shell: bash
+      working-directory: ${{ github.action_path }}
+      env:
+        CANARY_FLAGSMITH_URL: ${{ inputs.flagsmith-url }}
+        CANARY_ENVIRONMENT_KEY: ${{ inputs.environment-key }}
+        CANARY_TRUST_FEATURE: ${{ inputs.trust-feature }}
+        CANARY_MAX_AGE_MINUTES: ${{ inputs.max-age-minutes }}
+      run: python -m canary status
