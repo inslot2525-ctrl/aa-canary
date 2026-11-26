@@ -16,6 +16,13 @@ from .traffic import run_traffic
 from .verify import verify
 
 INGEST_GRACE_SECONDS = 60
+# Checks that can fail by chance on a healthy pipeline. Reconciliation and missing data cannot.
+STATISTICAL_CHECKS = {"sample_ratio", "aa_no_winner"}
+
+
+def needs_confirmation(failed, thresholds):
+    return (bool(thresholds.get("confirm_statistical_failures")) and bool(failed)
+            and set(failed) <= STATISTICAL_CHECKS)
 
 
 def new_window_id():
@@ -23,7 +30,7 @@ def new_window_id():
 
 
 def run_window(settings, fault_name="none", n=400, seed=1, conversion_rate=0.2, publish=True,
-               out_dir=None, window_id=None, log=print):
+               out_dir=None, window_id=None, log=print, confirming=False):
     fault = get_fault(fault_name)
     admin = Admin(settings.api, api_key=settings.admin_key)
     window_id = window_id or new_window_id()
@@ -69,9 +76,23 @@ def run_window(settings, fault_name="none", n=400, seed=1, conversion_rate=0.2, 
         "checks": outcome["checks"],
         "thresholds": settings.thresholds,
     }
+    if not confirming and needs_confirmation(outcome["failed"], settings.thresholds):
+        # A statistics-only failure on its own is often chance. Run one fresh window through the
+        # same pipeline; the canary turns red only if that one fails too.
+        log(f"window {window_id}: only {', '.join(outcome['failed'])} failed; running one confirmation window")
+        follow = run_window(settings, fault_name=fault_name, n=n, seed=seed + 100000,
+                            conversion_rate=conversion_rate, publish=False, out_dir=out_dir,
+                            window_id=window_id + "c", log=log, confirming=True)
+        record["confirmation"] = {"window": follow["window"], "verdict": follow["verdict"],
+                                  "failed": follow["failed"]}
+        record["first_verdict"] = record["verdict"]
+        if follow["verdict"] == "TRUSTED":
+            record["verdict"], record["failed"] = "TRUSTED", []
+        else:
+            record["failed"] = sorted(set(record["failed"]) | set(follow["failed"]))
     (out_dir / f"{window_id}.json").write_text(json.dumps(record, indent=2), encoding="utf-8")
     if publish:
-        trust.publish(admin, settings, outcome["verdict"], window_id,
-                      {"failed": outcome["failed"], "own_srm_p_value": outcome["own_srm_p_value"]})
+        trust.publish(admin, settings, record["verdict"], window_id,
+                      {"failed": record["failed"], "own_srm_p_value": outcome["own_srm_p_value"]})
         log(f"window {window_id}: trust flag updated")
     return record

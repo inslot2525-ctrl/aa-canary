@@ -28,6 +28,9 @@ DEFAULT_THRESHOLDS = {
     "aa_chance_to_win_high": 0.99,
     # A trust verdict older than this is treated as missing (fail closed).
     "verdict_max_age_minutes": 90,
+    # If true, a window that fails only statistical checks (sample_ratio, aa_no_winner) is
+    # confirmed with one more window before the canary turns red.
+    "confirm_statistical_failures": False,
 }
 
 

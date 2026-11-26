@@ -83,6 +83,16 @@ Through a clean pipeline, the same button scored 36.2%: no winner
 faults that the thresholds could be tuned on (they weren't). The sealed holdout
 result is reported separately below once it runs.
 
+**False alarms** (20 more clean windows, `results/dev-clean-20/`): **2 of 20**
+clean windows were flagged. One failed the sample-ratio check (Flagsmith served
+235/165 against 50/50, p = 0.00047). The other failed the A/A check (chance to
+win 0.0028). Pooled over all 24 clean windows, assignment was balanced
+(4,709 vs 4,691, p = 0.85), so we treat these as chance, not a Flagsmith bug.
+Reconciliation never fired on a clean window. Because a ship gate that cries
+wolf gets switched off, `confirm_statistical_failures` can require one
+confirmation window before a statistics-only failure turns the canary red.
+Whether the holdout uses it is fixed in the pre-registration.
+
 What this shows, and what it doesn't: at 400 identities, **reconciliation did
 all of the catching**. The sample-ratio check never fired on its own, even for
 a 21% one-sided loss (p ≈ 0.02). A ratio test needs much more traffic to see

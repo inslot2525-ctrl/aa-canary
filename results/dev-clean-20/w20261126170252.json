@@ -1,0 +1,156 @@
+{
+  "window": "w20261126170252",
+  "finished_at": "2026-11-26T17:04:17+00:00",
+  "fault": "none",
+  "seed": 105,
+  "identities": 400,
+  "conversion_rate": 0.2,
+  "experiment": {
+    "experiment_id": 21,
+    "feature_id": 22,
+    "option_id": 21,
+    "metric_id": 21,
+    "flag": "aa_canary_w20261126170252",
+    "event": "aa_convert_w20261126170252"
+  },
+  "declared_split": {
+    "treatment": 50.0,
+    "control": 50.0
+  },
+  "sent": {
+    "identities": 400,
+    "exposures": {
+      "treatment": 199,
+      "control": 201
+    },
+    "conversions": {
+      "treatment": 41,
+      "control": 32
+    },
+    "not_in_experiment": 0,
+    "sdk_dropped_events": 0,
+    "seconds": 17.6
+  },
+  "counted": {
+    "exposures": {
+      "control": 201,
+      "treatment": 199
+    },
+    "conversions": {
+      "control": 32,
+      "treatment": 41
+    }
+  },
+  "flagsmith": {
+    "srm_p_value": null,
+    "inference": {
+      "treatment": {
+        "lift": 0.2941268844221106,
+        "ci_low": -0.249105184864519,
+        "ci_high": 0.8373589537087403,
+        "chance_to_win": 0.8557005858260858
+      }
+    },
+    "as_of": "2026-11-26T17:04:12.384169Z",
+    "last_error_at": null
+  },
+  "verdict": "TRUSTED",
+  "failed": [],
+  "checks": [
+    {
+      "check": "results_available",
+      "ok": true,
+      "blocking": true,
+      "detail": {
+        "as_of": "2026-11-26T17:04:12.384169Z",
+        "last_error_at": null,
+        "identities_counted": 400
+      }
+    },
+    {
+      "check": "sample_ratio",
+      "ok": true,
+      "blocking": true,
+      "detail": {
+        "declared_split": {
+          "treatment": 50.0,
+          "control": 50.0
+        },
+        "counted": {
+          "control": 201,
+          "treatment": 199
+        },
+        "p_value": 0.920344325445942,
+        "alpha": 0.001,
+        "flagsmith_srm_p_value": null
+      }
+    },
+    {
+      "check": "exposure_reconciliation",
+      "ok": true,
+      "blocking": true,
+      "detail": [
+        {
+          "arm": "control",
+          "sent": 201,
+          "counted": 201,
+          "ratio": 1.0,
+          "ok": true
+        },
+        {
+          "arm": "treatment",
+          "sent": 199,
+          "counted": 199,
+          "ratio": 1.0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "check": "conversion_reconciliation",
+      "ok": true,
+      "blocking": true,
+      "detail": [
+        {
+          "arm": "control",
+          "sent": 32,
+          "counted": 32,
+          "ratio": 1.0,
+          "ok": true
+        },
+        {
+          "arm": "treatment",
+          "sent": 41,
+          "counted": 41,
+          "ratio": 1.0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "check": "aa_no_winner",
+      "ok": true,
+      "blocking": true,
+      "detail": {
+        "chance_to_win": {
+          "treatment": 0.8557005858260858
+        },
+        "allowed": [
+          0.01,
+          0.99
+        ]
+      }
+    }
+  ],
+  "thresholds": {
+    "srm_alpha": 0.001,
+    "exposure_loss_tolerance": 0.02,
+    "conversion_loss_tolerance": 0.02,
+    "over_tolerance": 0.0,
+    "aa_chance_to_win_low": 0.01,
+    "aa_chance_to_win_high": 0.99,
+    "verdict_max_age_minutes": 90,
+    "_status": "DRAFT. Om reviews and co-signs before the holdout lock. Do not change after the lock."
+  },
+  "slot": 4
+}

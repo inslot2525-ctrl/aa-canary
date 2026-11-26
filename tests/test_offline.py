@@ -98,6 +98,18 @@ class Verifier(unittest.TestCase):
         self.assertLess(out["own_srm_p_value"], 0.001)
 
 
+class Confirmation(unittest.TestCase):
+    def test_only_statistical_failures_are_confirmed(self):
+        from canary.window import needs_confirmation
+        on = dict(T, confirm_statistical_failures=True)
+        self.assertTrue(needs_confirmation(["sample_ratio"], on))
+        self.assertTrue(needs_confirmation(["sample_ratio", "aa_no_winner"], on))
+        self.assertFalse(needs_confirmation(["exposure_reconciliation"], on))
+        self.assertFalse(needs_confirmation(["aa_no_winner", "conversion_reconciliation"], on))
+        self.assertFalse(needs_confirmation([], on))
+        self.assertFalse(needs_confirmation(["sample_ratio"], T))
+
+
 class FlagsmithShapes(unittest.TestCase):
     def test_declared_split_reads_option_labels(self):
         experiment = {"feature": {"multivariate_options": [{"id": 7, "string_value": "treatment"}]},

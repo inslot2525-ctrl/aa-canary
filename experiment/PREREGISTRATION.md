@@ -40,6 +40,18 @@ reconciliation, which should never fire on a clean pipeline).
   identities and their conversions equally in both arms *and* in our ledger).
 - Flagsmith's own `srm_p_value` next to ours for every window.
 
+## Decisions Om must make before the lock
+
+1. **SRM-only failures.** In the dev clean run, one clean window was flagged
+   only by the sample-ratio check: Flagsmith served 235/165 against a declared
+   50/50 (p = 0.00047), with every sent identity counted. Options:
+   (a) keep as is: any failed check turns the canary red;
+   (b) an SRM-only failure triggers one confirmation window, and the canary
+   turns red only if that also fails.
+   Pick one **before** the holdout and write it here. If (b), the code change
+   lands before `prereg-lock`.
+2. Holdout size and the mix of clean and faulty windows.
+
 ## Deviations
 
 None yet.

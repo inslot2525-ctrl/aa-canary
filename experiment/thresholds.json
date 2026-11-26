@@ -6,5 +6,6 @@
   "over_tolerance": 0.0,
   "aa_chance_to_win_low": 0.01,
   "aa_chance_to_win_high": 0.99,
-  "verdict_max_age_minutes": 90
+  "verdict_max_age_minutes": 90,
+  "confirm_statistical_failures": false
 }
