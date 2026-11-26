@@ -1,0 +1,128 @@
+"""Command line: python -m canary <command>
+
+  window   run one A/A window, verify it, update the trust flag
+  watch    run windows forever (the permanent canary)
+  matrix   run a schedule of windows (clean and faulty) and store every record
+  verify   check any experiment by id (sample ratio against its own declared split)
+  status   show the trust flag as a deploy script sees it
+  ship     ship a winner through the gate (refuses when the canary is not green)
+  faults   list the injectable faults
+"""
+import argparse
+import json
+import sys
+import time
+
+from . import trust
+from .config import RESULTS, load_settings
+from .faults import FAULTS
+
+
+def cmd_window(args):
+    from .window import run_window
+    settings = load_settings()
+    record = run_window(
+        settings, fault_name=args.fault, n=args.n, seed=args.seed, conversion_rate=args.rate,
+        publish=not args.no_publish)
+    print(f"verdict: {record['verdict']}" + (f" (failed: {', '.join(record['failed'])})" if record["failed"] else ""))
+    return 0 if record["verdict"] == "TRUSTED" else 1
+
+
+def cmd_watch(args):
+    from .window import run_window
+    settings = load_settings()
+    seed = args.seed
+    while True:
+        record = run_window(settings, n=args.n, seed=seed)
+        print(f"verdict: {record['verdict']} {record['failed'] or ''}", flush=True)
+        seed += 1
+        time.sleep(args.every * 60)
+
+
+def cmd_matrix(args):
+    from .window import run_window
+    settings = load_settings()
+    schedule = json.loads(open(args.schedule, encoding="utf-8").read())
+    out = RESULTS / args.name
+    out.mkdir(parents=True, exist_ok=True)
+    done = {json.loads(p.read_text())["slot"] for p in out.glob("w*.json") if "slot" in json.loads(p.read_text())}
+    for slot, entry in enumerate(schedule["windows"]):
+        if slot in done:
+            continue
+        print(f"--- slot {slot + 1}/{len(schedule['windows'])}", flush=True)
+        record = run_window(settings, fault_name=entry["fault"], n=entry.get("n", schedule.get("n", 400)),
+                            seed=entry["seed"], publish=False, out_dir=out)
+        record["slot"] = slot
+        (out / f"{record['window']}.json").write_text(json.dumps(record, indent=2), encoding="utf-8")
+        if not args.show:
+            print("    stored (verdict hidden until analysis)", flush=True)
+        else:
+            print(f"    verdict {record['verdict']}", flush=True)
+    return 0
+
+
+def cmd_verify(args):
+    from .ship import gate
+    settings = load_settings()
+    allowed, reasons, details = gate(settings, args.experiment)
+    print(json.dumps({"experiment_checks": details["own"]["checks"]}, indent=2, default=str))
+    print("ALLOWED" if allowed else "BLOCKED: " + "; ".join(reasons))
+    return 0 if allowed else 2
+
+
+def cmd_status(_args):
+    trusted, why, document = trust.read(load_settings())
+    print(("GREEN  " if trusted else "RED    ") + why)
+    return 0 if trusted else 2
+
+
+def cmd_ship(args):
+    from .ship import ship
+    return ship(load_settings(), args.experiment, args.winner, dry_run=args.dry_run)
+
+
+def cmd_faults(_args):
+    for fault in FAULTS.values():
+        print(f"{fault.name:18} {fault.description}")
+    return 0
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(prog="canary", description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = parser.add_subparsers(dest="command", required=True)
+    p = sub.add_parser("window")
+    p.add_argument("--fault", default="none", choices=sorted(FAULTS))
+    p.add_argument("--n", type=int, default=400)
+    p.add_argument("--seed", type=int, default=1)
+    p.add_argument("--rate", type=float, default=0.2)
+    p.add_argument("--no-publish", action="store_true")
+    p.set_defaults(func=cmd_window)
+    p = sub.add_parser("watch")
+    p.add_argument("--every", type=float, default=15, help="minutes between windows")
+    p.add_argument("--n", type=int, default=400)
+    p.add_argument("--seed", type=int, default=1000)
+    p.set_defaults(func=cmd_watch)
+    p = sub.add_parser("matrix")
+    p.add_argument("schedule")
+    p.add_argument("--name", required=True, help="results/<name>/")
+    p.add_argument("--show", action="store_true", help="print verdicts as they happen")
+    p.set_defaults(func=cmd_matrix)
+    p = sub.add_parser("verify")
+    p.add_argument("--experiment", type=int, required=True)
+    p.set_defaults(func=cmd_verify)
+    p = sub.add_parser("status")
+    p.set_defaults(func=cmd_status)
+    p = sub.add_parser("ship")
+    p.add_argument("--experiment", type=int, required=True)
+    p.add_argument("--winner", required=True)
+    p.add_argument("--dry-run", action="store_true")
+    p.set_defaults(func=cmd_ship)
+    p = sub.add_parser("faults")
+    p.set_defaults(func=cmd_faults)
+    args = parser.parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

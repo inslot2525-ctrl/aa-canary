@@ -1,0 +1,15 @@
+{
+  "_note": "Dev faults only. Thresholds may be tuned on these. The holdout schedule is separate and sealed by Om.",
+  "n": 400,
+  "windows": [
+    {"fault": "none", "seed": 11},
+    {"fault": "skewed_loss", "seed": 12},
+    {"fault": "nonconverter_loss", "seed": 13},
+    {"fault": "symmetric_loss", "seed": 14},
+    {"fault": "conversion_loss", "seed": 15},
+    {"fault": "event_rename", "seed": 16},
+    {"fault": "tiny_buffer", "seed": 17},
+    {"fault": "stop_reporting", "seed": 18},
+    {"fault": "none", "seed": 19}
+  ]
+}

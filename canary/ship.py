@@ -1,0 +1,80 @@
+"""Ship an experiment winner, but only through the canary gate.
+
+Order is fixed, because on Flagsmith 2.294.0 Pause does not stop serving and a
+rollout cannot be changed after End:
+  1. read the trust flag (fail closed)       2. verify the target experiment itself
+  3. Pause    4. set the winner to 100%      5. confirm new identities get it
+  6. End
+"""
+import uuid
+
+from flagsmith import Flagsmith
+
+from . import trust
+from .flagsmith_api import (Admin, counts_from_results, declared_split, experiment_path, get_experiment,
+                            read_results, rollout_body)
+from .verify import verify
+
+REFUSED = 2
+
+
+def _winner_option(experiment, winner):
+    options = (experiment.get("feature") or {}).get("multivariate_options") or []
+    for option in options:
+        value = next((option.get(k) for k in ("string_value", "integer_value", "boolean_value")
+                      if option.get(k) is not None), None)
+        if str(value) == winner:
+            return option["id"], 100
+    if winner == "control" and len(options) == 1:
+        return options[0]["id"], 0
+    raise SystemExit(f"winner {winner!r} is not a variant of this experiment")
+
+
+def gate(settings, experiment_id, log=print):
+    """Return (allowed, reasons, details) without changing anything."""
+    admin = Admin(settings.api, api_key=settings.admin_key)
+    reasons = []
+    trusted, why, document = trust.read(settings)
+    log(f"canary: {why}")
+    if not trusted:
+        reasons.append(why)
+    experiment = get_experiment(admin, settings.environment_key, experiment_id)
+    results = read_results(admin, settings.environment_key, experiment_id)
+    counted, conversions, inference = counts_from_results(results)
+    declared = declared_split(experiment)
+    own = verify(declared, results, counted, conversions, inference, settings.thresholds)
+    sample = next(c for c in own["checks"] if c["check"] == "sample_ratio")["detail"]
+    log(f"experiment {experiment_id}: declared {declared}, counted {counted}, "
+        f"our SRM p={sample['p_value']}, Flagsmith SRM p={sample['flagsmith_srm_p_value']}")
+    if own["verdict"] != "TRUSTED":
+        reasons.append(f"experiment {experiment_id} failed: {', '.join(own['failed'])}")
+    return not reasons, reasons, {"experiment": experiment, "canary": document, "own": own}
+
+
+def ship(settings, experiment_id, winner, dry_run=False, log=print):
+    allowed, reasons, details = gate(settings, experiment_id, log=log)
+    if not allowed:
+        log("REFUSED: " + "; ".join(reasons))
+        return REFUSED
+    if dry_run:
+        log(f"ALLOWED (dry run): would ship {winner!r} for experiment {experiment_id}")
+        return 0
+    admin = Admin(settings.api, api_key=settings.admin_key)
+    experiment = details["experiment"]
+    path = experiment_path(settings.environment_key, experiment_id)
+    option_id, share = _winner_option(experiment, winner)
+    status = (admin.post(f"{path}/pause/") or {}).get("status")
+    log(f"paused ({status}). Pause does not stop serving, so stop new sessions before this step.")
+    admin.patch(f"{path}/rollout/", rollout_body(option_id, share))
+    log(f"rollout set: {winner} at 100%")
+    sdk = Flagsmith(environment_key=settings.environment_key, api_url=settings.api + "/")
+    flag = experiment["feature"]["name"]
+    probe = [str(sdk.get_identity_flags(f"ship-check-{uuid.uuid4().hex[:12]}").get_flag(flag).value)
+             for _ in range(20)]
+    if any(v != winner for v in probe):
+        log(f"STOPPED before End: new identities got {sorted(set(probe))}, expected only {winner!r}")
+        return REFUSED
+    log("20/20 new identities get the winner")
+    status = (admin.post(f"{path}/complete/") or {}).get("status")
+    log(f"experiment ended ({status}). Shipped {winner!r}.")
+    return 0

@@ -1,0 +1,6 @@
+#!/bin/sh
+# Secret scan before every commit. Install once per clone: git config core.hooksPath .githooks
+PY=python3
+command -v "$PY" >/dev/null 2>&1 || PY=python
+command -v "$PY" >/dev/null 2>&1 || PY="py -3"
+exec $PY scripts/secret_scan.py --staged

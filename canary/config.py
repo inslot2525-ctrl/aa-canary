@@ -1,0 +1,85 @@
+"""Settings and thresholds.
+
+Connection settings come from environment variables or `.env.local` (written by
+`scripts/bootstrap.py`). Thresholds are frozen in `experiment/thresholds.json`
+before any holdout window runs; the defaults below are only used if that file
+is missing.
+"""
+import json
+import os
+from dataclasses import dataclass, field
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+LOCAL_ENV = ROOT / ".env.local"
+THRESHOLDS_FILE = ROOT / "experiment" / "thresholds.json"
+RESULTS = ROOT / "results"
+
+DEFAULT_THRESHOLDS = {
+    # Sample-ratio mismatch: alarm when the chi-square p-value is below this.
+    "srm_alpha": 0.001,
+    # Sent-versus-counted reconciliation, per arm. Counted may fall short of sent
+    # by at most this fraction, and may never exceed sent by more than over_tolerance.
+    "exposure_loss_tolerance": 0.02,
+    "conversion_loss_tolerance": 0.02,
+    "over_tolerance": 0.0,
+    # A/A check: an A/A test has no real difference, so a confident "winner" means bias.
+    "aa_chance_to_win_low": 0.01,
+    "aa_chance_to_win_high": 0.99,
+    # A trust verdict older than this is treated as missing (fail closed).
+    "verdict_max_age_minutes": 90,
+}
+
+
+def _read_env_file(path):
+    values = {}
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                key, value = line.split("=", 1)
+                values[key.strip()] = value.strip()
+    return values
+
+
+@dataclass
+class Settings:
+    url: str
+    admin_key: str
+    project_id: int
+    environment_key: str
+    trust_feature: str = "canary_pipeline_trusted"
+    thresholds: dict = field(default_factory=lambda: dict(DEFAULT_THRESHOLDS))
+
+    @property
+    def api(self):
+        return self.url.rstrip("/") + "/api/v1"
+
+    @property
+    def events_url(self):
+        return self.url.rstrip("/") + "/api/"
+
+
+def load_thresholds():
+    thresholds = dict(DEFAULT_THRESHOLDS)
+    if THRESHOLDS_FILE.exists():
+        thresholds.update(json.loads(THRESHOLDS_FILE.read_text(encoding="utf-8")))
+    return thresholds
+
+
+def load_settings():
+    values = _read_env_file(LOCAL_ENV)
+    values.update({k: v for k, v in os.environ.items() if k.startswith("CANARY_")})
+    missing = [k for k in ("CANARY_FLAGSMITH_URL", "CANARY_ADMIN_KEY", "CANARY_PROJECT_ID",
+                           "CANARY_ENVIRONMENT_KEY") if not values.get(k)]
+    if missing:
+        raise SystemExit(f"missing settings: {', '.join(missing)}. Run scripts/bootstrap.py "
+                         f"or set them as environment variables.")
+    return Settings(
+        url=values["CANARY_FLAGSMITH_URL"],
+        admin_key=values["CANARY_ADMIN_KEY"],
+        project_id=int(values["CANARY_PROJECT_ID"]),
+        environment_key=values["CANARY_ENVIRONMENT_KEY"],
+        trust_feature=values.get("CANARY_TRUST_FEATURE", "canary_pipeline_trusted"),
+        thresholds=load_thresholds(),
+    )

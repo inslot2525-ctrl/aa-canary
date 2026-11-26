@@ -1,0 +1,154 @@
+{
+  "window": "w20261126160854",
+  "finished_at": "2026-11-26T16:10:06+00:00",
+  "fault": "none",
+  "seed": 1,
+  "identities": 200,
+  "conversion_rate": 0.2,
+  "experiment": {
+    "experiment_id": 2,
+    "feature_id": 3,
+    "option_id": 2,
+    "metric_id": 2,
+    "flag": "aa_canary_w20261126160854",
+    "event": "aa_convert_w20261126160854"
+  },
+  "declared_split": {
+    "treatment": 50.0,
+    "control": 50.0
+  },
+  "sent": {
+    "identities": 200,
+    "exposures": {
+      "treatment": 104,
+      "control": 96
+    },
+    "conversions": {
+      "treatment": 14,
+      "control": 16
+    },
+    "not_in_experiment": 0,
+    "sdk_dropped_events": 0,
+    "seconds": 4.8
+  },
+  "counted": {
+    "exposures": {
+      "control": 96,
+      "treatment": 104
+    },
+    "conversions": {
+      "control": 16,
+      "treatment": 14
+    }
+  },
+  "flagsmith": {
+    "srm_p_value": null,
+    "inference": {
+      "treatment": {
+        "lift": -0.1923076923076923,
+        "ci_low": -0.729250106977086,
+        "ci_high": 0.34463472236170145,
+        "chance_to_win": 0.2413497005407319
+      }
+    },
+    "as_of": "2026-11-26T16:10:01.450435Z",
+    "last_error_at": null
+  },
+  "verdict": "TRUSTED",
+  "failed": [],
+  "checks": [
+    {
+      "check": "results_available",
+      "ok": true,
+      "blocking": true,
+      "detail": {
+        "as_of": "2026-11-26T16:10:01.450435Z",
+        "last_error_at": null,
+        "identities_counted": 200
+      }
+    },
+    {
+      "check": "sample_ratio",
+      "ok": true,
+      "blocking": true,
+      "detail": {
+        "declared_split": {
+          "treatment": 50.0,
+          "control": 50.0
+        },
+        "counted": {
+          "control": 96,
+          "treatment": 104
+        },
+        "p_value": 0.5716076449533316,
+        "alpha": 0.001,
+        "flagsmith_srm_p_value": null
+      }
+    },
+    {
+      "check": "exposure_reconciliation",
+      "ok": true,
+      "blocking": true,
+      "detail": [
+        {
+          "arm": "control",
+          "sent": 96,
+          "counted": 96,
+          "ratio": 1.0,
+          "ok": true
+        },
+        {
+          "arm": "treatment",
+          "sent": 104,
+          "counted": 104,
+          "ratio": 1.0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "check": "conversion_reconciliation",
+      "ok": true,
+      "blocking": true,
+      "detail": [
+        {
+          "arm": "control",
+          "sent": 16,
+          "counted": 16,
+          "ratio": 1.0,
+          "ok": true
+        },
+        {
+          "arm": "treatment",
+          "sent": 14,
+          "counted": 14,
+          "ratio": 1.0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "check": "aa_no_winner",
+      "ok": true,
+      "blocking": true,
+      "detail": {
+        "chance_to_win": {
+          "treatment": 0.2413497005407319
+        },
+        "allowed": [
+          0.01,
+          0.99
+        ]
+      }
+    }
+  ],
+  "thresholds": {
+    "srm_alpha": 0.001,
+    "exposure_loss_tolerance": 0.02,
+    "conversion_loss_tolerance": 0.02,
+    "over_tolerance": 0.0,
+    "aa_chance_to_win_low": 0.01,
+    "aa_chance_to_win_high": 0.99,
+    "verdict_max_age_minutes": 90
+  }
+}

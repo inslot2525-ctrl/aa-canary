@@ -1,0 +1,10 @@
+{
+  "_status": "DRAFT. Om reviews and co-signs before the holdout lock. Do not change after the lock.",
+  "srm_alpha": 0.001,
+  "exposure_loss_tolerance": 0.02,
+  "conversion_loss_tolerance": 0.02,
+  "over_tolerance": 0.0,
+  "aa_chance_to_win_low": 0.01,
+  "aa_chance_to_win_high": 0.99,
+  "verdict_max_age_minutes": 90
+}
