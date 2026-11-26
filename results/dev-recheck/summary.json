@@ -1,0 +1,117 @@
+{
+  "windows": 4,
+  "clean_windows": 1,
+  "false_alarms": 0,
+  "faulty_windows": 3,
+  "detected": 3,
+  "by_fault": {
+    "nonconverter_loss": {
+      "windows": 1,
+      "flagged": 1,
+      "checks": {
+        "exposure_reconciliation": 1
+      }
+    },
+    "conversion_loss": {
+      "windows": 1,
+      "flagged": 1,
+      "checks": {
+        "conversion_reconciliation": 1
+      }
+    },
+    "symmetric_loss": {
+      "windows": 1,
+      "flagged": 1,
+      "checks": {
+        "exposure_reconciliation": 1,
+        "conversion_reconciliation": 1
+      }
+    },
+    "none": {
+      "windows": 1,
+      "flagged": 0,
+      "checks": {}
+    }
+  },
+  "rows": [
+    {
+      "slot": 0,
+      "window": "w20261126183756",
+      "fault": "nonconverter_loss",
+      "verdict": "UNTRUSTED",
+      "failed": [
+        "exposure_reconciliation"
+      ],
+      "sent": {
+        "control": 192,
+        "treatment": 208
+      },
+      "counted": {
+        "control": 192,
+        "treatment": 155
+      },
+      "own_srm_p": 0.04700400995954717,
+      "flagsmith_srm_p": null,
+      "chance_to_win": 0.9579093119230908
+    },
+    {
+      "slot": 1,
+      "window": "w20261126184428",
+      "fault": "conversion_loss",
+      "verdict": "UNTRUSTED",
+      "failed": [
+        "conversion_reconciliation"
+      ],
+      "sent": {
+        "control": 213,
+        "treatment": 187
+      },
+      "counted": {
+        "control": 213,
+        "treatment": 187
+      },
+      "own_srm_p": 0.19360096917122083,
+      "flagsmith_srm_p": null,
+      "chance_to_win": 0.7999029973762608
+    },
+    {
+      "slot": 2,
+      "window": "w20261126184555",
+      "fault": "symmetric_loss",
+      "verdict": "UNTRUSTED",
+      "failed": [
+        "exposure_reconciliation",
+        "conversion_reconciliation"
+      ],
+      "sent": {
+        "treatment": 203,
+        "control": 197
+      },
+      "counted": {
+        "control": 148,
+        "treatment": 155
+      },
+      "own_srm_p": 0.6875813695012716,
+      "flagsmith_srm_p": null,
+      "chance_to_win": 0.15279249897914776
+    },
+    {
+      "slot": 3,
+      "window": "w20261126185228",
+      "fault": "none",
+      "verdict": "TRUSTED",
+      "failed": [],
+      "sent": {
+        "control": 192,
+        "treatment": 208
+      },
+      "counted": {
+        "control": 192,
+        "treatment": 208
+      },
+      "own_srm_p": 0.4237107971667937,
+      "flagsmith_srm_p": null,
+      "chance_to_win": 0.6415660207337265
+    }
+  ]
+}
