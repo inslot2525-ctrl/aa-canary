@@ -90,7 +90,11 @@ computes its own sample-ratio check from each experiment's declared split.
 | 30% of treatment non-converter exposures lost | **97.0%** | fails (p = 0.00047) | reconciliation and our SRM check |
 | clean | 36.2% | passes | nothing to catch: no winner |
 
-The red/green gate behaviour, including a real rollout through the gate, is in
+After the pipeline was fixed and the canary turned green, `canary ship` still
+refused the 99.3% experiment, because it had been collecting data while the
+canary was red. Rerun on the fixed pipeline, the same button showed no winner
+(6.6% chance), so nothing shipped (`results/video-take/`). The red/green gate
+behaviour, including a real rollout through the gate, is in
 `results/gate-demo/transcript.txt`.
 
 **Dev fault sweep** (400 identities per window, thresholds untouched, `results/dev-sweep-1/`):
