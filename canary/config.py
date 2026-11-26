@@ -33,6 +33,13 @@ DEFAULT_THRESHOLDS = {
     # If true, a window that fails only statistical checks (sample_ratio, aa_no_winner) is
     # confirmed with one more window before the canary turns red.
     "confirm_statistical_failures": False,
+    # Flagsmith's own rules (docs.flagsmith.com/experimentation/statistics): the sample-ratio check runs from
+    # 100 identities; a winner needs >95% chance to win, a credible interval clear of zero, and at least
+    # 50 identities and 5 conversions in every arm.
+    "srm_min_identities": 100,
+    "winner_chance_to_win": 0.95,
+    "min_identities_per_arm": 50,
+    "min_conversions_per_arm": 5,
 }
 
 

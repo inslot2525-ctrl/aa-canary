@@ -33,11 +33,15 @@ def verify(declared, results, counted, counted_conversions, inference, threshold
 
     own_p = srm_p_value(counted, declared) if has_data else None
     flagsmith_p = (payload or {}).get("srm_p_value")
+    srm_min = thresholds.get("srm_min_identities", 0)
+    too_few = has_data and sum(counted.values()) < srm_min
     checks.append(_check(
         "sample_ratio",
-        own_p is not None and own_p >= thresholds["srm_alpha"],
+        too_few or (own_p is not None and own_p >= thresholds["srm_alpha"]),
         {"declared_split": declared, "counted": counted, "p_value": own_p,
-         "alpha": thresholds["srm_alpha"], "flagsmith_srm_p_value": flagsmith_p}))
+         "alpha": thresholds["srm_alpha"], "flagsmith_srm_p_value": flagsmith_p,
+         "not_checked": f"fewer than {srm_min} identities" if too_few else None},
+        blocking=not too_few))
 
     if sent is not None:
         rows = reconcile(sent.get("exposures", {}), counted,

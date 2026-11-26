@@ -58,8 +58,8 @@ def main():
             sys.exit("could not create the demo experiment")
         experiment = int(match.group(1))
 
-    title("Every check on the experiment's own numbers passes")
-    run("-m", "canary", "verify", "--experiment", str(experiment))
+    title("Every check on the experiment's own numbers passes, even Flagsmith's rule for a winner")
+    run("-m", "canary", "verify", "--experiment", str(experiment), "--winner", "treatment")
 
     title("aa-canary: an A/A test through the same pipeline, counting what was sent")
     run("-m", "canary", "window", "--fault", "conversion_loss")

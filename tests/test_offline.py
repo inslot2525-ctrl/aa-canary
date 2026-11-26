@@ -98,6 +98,29 @@ class Verifier(unittest.TestCase):
         self.assertLess(out["own_srm_p_value"], 0.001)
 
 
+class DecisionRule(unittest.TestCase):
+    def test_flagsmith_winner_rule(self):
+        from canary.ship import decision_problems
+        counted, conv = {"control": 500, "treatment": 500}, {"control": 40, "treatment": 70}
+        good = {"treatment": {"chance_to_win": 0.99, "ci_low": 0.1}}
+        self.assertEqual(decision_problems("treatment", counted, conv, good, T), [])
+        self.assertEqual(decision_problems("control", counted, conv, {}, T), [])
+        self.assertEqual(len(decision_problems("treatment", counted, conv,
+                                               {"treatment": {"chance_to_win": 0.96, "ci_low": -0.02}}, T)), 1)
+        self.assertEqual(len(decision_problems("treatment", counted, conv,
+                                               {"treatment": {"chance_to_win": 0.84, "ci_low": -0.14}}, T)), 2)
+        few = decision_problems("treatment", {"control": 40, "treatment": 500}, {"control": 3, "treatment": 70},
+                                good, T)
+        self.assertEqual(len(few), 1)
+        self.assertIn("control has 40 identities", few[0])
+
+    def test_srm_not_checked_below_100_identities(self):
+        out = run(results(60, 30, 6, 3), aa=False)
+        check = next(c for c in out["checks"] if c["check"] == "sample_ratio")
+        self.assertFalse(check["blocking"])
+        self.assertNotIn("sample_ratio", out["failed"])
+
+
 class Confirmation(unittest.TestCase):
     def test_only_statistical_failures_are_confirmed(self):
         from canary.window import needs_confirmation

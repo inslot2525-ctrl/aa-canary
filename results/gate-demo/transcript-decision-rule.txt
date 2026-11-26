@@ -1,0 +1,30 @@
+## 1. fresh canary window (clean pipeline)
+window w20261126203538: creating A/A experiment aa_canary_w20261126203538
+window w20261126203538: sending 400 known identities
+  sent 100/400 identities (6s)
+  sent 200/400 identities (10s)
+  sent 300/400 identities (15s)
+  sent 400/400 identities (20s)
+window w20261126203538: sent {'treatment': 178, 'control': 222} exposures, {'control': 48, 'treatment': 36} conversions
+  results attempt 1: 400 identities counted (sent 400)
+window w20261126203538: trust flag updated
+verdict: TRUSTED
+## 2. verify the clean, no-effect experiment 44 with treatment as the proposed winner
+Experiment 44: New checkout button (1126184339)
+  Flagsmith says: treatment 6.6% chance to win; conversions counted {'control': 104, 'treatment': 97}
+  PASS  results computed (2000 identities, as of 2026-11-26T18:46:13.857075Z)
+  PASS  split {'control': 943, 'treatment': 1057} vs declared {'treatment': 50.0, 'control': 50.0}: p = 0.0108 (Flagsmith's own value: None)
+  Experiment checks: all pass
+  Flagsmith's rule for calling 'treatment' the winner: NOT met: treatment has 6.6% chance to win (needs over 95%); treatment's credible interval does not clear zero (low end -0.3863181431402)
+Gate: BLOCKED: not a winner by Flagsmith's own rule: treatment has 6.6% chance to win (needs over 95%); treatment's credible interval does not clear zero (low end -0.3863181431402)
+exit=2
+## 3. try to ship treatment
+canary: canary verdict TRUSTED (0 min old, window w20261126203538)
+experiment 44: declared {'treatment': 50.0, 'control': 50.0}, counted {'control': 943, 'treatment': 1057}, our SRM p=0.010799590882009196, Flagsmith SRM p=None
+REFUSED: not a winner by Flagsmith's own rule: treatment has 6.6% chance to win (needs over 95%); treatment's credible interval does not clear zero (low end -0.3863181431402)
+exit=2
+## 4. keep control instead
+canary: canary verdict TRUSTED (0 min old, window w20261126203538)
+experiment 44: declared {'treatment': 50.0, 'control': 50.0}, counted {'control': 943, 'treatment': 1057}, our SRM p=0.010799590882009196, Flagsmith SRM p=None
+ALLOWED (dry run): would ship 'control' for experiment 44
+exit=0

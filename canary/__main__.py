@@ -122,7 +122,7 @@ def cmd_matrix(args):
 def cmd_verify(args):
     from .ship import gate
     settings = load_settings()
-    allowed, reasons, details = gate(settings, args.experiment, log=(lambda *_: None))
+    allowed, reasons, details = gate(settings, args.experiment, log=(lambda *_: None), winner=args.winner)
     if args.json:
         print(json.dumps({"allowed": allowed, "reasons": reasons, "experiment_checks": details["own"]["checks"]},
                          indent=2, default=str))
@@ -143,6 +143,11 @@ def cmd_verify(args):
           f"{sample['declared_split']}: p = {'n/a' if p_value is None else f'{p_value:.3g}'} "
           f"(Flagsmith's own value: {sample['flagsmith_srm_p_value']})")
     print("  Experiment checks: " + ("all pass" if own["verdict"] == "TRUSTED" else "FAILED: " + ", ".join(own["failed"])))
+    if args.winner and args.winner != "control":
+        problems = details.get("decision_problems") or []
+        print(f"  Flagsmith's rule for calling {args.winner!r} the winner: "
+              + ("met (>95% chance to win, interval clear of zero, enough data)" if not problems
+                 else "NOT met: " + "; ".join(problems)))
     print("Gate: " + ("ALLOWED" if allowed else "BLOCKED: " + "; ".join(reasons)))
     return 0 if allowed else 2
 
@@ -191,6 +196,7 @@ def main(argv=None):
     p = sub.add_parser("verify")
     p.add_argument("--experiment", type=int, required=True)
     p.add_argument("--json", action="store_true")
+    p.add_argument("--winner", help="also check Flagsmith's rule for calling this variant the winner")
     p.set_defaults(func=cmd_verify)
     p = sub.add_parser("status")
     p.set_defaults(func=cmd_status)

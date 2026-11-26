@@ -34,6 +34,14 @@ Flagsmith counted 294 of 400 exposures and 0 of 74 conversions. The SDK raised
 no error (`results/dev-sweep-1/`, fault `tiny_buffer`). With the default
 buffer (1000) and `flush_events()`, every window reconciled exactly.
 
+This matters because the
+[Run an experiment](https://docs.flagsmith.com/experimentation/run-an-experiment)
+troubleshooting page suggests `max_buffer_items=1` for short Python scripts, so
+that events aren't left in the buffer at exit. In our test, that setting lost
+more data under rapid traffic than it saved. Calling `flush_events()` before
+exit kept everything. We haven't tested slow traffic, where the setting may be
+harmless.
+
 ## 4. A ratio test cannot see symmetric loss
 
 With 25% of exposures lost in both arms, counted arms were 163/149 against

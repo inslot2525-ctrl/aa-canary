@@ -12,8 +12,9 @@ aa-canary runs a permanent A/A experiment on self-hosted Flagsmith 2.294.0. Each
 identities through the official Python SDK, keeps a ledger of what was sent, reads Flagsmith's results back
 and decides TRUSTED / UNTRUSTED / NO_DATA. The verdict is written to a Flagsmith flag
 (`canary_pipeline_trusted`). `canary ship` refuses to roll out an experiment winner when that flag is red,
-missing or stale, when the experiment fails its own sample-ratio check, or when the experiment was
-collecting data while the canary was red.
+missing or stale, when the experiment fails its own sample-ratio check, when the experiment was
+collecting data while the canary was red, or when the proposed winner fails Flagsmith's documented rule
+(>95% chance to win, credible interval clear of zero, 50 identities and 5 conversions per arm).
 
 The differentiator, verified against about 11 competing entries: **they only check the numbers Flagsmith
 shows; we reconcile them against what was actually sent.** The hero result is a 99.3% fake win with a

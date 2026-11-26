@@ -37,6 +37,9 @@ script reads it with a normal SDK call. `canary ship` refuses to roll out a
 winner while the flag is red, missing or stale, and it keeps refusing an
 experiment that was collecting data while the canary was red, even after the
 pipeline is fixed: that data is already damaged, so the experiment must be rerun.
+It also applies Flagsmith's own rule for calling a winner (over 95% chance to
+win, a credible interval clear of zero, at least 50 identities and 5
+conversions per arm), so it won't ship on noise either.
 
 > Built during Toggle Wars (Nov 26-29, 2026), Track 03. All traffic is synthetic
 > and labelled. Every number in this README comes from a file in `results/`.
@@ -50,6 +53,13 @@ that reads only Flagsmith's own numbers can catch a skewed split or an arm with
 zero conversions. It can't see **partial** loss that keeps the split balanced:
 for that you need to know what was sent. An A/A test with a ledger is the
 cheapest way to know.
+
+Flagsmith's own guide to [A/A testing](https://www.flagsmith.com/blog/aa-testing)
+describes an A/A test as calibration, suggests cross-checking the experiment
+tool's basic numbers against an independent source, and warns that one clean
+run is only a checkpoint: "A clean result does not buy you permanent trust."
+aa-canary does both continuously. The ledger is the independent source, and a
+fresh A/A window runs every few minutes.
 
 On Flagsmith 2.294.0 the results API returned `srm_p_value: null` for every
 experiment we ran (see Flagsmith draft PR
@@ -234,6 +244,11 @@ The protocol, fixed in `experiment/PREREGISTRATION.md`:
   test the pipeline, not users.
 - A passing canary means "no fault detected in the tested paths", not that
   results are correct.
+- Tested only with the Flagsmith-database warehouse on self-hosted 2.294.0,
+  which Flagsmith's docs describe as meant for trying out experimentation.
+  ClickHouse and Databricks warehouses are untested.
+- At 400 identities per window, only reconciliation fired in our dev runs. The
+  sample-ratio check needs much more traffic to see moderate loss.
 
 ## Built Nov 26-29, 2026
 

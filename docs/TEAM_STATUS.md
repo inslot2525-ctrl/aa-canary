@@ -14,12 +14,13 @@ All commands are in [`RUNBOOK.md`](RUNBOOK.md).
 - A/A canary on self-hosted Flagsmith 2.294.0, with fault injection and the verifier (sent-vs-counted
   reconciliation, our own sample-ratio check, the A/A check, data present)
 - A trust flag in Flagsmith, and `canary ship`, which refuses when the canary is red, missing or stale. It also
-  refuses an experiment that collected data while the canary was red, even after the fix.
+  refuses an experiment that collected data while the canary was red, even after the fix, and applies
+  Flagsmith's documented winner rule (over 95%, interval clear of zero, 50 identities and 5 conversions per arm).
 - Docker service, GitHub Action deploy gate, results page, readable `canary verify`
 - Holdout tooling: `scripts/seal.py`, and the sealed-hash check in `canary matrix`
 - One-take video script, `scripts/demo_video.py`, tested end to end
 - `pip install` gives a `canary` command; `canary init` adopts an existing Flagsmith project
-- 21 offline tests, a secret-scan hook, and CI
+- 23 offline tests, a secret-scan hook, and CI
 
 **Results so far (all in `results/`):**
 
@@ -29,6 +30,7 @@ All commands are in [`RUNBOOK.md`](RUNBOOK.md).
 | After the fix | The old experiment is still refused. The rerun on the clean pipeline shows no winner (6.6%). |
 | Dev fault sweep | **7/7** faults flagged; re-check after a code change: 3/3 |
 | Clean windows | **2/20** false alarms, both from statistical checks. Reconciliation never misfired. |
+| Flagsmith's docs | Their A/A guide says one clean A/A run "does not buy you permanent trust". The canary runs continuously. Their docs suggest `max_buffer_items=1` for short scripts; under rapid traffic it lost all 74 conversions in our test (`docs/FLAGSMITH_NOTES.md`). |
 | Competitors | About 11 entries do "don't ship a bad experiment". None counts what was sent. See the scan in the team chat. |
 
 **Missing, and it decides the result:** the sealed holdout, the video, a public repo, and the submission.

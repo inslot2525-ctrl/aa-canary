@@ -7,5 +7,9 @@
   "aa_chance_to_win_low": 0.01,
   "aa_chance_to_win_high": 0.99,
   "verdict_max_age_minutes": 90,
-  "confirm_statistical_failures": false
+  "confirm_statistical_failures": false,
+  "srm_min_identities": 100,
+  "winner_chance_to_win": 0.95,
+  "min_identities_per_arm": 50,
+  "min_conversions_per_arm": 5
 }

@@ -30,7 +30,27 @@ def _winner_option(experiment, winner):
     raise SystemExit(f"winner {winner!r} is not a variant of this experiment")
 
 
-def gate(settings, experiment_id, log=print):
+def decision_problems(winner, counted, conversions, inference, thresholds):
+    """Flagsmith's documented rule for calling a winner. Keeping control needs no evidence."""
+    if winner is None or winner == "control":
+        return []
+    problems = []
+    for arm in sorted(set(counted) | {"control", winner}):
+        n, c = counted.get(arm, 0), conversions.get(arm, 0)
+        if n < thresholds["min_identities_per_arm"] or c < thresholds["min_conversions_per_arm"]:
+            problems.append(f"{arm} has {n} identities and {c} conversions (needs "
+                            f"{thresholds['min_identities_per_arm']} and {thresholds['min_conversions_per_arm']})")
+    stats = (inference or {}).get(winner) or {}
+    chance, low = stats.get("chance_to_win"), stats.get("ci_low")
+    if chance is None or chance <= thresholds["winner_chance_to_win"]:
+        problems.append(f"{winner} has {'no' if chance is None else f'{chance:.1%}'} chance to win "
+                        f"(needs over {thresholds['winner_chance_to_win']:.0%})")
+    if low is None or low <= 0:
+        problems.append(f"{winner}'s credible interval does not clear zero (low end {low})")
+    return problems
+
+
+def gate(settings, experiment_id, log=print, winner=None):
     """Return (allowed, reasons, details) without changing anything."""
     admin = Admin(settings.api, api_key=settings.admin_key)
     reasons = []
@@ -48,15 +68,19 @@ def gate(settings, experiment_id, log=print):
         f"our SRM p={sample['p_value']}, Flagsmith SRM p={sample['flagsmith_srm_p_value']}")
     if own["verdict"] != "TRUSTED":
         reasons.append(f"experiment {experiment_id} failed: {', '.join(own['failed'])}")
+    problems = decision_problems(winner, counted, conversions, inference, settings.thresholds)
+    if problems:
+        reasons.append(f"not a winner by Flagsmith's own rule: {'; '.join(problems)}")
     if trust.tainted_by_red_canary(experiment.get("started_at"), document):
         reasons.append(f"experiment {experiment_id} started {experiment.get('started_at')} and was collecting data "
                        f"while the canary was red (last red {document.get('last_untrusted_at')}); rerun it")
     return not reasons, reasons, {"experiment": experiment, "canary": document, "own": own,
-                                  "inference": inference, "conversions": conversions}
+                                  "inference": inference, "conversions": conversions,
+                                  "decision_problems": problems}
 
 
 def ship(settings, experiment_id, winner, dry_run=False, log=print):
-    allowed, reasons, details = gate(settings, experiment_id, log=log)
+    allowed, reasons, details = gate(settings, experiment_id, log=log, winner=winner)
     if not allowed:
         log("REFUSED: " + "; ".join(reasons))
         return REFUSED
