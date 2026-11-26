@@ -124,6 +124,9 @@ docker compose --env-file .env.stack up -d --wait                   # Flagsmith 
 .venv/bin/python -m canary faults                                   # all injectable faults
 ```
 
+On Windows, use `.venv\Scripts\python` wherever this says `.venv/bin/python`.
+Offline tests: `python -m unittest discover -s tests`.
+
 ### Run the canary permanently (Docker)
 
 ```bash
