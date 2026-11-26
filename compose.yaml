@@ -66,3 +66,17 @@ services:
     depends_on:
       migrate-db:
         condition: service_completed_successfully
+
+  # The canary itself. Start with: docker compose --env-file .env.stack --profile canary up -d
+  # Reads CANARY_* settings from .env.local (written by scripts/bootstrap.py).
+  canary:
+    profiles: [canary]
+    build: .
+    restart: unless-stopped
+    env_file:
+      - path: .env.local
+        required: false
+    environment:
+      CANARY_FLAGSMITH_URL: http://flagsmith:8000
+    depends_on:
+      - flagsmith

@@ -81,6 +81,13 @@ docker compose --env-file .env.stack up -d --wait                   # Flagsmith 
 .venv/bin/python -m canary faults                                   # all injectable faults
 ```
 
+### Run the canary permanently (Docker)
+
+```bash
+docker compose --env-file .env.stack --profile canary up -d   # one A/A window every 15 minutes
+docker compose --env-file .env.stack --profile canary run --rm canary status
+```
+
 ### Use it on your own Flagsmith
 
 Set `CANARY_FLAGSMITH_URL`, `CANARY_ADMIN_KEY` (organisation API key),
