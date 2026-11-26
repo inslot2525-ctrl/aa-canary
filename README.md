@@ -203,7 +203,7 @@ canary watch --every 15                # the permanent canary
 ```
 
 Gate rollouts with `canary ship --experiment <id> --winner <variant>`, the
-GitHub Action below, or by reading the `canary_pipeline_trusted` flag yourself:
+GitHub Action above, or by reading the `canary_pipeline_trusted` flag yourself:
 treat off, missing or stale as "do not ship".
 
 ## How the evaluation was protected

@@ -4,6 +4,9 @@ Single source of truth for who does what. Updated Fri Nov 27, 00:30 IST.
 Deadline: **Sun Nov 29, 20:00 IST**. Our target: submitted by **Sun 14:30**.
 All commands are in [`RUNBOOK.md`](RUNBOOK.md).
 
+> **Om: start with [`HANDOVER.md`](HANDOVER.md).** It has the prompt for your Claude to study the project first,
+> and everything you need if Aditya isn't reachable.
+
 ## Where we are
 
 **Built and pushed (CI green):**
@@ -15,6 +18,7 @@ All commands are in [`RUNBOOK.md`](RUNBOOK.md).
 - Docker service, GitHub Action deploy gate, results page, readable `canary verify`
 - Holdout tooling: `scripts/seal.py`, and the sealed-hash check in `canary matrix`
 - One-take video script, `scripts/demo_video.py`, tested end to end
+- `pip install` gives a `canary` command; `canary init` adopts an existing Flagsmith project
 - 21 offline tests, a secret-scan hook, and CI
 
 **Results so far (all in `results/`):**
