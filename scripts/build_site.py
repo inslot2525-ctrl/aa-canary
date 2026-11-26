@@ -38,7 +38,7 @@ def matrix_section(name, summary):
     return f"""
 <section>
   <h2>{esc(name)}</h2>
-  <p class="lede">Faulty windows flagged: <b>{summary['detected']}/{summary['faulty_windows']}</b>.
+  <p class="lede">{f"Faulty windows flagged: <b>{summary['detected']}/{summary['faulty_windows']}</b>. " if summary['faulty_windows'] else ""}
   Clean windows flagged (false alarms): <b>{summary['false_alarms']}/{summary['clean_windows']}</b>.</p>
   <div class="scroll"><table>
     <thead><tr><th>Fault</th><th>Sent exposures</th><th>Counted by Flagsmith</th><th>Our SRM p</th>
@@ -75,8 +75,11 @@ def main():
     sections = []
     demos = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((RESULTS / "demo").glob("*.json"))]
     sections.append(demo_section(demos))
-    for folder in sorted(p for p in RESULTS.iterdir() if p.is_dir() and (p / "summary.json").exists()):
-        title = {"holdout": "Holdout (sealed faults, thresholds locked before the run)"}.get(
+    order = {"holdout": 0, "dev-sweep-1": 1, "dev-clean-20": 2}
+    folders = [p for p in RESULTS.iterdir() if p.is_dir() and (p / "summary.json").exists()]
+    for folder in sorted(folders, key=lambda p: (order.get(p.name, 9), p.name)):
+        title = {"holdout": "Holdout (sealed faults, thresholds locked before the run)",
+         "dev-sweep-1": "Dev fault sweep", "dev-clean-20": "Dev clean windows (false-alarm check)"}.get(
             folder.name, f"Dev run: {folder.name}")
         sections.append(matrix_section(title, json.loads((folder / "summary.json").read_text(encoding="utf-8"))))
     page = f"""<!doctype html>
