@@ -55,8 +55,9 @@ and check it plays while logged out.
 
 ## Step 5: going public and submitting
 
-- **Making the repo public needs the owner (Aditya) or admin access.** If Aditya won't be around on
-  Saturday, ask him today to change your role to Admin (Settings → Collaborators).
+- **Aditya makes the repo public on Saturday night** (it needs the owner). Before he does, make sure
+  everything you want in it is pushed. If he isn't reachable by Sat 22:00, message him: the submission
+  needs a public repo.
 - Before going public, run `python scripts/secret_scan.py --history`. It must print "clean".
 - Submit on Sunday between 13:30 and 14:30 IST: repo URL, video URL, Track 03, both members. Screenshot the
   confirmation. The hard deadline is 20:00.
