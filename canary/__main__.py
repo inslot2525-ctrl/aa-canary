@@ -148,6 +148,8 @@ def cmd_verify(args):
         print(f"  Flagsmith's rule for calling {args.winner!r} the winner: "
               + ("met (>95% chance to win, interval clear of zero, enough data)" if not problems
                  else "NOT met: " + "; ".join(problems)))
+    if args.no_gate:
+        return 0 if own["verdict"] == "TRUSTED" else 2
     print("Gate: " + ("ALLOWED" if allowed else "BLOCKED: " + "; ".join(reasons)))
     return 0 if allowed else 2
 
@@ -197,6 +199,7 @@ def main(argv=None):
     p.add_argument("--experiment", type=int, required=True)
     p.add_argument("--json", action="store_true")
     p.add_argument("--winner", help="also check Flagsmith's rule for calling this variant the winner")
+    p.add_argument("--no-gate", action="store_true", help="show only the experiment's own checks")
     p.set_defaults(func=cmd_verify)
     p = sub.add_parser("status")
     p.set_defaults(func=cmd_status)
