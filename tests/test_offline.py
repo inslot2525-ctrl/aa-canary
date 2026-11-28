@@ -237,5 +237,35 @@ class TrustReader(unittest.TestCase):
         self.assertIn("cannot read trust flag", why)
 
 
+class Message(unittest.TestCase):
+    def test_lost_conversions_are_spelled_out(self):
+        record = json.loads((Path(__file__).resolve().parent.parent / "results/dev/w20261128083620.json").read_text(encoding="utf-8"))
+        text = trust.describe(record["verdict"], record["checks"])
+        self.assertTrue(text.startswith("UNTRUSTED: control conversions: 29 sent, 21 counted (-28%)"))
+        self.assertIn("Don't ship", text)
+
+    def test_other_failures_and_green(self):
+        checks = [{"check": "sample_ratio", "ok": False, "blocking": True,
+                   "detail": {"counted": {"control": 235, "treatment": 165}, "p_value": 0.00047}},
+                  {"check": "aa_no_winner", "ok": False, "blocking": True,
+                   "detail": {"chance_to_win": {"treatment": 0.0028}}}]
+        text = trust.describe("UNTRUSTED", checks)
+        self.assertIn("split 235/165", text)
+        self.assertIn("treatment 0.3%", text)
+        self.assertIn("could not finish (Timeout)", trust.describe("NO_DATA", error="Timeout"))
+        self.assertTrue(trust.describe("TRUSTED").startswith("TRUSTED"))
+
+
+class Replay(unittest.TestCase):
+    def test_fake_win_passes_own_checks_and_fails_reconciliation(self):
+        from canary.replay import replay
+        lines = []
+        self.assertEqual(replay(log=lines.append), 0)
+        text = " | ".join(lines)
+        self.assertIn("99.3% chance to win", text)
+        self.assertIn("verdict TRUSTED", text)
+        self.assertIn("UNTRUSTED: control conversions: 94 sent, 71 counted", text)
+
+
 if __name__ == "__main__":
     unittest.main()

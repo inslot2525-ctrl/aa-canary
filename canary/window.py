@@ -94,6 +94,7 @@ def run_window(settings, fault_name="none", n=400, seed=1, conversion_rate=0.2, 
     (out_dir / f"{window_id}.json").write_text(json.dumps(record, indent=2), encoding="utf-8")
     if publish:
         trust.publish(admin, settings, record["verdict"], window_id,
-                      {"failed": record["failed"], "own_srm_p_value": outcome["own_srm_p_value"]})
+                      {"failed": record["failed"], "own_srm_p_value": outcome["own_srm_p_value"]},
+                      message=trust.describe(record["verdict"], outcome["checks"]))
         log(f"window {window_id}: trust flag updated")
     return record

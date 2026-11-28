@@ -155,16 +155,20 @@ about Flagsmith itself are in [`docs/FLAGSMITH_NOTES.md`](docs/FLAGSMITH_NOTES.m
 - **Analysis:** counts, conversions and chance-to-win come from Flagsmith's
   results API. The canary recomputes only what it needs for an independent check.
 - **Distribution of the verdict:** the trust verdict is a Flagsmith flag, so any
-  service reads it with a normal SDK call. With Flagsmith removed, the canary
+  service reads it with a normal SDK call. Its value carries a plain-English
+  reason that shows in the dashboard and in `canary status`, for example
+  `UNTRUSTED: treatment exposures: 203 sent, 156 counted (-23%) ...`. With Flagsmith removed, the canary
   has nothing to measure and the gate stays shut.
 - **Rollout:** `canary ship` uses Flagsmith's Pause, rollout and End endpoints.
 
 ## See the results without installing anything
 
 Every window, ledger and verdict is in `results/` as JSON. With Python only (no
-Docker, no Flagsmith, no keys):
+Docker, no Flagsmith server, no keys):
 
 ```bash
+pip install -r requirements.txt
+python -m canary replay                          # the 99.3% fake win, run through the real checks
 python scripts/report.py results/dev-sweep-1     # fault sweep table
 python scripts/report.py results/dev-clean-20    # false-alarm run
 python scripts/build_site.py                     # rebuild site/index.html from results/

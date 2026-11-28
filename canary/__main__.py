@@ -8,6 +8,7 @@
   status   show the trust flag as a deploy script sees it
   ship     ship a winner through the gate (refuses when the canary is not green)
   faults   list the injectable faults
+  replay   the 99.3% fake-win story from saved results (no Flagsmith needed)
 """
 import argparse
 import json
@@ -42,7 +43,8 @@ def cmd_watch(args):
             print(f"window failed: {error.__class__.__name__}: {str(error)[:200]}", flush=True)
             try:
                 trust.publish(Admin(settings.api, api_key=settings.admin_key), settings, "NO_DATA",
-                              f"error-{int(time.time())}", {"failed": ["window_error"], "error": str(error)[:200]})
+                              f"error-{int(time.time())}", {"failed": ["window_error"], "error": str(error)[:200]},
+                              message=trust.describe("NO_DATA", error=error.__class__.__name__))
             except Exception:
                 pass  # Flagsmith unreachable: the verdict goes stale and the gate closes on its own
         seed += 1
@@ -157,12 +159,19 @@ def cmd_verify(args):
 def cmd_status(_args):
     trusted, why, document = trust.read(load_settings(read_only=True))
     print(("GREEN  " if trusted else "RED    ") + why)
+    if not trusted and document and document.get("verdict") != "TRUSTED" and document.get("message"):
+        print("       " + document["message"])
     return 0 if trusted else 2
 
 
 def cmd_ship(args):
     from .ship import ship
     return ship(load_settings(), args.experiment, args.winner, dry_run=args.dry_run)
+
+
+def cmd_replay(_args):
+    from .replay import replay
+    return replay()
 
 
 def cmd_faults(_args):
@@ -210,6 +219,8 @@ def main(argv=None):
     p.set_defaults(func=cmd_ship)
     p = sub.add_parser("faults")
     p.set_defaults(func=cmd_faults)
+    p = sub.add_parser("replay", help="the fake-win story from saved results, no Flagsmith needed")
+    p.set_defaults(func=cmd_replay)
     args = parser.parse_args(argv)
     return args.func(args)
 
