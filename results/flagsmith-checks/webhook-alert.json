@@ -1,0 +1,245 @@
+{
+  "what": "Flagsmith 2.294.0 environment webhook (FLAG_UPDATED) payloads for canary_pipeline_trusted, received by a local HTTP receiver. Webhook URL http://host.docker.internal:9999/ allowed for this test only via SSRF_ALLOWED_HOSTS, then removed. Windows: w20261128100615 (clean, TRUSTED) and w20261128100814 (conversion_loss, UNTRUSTED). Each change was delivered twice.",
+  "deliveries": [
+    {
+      "received_at": "2026-11-28T10:07:46+00:00",
+      "payload": {
+        "data": {
+          "changed_by": "aa-canary",
+          "new_state": {
+            "enabled": true,
+            "environment": {
+              "id": 1,
+              "name": "Production"
+            },
+            "feature": {
+              "created_date": "2026-11-26T16:06:41.152537Z",
+              "default_enabled": false,
+              "description": "Written by aa-canary. Enabled only while the experiment pipeline passes its A/A checks. Rollout scripts must refuse to ship when this is off, missing or stale.",
+              "id": 1,
+              "initial_value": "{\"verdict\": \"NO_DATA\"}",
+              "name": "canary_pipeline_trusted",
+              "project": {
+                "id": 1,
+                "name": "Demo Shop"
+              },
+              "type": "STANDARD"
+            },
+            "feature_segment": null,
+            "feature_state_value": "{\"verdict\":\"TRUSTED\",\"message\":\"TRUSTED: every event the canary sent was counted, and its A/A test shows no winner.\",\"window\":\"w20261128100615\",\"checked_at\":\"2026-11-28T10:07:44+00:00\",\"summary\":{\"failed\":[],\"own_srm_p_value\":0.2713321218927658},\"last_untrusted_at\":\"2026-11-28T09:50:49+00:00\"}",
+            "identity": null,
+            "identity_identifier": null,
+            "multivariate_feature_state_values": []
+          },
+          "previous_state": {
+            "enabled": false,
+            "environment": {
+              "id": 1,
+              "name": "Production"
+            },
+            "feature": {
+              "created_date": "2026-11-26T16:06:41.152537Z",
+              "default_enabled": false,
+              "description": "Written by aa-canary. Enabled only while the experiment pipeline passes its A/A checks. Rollout scripts must refuse to ship when this is off, missing or stale.",
+              "id": 1,
+              "initial_value": "{\"verdict\": \"NO_DATA\"}",
+              "name": "canary_pipeline_trusted",
+              "project": {
+                "id": 1,
+                "name": "Demo Shop"
+              },
+              "type": "STANDARD"
+            },
+            "feature_segment": null,
+            "feature_state_value": "{\"verdict\":\"UNTRUSTED\",\"message\":\"UNTRUSTED: treatment exposures: 203 sent, 156 counted (-23%); treatment conversions: 44 sent, 29 counted (-34%). Don't ship experiment winners until it is green.\",\"window\":\"w20261128094413\",\"checked_at\":\"2026-11-28T09:50:49+00:00\",\"summary\":{\"failed\":[\"exposure_reconciliation\",\"conversion_reconciliation\"],\"own_srm_p_value\":0.02909405153826455},\"last_untrusted_at\":\"2026-11-28T09:50:49+00:00\"}",
+            "identity": null,
+            "identity_identifier": null,
+            "multivariate_feature_state_values": []
+          },
+          "timestamp": "2026-11-28T10:07:44.558961Z"
+        },
+        "event_type": "FLAG_UPDATED"
+      }
+    },
+    {
+      "received_at": "2026-11-28T10:07:46+00:00",
+      "payload": {
+        "data": {
+          "changed_by": "aa-canary",
+          "new_state": {
+            "enabled": true,
+            "environment": {
+              "id": 1,
+              "name": "Production"
+            },
+            "feature": {
+              "created_date": "2026-11-26T16:06:41.152537Z",
+              "default_enabled": false,
+              "description": "Written by aa-canary. Enabled only while the experiment pipeline passes its A/A checks. Rollout scripts must refuse to ship when this is off, missing or stale.",
+              "id": 1,
+              "initial_value": "{\"verdict\": \"NO_DATA\"}",
+              "name": "canary_pipeline_trusted",
+              "project": {
+                "id": 1,
+                "name": "Demo Shop"
+              },
+              "type": "STANDARD"
+            },
+            "feature_segment": null,
+            "feature_state_value": "{\"verdict\":\"TRUSTED\",\"message\":\"TRUSTED: every event the canary sent was counted, and its A/A test shows no winner.\",\"window\":\"w20261128100615\",\"checked_at\":\"2026-11-28T10:07:44+00:00\",\"summary\":{\"failed\":[],\"own_srm_p_value\":0.2713321218927658},\"last_untrusted_at\":\"2026-11-28T09:50:49+00:00\"}",
+            "identity": null,
+            "identity_identifier": null,
+            "multivariate_feature_state_values": []
+          },
+          "previous_state": {
+            "enabled": false,
+            "environment": {
+              "id": 1,
+              "name": "Production"
+            },
+            "feature": {
+              "created_date": "2026-11-26T16:06:41.152537Z",
+              "default_enabled": false,
+              "description": "Written by aa-canary. Enabled only while the experiment pipeline passes its A/A checks. Rollout scripts must refuse to ship when this is off, missing or stale.",
+              "id": 1,
+              "initial_value": "{\"verdict\": \"NO_DATA\"}",
+              "name": "canary_pipeline_trusted",
+              "project": {
+                "id": 1,
+                "name": "Demo Shop"
+              },
+              "type": "STANDARD"
+            },
+            "feature_segment": null,
+            "feature_state_value": "{\"verdict\":\"UNTRUSTED\",\"message\":\"UNTRUSTED: treatment exposures: 203 sent, 156 counted (-23%); treatment conversions: 44 sent, 29 counted (-34%). Don't ship experiment winners until it is green.\",\"window\":\"w20261128094413\",\"checked_at\":\"2026-11-28T09:50:49+00:00\",\"summary\":{\"failed\":[\"exposure_reconciliation\",\"conversion_reconciliation\"],\"own_srm_p_value\":0.02909405153826455},\"last_untrusted_at\":\"2026-11-28T09:50:49+00:00\"}",
+            "identity": null,
+            "identity_identifier": null,
+            "multivariate_feature_state_values": []
+          },
+          "timestamp": "2026-11-28T10:07:44.558961Z"
+        },
+        "event_type": "FLAG_UPDATED"
+      }
+    },
+    {
+      "received_at": "2026-11-28T10:09:46+00:00",
+      "payload": {
+        "data": {
+          "changed_by": "aa-canary",
+          "new_state": {
+            "enabled": false,
+            "environment": {
+              "id": 1,
+              "name": "Production"
+            },
+            "feature": {
+              "created_date": "2026-11-26T16:06:41.152537Z",
+              "default_enabled": false,
+              "description": "Written by aa-canary. Enabled only while the experiment pipeline passes its A/A checks. Rollout scripts must refuse to ship when this is off, missing or stale.",
+              "id": 1,
+              "initial_value": "{\"verdict\": \"NO_DATA\"}",
+              "name": "canary_pipeline_trusted",
+              "project": {
+                "id": 1,
+                "name": "Demo Shop"
+              },
+              "type": "STANDARD"
+            },
+            "feature_segment": null,
+            "feature_state_value": "{\"verdict\":\"UNTRUSTED\",\"message\":\"UNTRUSTED: control conversions: 44 sent, 27 counted (-39%). Don't ship experiment winners until it is green.\",\"window\":\"w20261128100814\",\"checked_at\":\"2026-11-28T10:09:43+00:00\",\"summary\":{\"failed\":[\"conversion_reconciliation\"],\"own_srm_p_value\":0.07186063822585136},\"last_untrusted_at\":\"2026-11-28T10:09:43+00:00\"}",
+            "identity": null,
+            "identity_identifier": null,
+            "multivariate_feature_state_values": []
+          },
+          "previous_state": {
+            "enabled": true,
+            "environment": {
+              "id": 1,
+              "name": "Production"
+            },
+            "feature": {
+              "created_date": "2026-11-26T16:06:41.152537Z",
+              "default_enabled": false,
+              "description": "Written by aa-canary. Enabled only while the experiment pipeline passes its A/A checks. Rollout scripts must refuse to ship when this is off, missing or stale.",
+              "id": 1,
+              "initial_value": "{\"verdict\": \"NO_DATA\"}",
+              "name": "canary_pipeline_trusted",
+              "project": {
+                "id": 1,
+                "name": "Demo Shop"
+              },
+              "type": "STANDARD"
+            },
+            "feature_segment": null,
+            "feature_state_value": "{\"verdict\":\"TRUSTED\",\"message\":\"TRUSTED: every event the canary sent was counted, and its A/A test shows no winner.\",\"window\":\"w20261128100615\",\"checked_at\":\"2026-11-28T10:07:44+00:00\",\"summary\":{\"failed\":[],\"own_srm_p_value\":0.2713321218927658},\"last_untrusted_at\":\"2026-11-28T09:50:49+00:00\"}",
+            "identity": null,
+            "identity_identifier": null,
+            "multivariate_feature_state_values": []
+          },
+          "timestamp": "2026-11-28T10:09:44.174845Z"
+        },
+        "event_type": "FLAG_UPDATED"
+      }
+    },
+    {
+      "received_at": "2026-11-28T10:09:46+00:00",
+      "payload": {
+        "data": {
+          "changed_by": "aa-canary",
+          "new_state": {
+            "enabled": false,
+            "environment": {
+              "id": 1,
+              "name": "Production"
+            },
+            "feature": {
+              "created_date": "2026-11-26T16:06:41.152537Z",
+              "default_enabled": false,
+              "description": "Written by aa-canary. Enabled only while the experiment pipeline passes its A/A checks. Rollout scripts must refuse to ship when this is off, missing or stale.",
+              "id": 1,
+              "initial_value": "{\"verdict\": \"NO_DATA\"}",
+              "name": "canary_pipeline_trusted",
+              "project": {
+                "id": 1,
+                "name": "Demo Shop"
+              },
+              "type": "STANDARD"
+            },
+            "feature_segment": null,
+            "feature_state_value": "{\"verdict\":\"UNTRUSTED\",\"message\":\"UNTRUSTED: control conversions: 44 sent, 27 counted (-39%). Don't ship experiment winners until it is green.\",\"window\":\"w20261128100814\",\"checked_at\":\"2026-11-28T10:09:43+00:00\",\"summary\":{\"failed\":[\"conversion_reconciliation\"],\"own_srm_p_value\":0.07186063822585136},\"last_untrusted_at\":\"2026-11-28T10:09:43+00:00\"}",
+            "identity": null,
+            "identity_identifier": null,
+            "multivariate_feature_state_values": []
+          },
+          "previous_state": {
+            "enabled": true,
+            "environment": {
+              "id": 1,
+              "name": "Production"
+            },
+            "feature": {
+              "created_date": "2026-11-26T16:06:41.152537Z",
+              "default_enabled": false,
+              "description": "Written by aa-canary. Enabled only while the experiment pipeline passes its A/A checks. Rollout scripts must refuse to ship when this is off, missing or stale.",
+              "id": 1,
+              "initial_value": "{\"verdict\": \"NO_DATA\"}",
+              "name": "canary_pipeline_trusted",
+              "project": {
+                "id": 1,
+                "name": "Demo Shop"
+              },
+              "type": "STANDARD"
+            },
+            "feature_segment": null,
+            "feature_state_value": "{\"verdict\":\"TRUSTED\",\"message\":\"TRUSTED: every event the canary sent was counted, and its A/A test shows no winner.\",\"window\":\"w20261128100615\",\"checked_at\":\"2026-11-28T10:07:44+00:00\",\"summary\":{\"failed\":[],\"own_srm_p_value\":0.2713321218927658},\"last_untrusted_at\":\"2026-11-28T09:50:49+00:00\"}",
+            "identity": null,
+            "identity_identifier": null,
+            "multivariate_feature_state_values": []
+          },
+          "timestamp": "2026-11-28T10:09:44.174845Z"
+        },
+        "event_type": "FLAG_UPDATED"
+      }
+    }
+  ]
+}

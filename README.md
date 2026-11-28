@@ -160,6 +160,7 @@ about Flagsmith itself are in [`docs/FLAGSMITH_NOTES.md`](docs/FLAGSMITH_NOTES.m
   `UNTRUSTED: treatment exposures: 203 sent, 156 counted (-23%) ...`. With Flagsmith removed, the canary
   has nothing to measure and the gate stays shut.
 - **Rollout:** `canary ship` uses Flagsmith's Pause, rollout and End endpoints.
+- **Alerts:** Flagsmith's environment webhooks announce every verdict change.
 
 ## See the results without installing anything
 
@@ -227,6 +228,25 @@ when the canary is red and when no key is set. It does **not** check the
 verdict's age: a 36-hour-old green verdict passed while `canary status` said
 stale. If the canary can stop running unnoticed, use `canary status` or the
 Action above, which also fail on a stale verdict.
+
+### Get alerted when it turns red
+
+The verdict is a flag, so Flagsmith's own environment webhooks (Environment
+settings, Webhooks) send a `FLAG_UPDATED` event whenever it flips, with no
+alerting code in aa-canary. The payload includes the flag's on/off state and
+its value, so the plain-English reason arrives with the alert
+(`results/flagsmith-checks/webhook-alert.json`):
+
+```text
+canary_pipeline_trusted  enabled: true -> false
+UNTRUSTED: control conversions: 44 sent, 27 counted (-39%). Don't ship experiment winners until it is green.
+```
+
+Filter on `data.new_state.feature.name == "canary_pipeline_trusted"`: each
+canary window creates its own A/A flag, which sends webhooks too. In our test
+each change was delivered twice, so make the receiver tolerate duplicates.
+Flagsmith rejects webhook URLs on private networks unless the host is listed in
+its `SSRF_ALLOWED_HOSTS` setting; a public HTTPS endpoint needs no change.
 
 ### Use it on your own Flagsmith
 
