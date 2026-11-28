@@ -47,11 +47,19 @@ class _Plan:
     def __init__(self, fault, rate_for):
         self.fault, self.rate_for = fault, rate_for
         self.draws, self.arm = {}, {}
+        # Ground truth for evaluation only: events the fault actually removed, by kind and arm.
+        self.dropped = {"exposures": Counter(), "conversions": Counter()}
 
     def converts(self, identifier, arm):
         return self.draws[identifier]["conversion_0"] < self.rate_for(arm)
 
     def deliver(self, identifier, kind, arm):
+        delivered = self._deliver(identifier, kind, arm)
+        if not delivered:
+            self.dropped["exposures" if kind == "exposure" else "conversions"][arm] += 1
+        return delivered
+
+    def _deliver(self, identifier, kind, arm):
         draw = self.draws.get(identifier)
         if draw is None or arm is None:
             return True
@@ -122,5 +130,6 @@ def run_traffic(env_key, api_url, events_url, flag, event, window_id, n, convers
         "conversions": dict(conversions),
         "not_in_experiment": sum(1 for r in rows if not r["in_experiment"]),
         "sdk_dropped_events": dropped_by_sdk,
+        "fault_dropped": {kind: dict(arms) for kind, arms in plan.dropped.items()},
         "seconds": round(time.time() - started, 1),
     }

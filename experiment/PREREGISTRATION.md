@@ -61,6 +61,41 @@ reconciliation, which should never fire on a clean pipeline).
 2. Holdout size and the mix of clean and faulty windows (suggested: 12-16 windows, about a third clean).
 3. What counts as a detection: any verdict other than TRUSTED (UNTRUSTED or NO_DATA). Suggested as written.
 
+## Randomized holdout (replaces the teammate-written holdout)
+
+Written Sat Nov 28, 2026, before the `holdout-lock` tag. The teammate-written holdout above did not run.
+This one needs no person to choose faults: the schedule is drawn from public randomness that does not
+exist until after the lock, so nobody can tune the checks or thresholds to it.
+
+**Locked at the `holdout-lock` tag:** `canary/` (including `verify.py`, `stats.py`, `window.py`),
+`experiment/thresholds.json` as it stands (`confirm_statistical_failures: false`, the setting every other
+result was measured with), and `scripts/draw_holdout.py` with its fault families, weights and ranges.
+
+**Randomness:** drand's default chain (api.drand.sh). The round used is the first one whose time is at least
+600 seconds after the tagged commit's time. `scripts/draw_holdout.py fetch` saves it to
+`experiment/holdout-random/beacon.json`; `draw` turns it into `schedule.json`; `check` lets anyone recompute
+both from drand.
+
+**Schedule:** 18 windows of 400 identities, 5 to 8 of them clean, the rest drawn from nine fault families
+(one-arm and two-arm exposure loss, non-converter exposure loss, one-arm and two-arm conversion loss, mixed
+exposure and conversion loss, collector down, renamed event, small SDK buffer) with loss rates as low as 3%.
+
+**What this does and doesn't test:** the fault *families* come from the same catalogue the dev faults use,
+written by the verifier's author. The *parameters* (rates, arms, combinations), the seeds and the clean/faulty
+mix are unknown to anyone until the beacon round is published. This is weaker than faults invented by someone
+else, and much stronger than the dev results.
+
+**Run:** `python -m canary matrix experiment/holdout-random/schedule.json --name holdout-random` from the
+tagged code. Verdicts stay hidden until every window has run.
+
+**Outcomes, fixed now:**
+- Primary: detection rate (faulty windows not TRUSTED / faulty windows) and false-alarm rate (clean windows
+  not TRUSTED / clean windows), each with a 95% Clopper-Pearson interval.
+- Secondary: results by family and by how many events the fault actually removed (`sent.fault_dropped`,
+  recorded by the traffic code). A loss-type window where the fault removed no events is reported as
+  "nothing was removed" next to its verdict, not dropped from the table.
+- Every window is reported, with which check fired.
+
 ## Deviations
 
 None yet.
