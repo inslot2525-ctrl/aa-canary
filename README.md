@@ -37,9 +37,10 @@ script reads it with a normal SDK call. `canary ship` refuses to roll out a
 winner while the flag is red, missing or stale, and it keeps refusing an
 experiment that was collecting data while the canary was red, even after the
 pipeline is fixed: that data is already damaged, so the experiment must be rerun.
-It also applies Flagsmith's own rule for calling a winner (over 95% chance to
-win, a credible interval clear of zero, at least 50 identities and 5
-conversions per arm), so it won't ship on noise either.
+It also won't ship on noise: the winner needs Flagsmith's "winning" verdict
+(over 95% chance to win) with every arm past Flagsmith's data floor (50
+identities and 5 conversions), and, as our own stricter addition, a 95%
+credible interval that clears zero.
 
 > Built during Toggle Wars (Nov 26-29, 2026), Track 03. All traffic is synthetic
 > and labelled. Every number in this README comes from a file in `results/`.
@@ -61,10 +62,15 @@ run is only a checkpoint: "A clean result does not buy you permanent trust."
 aa-canary does both continuously. The ledger is the independent source, and a
 fresh A/A window runs every few minutes.
 
-On Flagsmith 2.294.0 the results API returned `srm_p_value: null` for every
-experiment we ran (see Flagsmith draft PR
+Flagsmith's [statistics docs](https://docs.flagsmith.com/experimentation/statistics)
+describe a sample-ratio warning (one-in-a-thousand imbalance, from 100
+identities) and say that when it fires, don't act on the results, listing
+dropped events among the causes. On 2.294.0 the results API returned
+`srm_p_value: null` for every experiment we ran (see Flagsmith draft PR
 [#8798](https://github.com/Flagsmith/flagsmith/pull/8798)), so aa-canary
-computes its own sample-ratio check from each experiment's declared split.
+computes the same check itself, with the same threshold and minimum, from each
+experiment's declared split. A ratio check still can't see loss that keeps the
+split balanced, which is the case reconciliation covers.
 
 ## How it works
 

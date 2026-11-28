@@ -15,7 +15,8 @@ All commands are in [`RUNBOOK.md`](RUNBOOK.md).
   reconciliation, our own sample-ratio check, the A/A check, data present)
 - A trust flag in Flagsmith, and `canary ship`, which refuses when the canary is red, missing or stale. It also
   refuses an experiment that collected data while the canary was red, even after the fix, and applies
-  Flagsmith's documented winner rule (over 95%, interval clear of zero, 50 identities and 5 conversions per arm).
+  a winner rule: Flagsmith's "winning" verdict (over 95%) and data floor (50 identities, 5 conversions per arm),
+  plus our own stricter check that the interval clears zero.
 - Docker service, GitHub Action deploy gate, results page, readable `canary verify`
 - Holdout tooling: `scripts/seal.py`, and the sealed-hash check in `canary matrix`
 - One-take video script, `scripts/demo_video.py`, tested end to end

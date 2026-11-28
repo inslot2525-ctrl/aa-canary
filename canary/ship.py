@@ -31,7 +31,11 @@ def _winner_option(experiment, winner):
 
 
 def decision_problems(winner, counted, conversions, inference, thresholds):
-    """Flagsmith's documented rule for calling a winner. Keeping control needs no evidence."""
+    """Rule for shipping a winner. Keeping control needs no evidence.
+
+    From Flagsmith's statistics docs: "winning" means over 95% chance to win, and results show only once every
+    arm has 50 identities and 5 conversions. Our own stricter addition: the 95% credible interval clears zero.
+    """
     if winner is None or winner == "control":
         return []
     problems = []

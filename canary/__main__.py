@@ -145,8 +145,8 @@ def cmd_verify(args):
     print("  Experiment checks: " + ("all pass" if own["verdict"] == "TRUSTED" else "FAILED: " + ", ".join(own["failed"])))
     if args.winner and args.winner != "control":
         problems = details.get("decision_problems") or []
-        print(f"  Flagsmith's rule for calling {args.winner!r} the winner: "
-              + ("met (>95% chance to win, interval clear of zero, enough data)" if not problems
+        print(f"  Winner rule for {args.winner!r} (Flagsmith's >95% and 50/5 floor, plus interval clear of zero): "
+              + ("met" if not problems
                  else "NOT met: " + "; ".join(problems)))
     if args.no_gate:
         return 0 if own["verdict"] == "TRUSTED" else 2

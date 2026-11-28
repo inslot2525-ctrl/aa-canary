@@ -12,7 +12,10 @@ the declared 50/50 split gave p = 0.00047 for that run.
 
 Flagsmith's draft PR [#8798](https://github.com/Flagsmith/flagsmith/pull/8798)
 works on the sample-ratio check for rollout experiments. aa-canary does not
-depend on it: it reads the split each experiment declares and computes its own.
+depend on it: it reads the split each experiment declares and computes its own,
+using the threshold the
+[statistics docs](https://docs.flagsmith.com/experimentation/statistics)
+describe (one-in-a-thousand, from 100 identities).
 
 ## 2. A broken pipeline produces a confident fake winner
 
@@ -37,7 +40,9 @@ buffer (1000) and `flush_events()`, every window reconciled exactly.
 This matters because the
 [Run an experiment](https://docs.flagsmith.com/experimentation/run-an-experiment)
 troubleshooting page suggests `max_buffer_items=1` for short Python scripts, so
-that events aren't left in the buffer at exit. In our test, that setting lost
+that events aren't left in the buffer at exit. The
+[coding-agent setup prompt](https://docs.flagsmith.com/experimentation/set-up-with-a-coding-agent)
+gives the same advice and doesn't mention `flush_events()`. In our test, that setting lost
 more data under rapid traffic than it saved. Calling `flush_events()` before
 exit kept everything. We haven't tested slow traffic, where the setting may be
 harmless.
