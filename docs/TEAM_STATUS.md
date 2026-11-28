@@ -1,6 +1,6 @@
 # Team status and plan
 
-Single source of truth for who does what. Updated Fri Nov 27, 00:30 IST.
+Single source of truth for who does what. Updated **Sat Nov 28, 11:10 IST**.
 Deadline: **Sun Nov 29, 20:00 IST**. Our target: submitted by **Sun 14:30**.
 All commands are in [`RUNBOOK.md`](RUNBOOK.md).
 
@@ -33,34 +33,23 @@ All commands are in [`RUNBOOK.md`](RUNBOOK.md).
 | Flagsmith's docs | Their A/A guide says one clean A/A run "does not buy you permanent trust". The canary runs continuously. Their docs suggest `max_buffer_items=1` for short scripts; under rapid traffic it lost all 74 conversions in our test (`docs/FLAGSMITH_NOTES.md`). |
 | Competitors | About 11 entries do "don't ship a bad experiment". None counts what was sent. See the scan in the team chat. |
 
-**Missing, and it decides the result:** the sealed holdout, the video, a public repo, and the submission.
+**Missing, and it decides the result:** the sealed holdout (nothing was pushed on Friday), the video,
+a public repo, and the submission details.
 
-## Friday Nov 27 (IST)
+## Saturday Nov 28 (IST): today
 
-Aditya's Claude Code access ends at **13:30**. Anything that needs Claude has to happen before then.
-
-| Time | Om | Aditya (+ Claude until 13:30) |
+| Time | Om | Aditya (+ Claude) |
 |---|---|---|
-| 08:00-09:00 | Register on the hackathon page. Ask in Discord where and how to submit. Fresh-machine Quickstart (`RUNBOOK.md` §0). Post every step that broke. | Fix anything from Om's Quickstart report |
-| 09:00-10:00 | **Write the holdout schedule alone** (`RUNBOOK.md` §1 step 1). `seal.py check`, then `seal.py seal`, then push `experiment/holdout.sha256`. | Don't look at the schedule. Review the pre-registration wording |
-| 10:00-10:30 | Finish `PREREGISTRATION.md` (decisions 1-3) and `thresholds.json`, push, then **tag `prereg-lock`**. After the tag is on GitHub, send the schedule file to Aditya. | Confirm the tag: `git ls-remote --tags origin` |
-| 10:30-12:15 | Dashboard check and the stopped-Flagsmith check (`OM_TASKS.md` items 7-8), with screenshots | **Run the holdout** on Aditya's machine: `RUNBOOK.md` §1 step 4, about 6 min per window |
-| 12:15-13:15 | Read the holdout results with Aditya | Steps 5-6: publish the schedule and results, `report.py`, results page, README verdict (with Claude) |
-| 13:15-13:30 | | Last fixes before access ends |
-| 14:00-18:00 | Rehearse `scripts/demo_video.py`, then the video voice-over script | Record the terminal take with OBS: `python scripts/demo_video.py` |
-| 18:00-22:00 | Video edit v0 | README read-through as a stranger: every number traced to `results/` |
+| **Now-12:30** | **Holdout:** write the schedule alone, `seal.py check`, then `seal.py seal`, then push the hash (`HANDOVER.md` step 3). Decide `confirm_statistical_failures` in the pre-registration, push, **tag `prereg-lock`**, then send the schedule file to Aditya. Ask in Discord how to submit and which form fields there are. | Don't look at the schedule. Prepare the video voice-over and the submission text |
+| 12:30-14:15 | Register on the hackathon page if not done. Fresh-machine Quickstart if time allows | **Run the holdout** on Aditya's machine (`RUNBOOK.md` §1 step 4) |
+| 14:15-15:30 | Read the results with Aditya | Publish the schedule and results, `report.py`, results page, README verdict |
+| **15:30** | **Numbers frozen.** Nothing in `results/` changes after this. | |
+| 15:30-17:30 | Rehearse the voice-over | **Record** the terminal take with OBS: `python scripts/demo_video.py` |
+| 17:30-21:00 | **Edit the video**: 2:30 max, captions, upload **Unlisted**, check it logged out in 1080p | README read-through as a stranger |
+| 21:00-22:30 | Fill the submission form draft | `python scripts/secret_scan.py --history`, then **make the repo public**, then check everything logged out |
 
-**If the holdout isn't sealed by 10:00:** Om seals it as soon as possible and runs it on Om's own machine
-(`RUNBOOK.md` §1). Aditya can't help with the analysis through Claude after 13:30. That's fine, because
-`report.py` prints everything.
-
-## Saturday Nov 28
-
-| Time | Om | Aditya |
-|---|---|---|
-| Morning | Video v1: voice, captions, 2:30 max, **Unlisted** upload | Fixes only. Final README pass |
-| 16:00 | **Numbers frozen.** Nothing in `results/` changes after this. | |
-| Evening | Check the video while logged out, in 1080p | `python scripts/secret_scan.py --history`, then **make the repo public** and check it logged out |
+**If the tag isn't on GitHub by 13:00:** the holdout is dropped. We submit with the dev results, and the README
+says plainly that the holdout didn't run. Video and submission come first.
 
 ## Sunday Nov 29
 
