@@ -51,6 +51,13 @@ All commands are in [`RUNBOOK.md`](RUNBOOK.md).
 
 The holdout was dropped at 13:15 (no tag by the cutoff), as planned. Video and submission come first.
 
+**Small finishing touches (each takes minutes):**
+- When the video is uploaded, put the link on the README's first screen, right under the tagline:
+  `**[Watch the 2:30 demo](https://youtu.be/...)**`. Most readers watch before they read.
+- After making the repo public: Settings, Pages, deploy from `main` `/site`, then put the Pages URL in the repo's
+  About box (website field). The description and topics are already set.
+- Sunday morning, after the last change: tag a release `v1.0.0` with a two-line note, so the repo reads as finished.
+
 ## Sunday Nov 29
 
 | Time | Both |

@@ -9,6 +9,12 @@
    saves the take to `results/video-take/` for fact-checking. Cut the waiting in editing.
 4. Record the voice-over separately, then lay it over the cut.
 
+**First 5 seconds decide whether people keep watching.** Open on the 99.3% (scene A, no title card first) with
+the first sentence of the voice-over. Put the `demo_video.py` title cards after it.
+
+**YouTube upload:** title *A button that does nothing won 99.3% in Flagsmith (aa-canary)*. Thumbnail: a frame
+of the split view with the flag off and REFUSED, or `docs/fake-win.svg`. Description: the repo link first.
+
 ## OBS layout: show the flag changing
 
 The moment to capture is the Flagsmith flag `canary_pipeline_trusted` switching **off** while the terminal
@@ -58,7 +64,7 @@ under 5 MB, and add it under the README title.
 
 | Scene (title on screen) | Show | Say |
 |---|---|---|
-| 1. *Demo Shop tests a new checkout button* (0:00-0:20) | Dashboard, experiment 40 | "This is a real Flagsmith experiment on a self-hosted instance. A new checkout button: 99.3% chance to win. The split is healthy and there's plenty of data. The problem: this button does nothing. Both versions convert at the same rate. All traffic in this demo is synthetic and labelled." |
+| 1. *Demo Shop tests a new checkout button* (0:00-0:20) | Dashboard, experiment 40 | "This checkout button does nothing. Flagsmith says it has a 99.3% chance to win. Both versions convert at the same true rate, the split is healthy, and there's plenty of data. So where did the winner come from? This is self-hosted Flagsmith, and all traffic here is synthetic and labelled." |
 | 2. *Every check on the experiment's own numbers passes* (0:20-0:40) | `canary verify` output | "Every check that reads the experiment's own numbers passes. The traffic split is fine, and even Flagsmith's own rule for calling a winner is met. A gate that only looks at these numbers would ship it." |
 | 3. *aa-canary: an A/A test through the same pipeline* (0:40-1:05) | README diagram, then the window output | "aa-canary is a permanent A/A test that runs through the same pipeline as your real experiments. It sends known users through the Flagsmith SDK, keeps a ledger of what it sent, and checks what Flagsmith counted. Conversions are going missing on one side: the app sent more than Flagsmith counted. Verdict: untrusted." |
 | 4. *Try to ship the winner* (1:05-1:25) | `canary status` RED, dashboard flag OFF, `ship` REFUSED | "The verdict lives in a Flagsmith flag, so any deploy script or our GitHub Action can read it. We try to ship the winner, and the gate refuses." |
