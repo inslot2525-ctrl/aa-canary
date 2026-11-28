@@ -69,5 +69,6 @@ python scripts/report.py results/dev-sweep-1
 
 ## Current state
 
-See `docs/TEAM_STATUS.md`. As of Fri Nov 27, 01:00 IST: the software is built; the sealed holdout, the
+See `docs/TEAM_STATUS.md`. As of Sat Nov 28, 13:20 IST: the software is built. The sealed holdout was
+dropped (no `prereg-lock` tag by the cutoff) and the README says so; never claim a holdout result. The
 video, the public repo and the submission are still to do.

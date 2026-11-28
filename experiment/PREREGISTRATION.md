@@ -1,5 +1,9 @@
 # Pre-registration (DRAFT, owner: Om)
 
+> **Status, Sat Nov 28 13:15 IST: not run.** The holdout schedule wasn't sealed and the `prereg-lock` tag
+> wasn't pushed before our cutoff, so no holdout result exists. This file is kept as the protocol for anyone
+> who wants to run a blind test. The README says the same.
+
 Written and locked **before** the holdout windows run. After the lock tag
 (`prereg-lock`) is pushed, nothing in this file, `thresholds.json` or the
 verifier may change. If something must change, record it below as a deviation.

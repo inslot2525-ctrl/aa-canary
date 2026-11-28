@@ -1,6 +1,6 @@
 # Team status and plan
 
-Single source of truth for who does what. Updated **Sat Nov 28, 11:10 IST**.
+Single source of truth for who does what. Updated **Sat Nov 28, 13:20 IST**.
 Deadline: **Sun Nov 29, 20:00 IST**. Our target: submitted by **Sun 14:30**.
 All commands are in [`RUNBOOK.md`](RUNBOOK.md).
 
@@ -33,23 +33,22 @@ All commands are in [`RUNBOOK.md`](RUNBOOK.md).
 | Flagsmith's docs | Their A/A guide says one clean A/A run "does not buy you permanent trust". The canary runs continuously. Their docs suggest `max_buffer_items=1` for short scripts; under rapid traffic it lost all 74 conversions in our test (`docs/FLAGSMITH_NOTES.md`). |
 | Competitors | About 11 entries do "don't ship a bad experiment". None counts what was sent. See the scan in the team chat. |
 
-**Missing, and it decides the result:** the sealed holdout (nothing was pushed on Friday), the video,
-a public repo, and the submission details.
+> **13:15 update: the holdout is dropped.** No `prereg-lock` tag reached GitHub by the cutoff. The README,
+> pre-registration and video script now say plainly that it didn't run. **Om: don't push a holdout hash or tag
+> now**; a late one can't be checked as blind. Everything below that mentions the holdout is cancelled.
+
+**Missing, and it decides the result:** the video, a public repo, and the submission details.
 
 ## Saturday Nov 28 (IST): today
 
 | Time | Om | Aditya (+ Claude) |
 |---|---|---|
-| **Now-12:30** | **Holdout:** write the schedule alone, `seal.py check`, then `seal.py seal`, then push the hash (`HANDOVER.md` step 3). Decide `confirm_statistical_failures` in the pre-registration, push, **tag `prereg-lock`**, then send the schedule file to Aditya. Ask in Discord how to submit and which form fields there are. | Don't look at the schedule. Prepare the video voice-over and the submission text |
-| 12:30-14:15 | Register on the hackathon page if not done. Fresh-machine Quickstart if time allows | **Run the holdout** on Aditya's machine (`RUNBOOK.md` §1 step 4) |
-| 14:15-15:30 | Read the results with Aditya | Publish the schedule and results, `report.py`, results page, README verdict |
-| **15:30** | **Numbers frozen.** Nothing in `results/` changes after this. | |
-| 15:30-17:30 | Rehearse the voice-over | **Record** the terminal take with OBS: `python scripts/demo_video.py` |
+| **Now-15:00** | Ask in Discord how to submit and which form fields there are. Register on the hackathon page if not done. Read `docs/DEMO.md` | **Record** the terminal take with OBS: `python scripts/demo_video.py --experiment 40` |
+| 15:00-17:30 | Fresh-machine Quickstart from the README if time allows; report anything that breaks | Record the voice-over from `docs/DEMO.md`; rebuild the results page |
 | 17:30-21:00 | **Edit the video**: 2:30 max, captions, upload **Unlisted**, check it logged out in 1080p | README read-through as a stranger |
-| 21:00-22:30 | Fill the submission form draft | `python scripts/secret_scan.py --history`, then **make the repo public**, then check everything logged out |
+| 21:00-22:30 | Fill the submission form draft (`SUBMISSION_DRAFT.md`, shared by Aditya) | `python scripts/secret_scan.py --history`, then **make the repo public**, turn on Pages from `/site`, then check everything logged out |
 
-**If the tag isn't on GitHub by 13:00:** the holdout is dropped. We submit with the dev results, and the README
-says plainly that the holdout didn't run. Video and submission come first.
+The holdout was dropped at 13:15 (no tag by the cutoff), as planned. Video and submission come first.
 
 ## Sunday Nov 29
 
@@ -61,8 +60,7 @@ says plainly that the holdout didn't run. Video and submission come first.
 
 ## Rules we keep
 
-- The holdout schedule is seen only by its author until `prereg-lock` is on GitHub.
-- After the lock, thresholds and verifier code don't change. Anything that must change goes under "Deviations".
+- Don't claim any holdout result. The README says it didn't run.
 - Every number in the README and video exists in `results/`. Say "no fault detected in the tested paths", never "proves".
 - Never commit `.env*` files. If a secret leaks, rotate it and don't rewrite history.
 - Credit Flagsmith draft PR #8798 for the SRM issue. Don't present `srm_p_value: null` as our discovery.

@@ -122,8 +122,9 @@ behaviour, including a real rollout through the gate, is in
 | none | 206/194 → 206/194 | TRUSTED | — |
 
 7 of 7 faulty windows flagged, 0 of 2 clean windows flagged. These are **dev**
-faults that the thresholds could be tuned on (they weren't). The sealed holdout
-result is reported separately below once it runs.
+faults that the thresholds could be tuned on (they weren't). They were written
+by the same person who wrote the verifier, so read 7 of 7 as a dev result, not
+a measured detection rate (see below).
 
 **False alarms** (20 more clean windows, `results/dev-clean-20/`): **2 of 20**
 clean windows were flagged. One failed the sample-ratio check (Flagsmith served
@@ -133,7 +134,7 @@ win 0.0028). Pooled over all 24 clean windows, assignment was balanced
 Reconciliation never fired on a clean window. Because a ship gate that cries
 wolf gets switched off, `confirm_statistical_failures` can require one
 confirmation window before a statistics-only failure turns the canary red.
-Whether the holdout uses it is fixed in the pre-registration.
+It is off by default, and every number on this page was measured with it off.
 
 What this shows, and what it doesn't: at 400 identities, **reconciliation did
 all of the catching**. The sample-ratio check never fired on its own, even for
@@ -216,23 +217,30 @@ Gate rollouts with `canary ship --experiment <id> --winner <variant>`, the
 GitHub Action above, or by reading the `canary_pipeline_trusted` flag yourself:
 treat off, missing or stale as "do not ship".
 
-## How the evaluation was protected
+## What the evaluation does not cover
 
-**Status: the holdout has not run yet. This section is filled in from
-`results/holdout/` once it has.**
+**The sealed holdout did not run.** We planned one: a teammate who didn't build
+the verifier would write clean and faulty windows with parameters the builder
+never saw, commit only the schedule's SHA-256, freeze thresholds and code at a
+`prereg-lock` tag, and then run it. The schedule wasn't sealed before our own
+cutoff, so there is no holdout result, and we haven't reported one.
 
-The protocol, fixed in `experiment/PREREGISTRATION.md`:
+What that means for the numbers above:
 
-- Thresholds may be tuned only on the dev faults (`canary/faults.py`). They
-  weren't tuned at all: every dev run used the defaults.
-- One team member who didn't build the verifier writes a holdout schedule of
-  clean and faulty windows, with fault parameters the builder never sees.
-  Only its SHA-256 is committed (`experiment/holdout.sha256`) before the lock.
-- The thresholds and code are frozen at the `prereg-lock` tag. `canary matrix
-  --sealed` refuses to run a schedule that doesn't match the committed hash,
-  and records the schedule hash and code commit with the results.
-- Verdicts stay hidden until every window has run. Then the schedule is
-  published, and every miss and false alarm is reported.
+- The thresholds were never tuned. Every run used the defaults in
+  `experiment/thresholds.json`.
+- The faults were written by the person who wrote the checks. Faults chosen
+  by someone else could do better or worse.
+- The 2 of 20 false-alarm rate comes from clean windows, which don't depend on
+  who chose the faults.
+
+The tooling for a blind test is in the repository, if you want to run one
+against your own faults. Someone else writes a schedule (format:
+`experiment/dev-schedule.json`, custom fault specs in `canary/faults.py`),
+then `python scripts/seal.py seal <schedule>` and commits the hash.
+`canary matrix <schedule> --sealed experiment/holdout.sha256` refuses a
+schedule that doesn't match it and records the schedule hash, code commit and
+thresholds with the results. The protocol is in `experiment/PREREGISTRATION.md`.
 
 ## Limits
 
@@ -249,6 +257,7 @@ The protocol, fixed in `experiment/PREREGISTRATION.md`:
   ClickHouse and Databricks warehouses are untested.
 - At 400 identities per window, only reconciliation fired in our dev runs. The
   sample-ratio check needs much more traffic to see moderate loss.
+- No blind holdout: every fault tested was written by the verifier's author.
 
 ## Built Nov 26-29, 2026
 

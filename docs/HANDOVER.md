@@ -30,7 +30,7 @@ Read its answers. You must be able to explain the code yourself, because the rul
 Follow `docs/RUNBOOK.md` §0. Your stack, `.env.stack` and `.env.local` are your own and are never
 committed. If a step fails, fix the README so the next person doesn't hit it, then commit.
 
-## Step 3: the holdout (the most important thing left)
+## Step 3: the holdout (CANCELLED Sat 13:15: no tag by the cutoff. Skip this step; see `TEAM_STATUS.md`)
 
 Follow `docs/RUNBOOK.md` §1 exactly:
 
