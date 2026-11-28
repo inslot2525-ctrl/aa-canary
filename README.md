@@ -169,6 +169,27 @@ a 21% one-sided loss (p ≈ 0.02). A ratio test needs much more traffic to see
 moderate loss, while counting what was sent sees it immediately. More findings
 about Flagsmith itself are in [`docs/FLAGSMITH_NOTES.md`](docs/FLAGSMITH_NOTES.md).
 
+**How much loss each check can see.** A simulation with the same check
+functions and thresholds (`scripts/sensitivity.py`, 2,000 windows per point;
+synthetic, no Flagsmith involved) gives the curve behind that observation:
+
+![Share of simulated 400-identity windows flagged by loss rate: counting what was sent catches 5% loss almost always; the sample-ratio test catches 20% one-sided loss in about 12% of windows and never sees loss in both arms or lost conversions](docs/sensitivity.svg)
+
+| 400 identities per window | Sample-ratio test fires | Counting what was sent fires |
+|---|---:|---|
+| 5% of one arm's exposures lost | 0.35% | 98.2% |
+| 20% of one arm's exposures lost | 11.8% | 100% |
+| 20% of both arms' exposures lost | 0.15% | 100% |
+| 10% of one arm's conversions lost | 0.15% | 98.2% |
+
+With 10,000 identities the ratio test catches 10% one-sided loss 97% of the
+time, but loss in both arms and lost conversions stay invisible to it at any
+size (`results/sensitivity/sensitivity.json`). The flip side: at 400
+identities a single lost conversion already exceeds the 2% tolerance, so
+reconciliation flags 1% conversion loss in 30.5% of windows. That's by design
+for a synthetic canary, whose pipeline should lose nothing, but a pipeline with
+small, accepted loss needs a larger tolerance.
+
 ## Where Flagsmith does the work
 
 - **Assignment and exposure:** every canary identity is assigned and exposed by

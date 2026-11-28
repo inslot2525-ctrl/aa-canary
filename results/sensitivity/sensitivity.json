@@ -1,0 +1,649 @@
+{
+  "what": "Share of simulated windows in which each check fires, by loss rate and window size. 50/50 A/A, conversion rate 0.2, aa-canary's own check functions and thresholds. Simulation, not Flagsmith data.",
+  "trials": 2000,
+  "seed": 20261128,
+  "thresholds": {
+    "srm_alpha": 0.001,
+    "exposure_loss_tolerance": 0.02,
+    "conversion_loss_tolerance": 0.02,
+    "over_tolerance": 0.0
+  },
+  "scenarios": {
+    "exposure_loss_one_arm": [
+      {
+        "identities": 400,
+        "loss": 0.0,
+        "trials": 2000,
+        "sample_ratio_fires": 0.002,
+        "reconciliation_fires": 0.0
+      },
+      {
+        "identities": 400,
+        "loss": 0.01,
+        "trials": 2000,
+        "sample_ratio_fires": 0.0005,
+        "reconciliation_fires": 0.09
+      },
+      {
+        "identities": 400,
+        "loss": 0.02,
+        "trials": 2000,
+        "sample_ratio_fires": 0.002,
+        "reconciliation_fires": 0.455
+      },
+      {
+        "identities": 400,
+        "loss": 0.03,
+        "trials": 2000,
+        "sample_ratio_fires": 0.0015,
+        "reconciliation_fires": 0.78
+      },
+      {
+        "identities": 400,
+        "loss": 0.05,
+        "trials": 2000,
+        "sample_ratio_fires": 0.0035,
+        "reconciliation_fires": 0.9815
+      },
+      {
+        "identities": 400,
+        "loss": 0.075,
+        "trials": 2000,
+        "sample_ratio_fires": 0.007,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 400,
+        "loss": 0.1,
+        "trials": 2000,
+        "sample_ratio_fires": 0.015,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 400,
+        "loss": 0.15,
+        "trials": 2000,
+        "sample_ratio_fires": 0.04,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 400,
+        "loss": 0.2,
+        "trials": 2000,
+        "sample_ratio_fires": 0.118,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 400,
+        "loss": 0.3,
+        "trials": 2000,
+        "sample_ratio_fires": 0.498,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 2000,
+        "loss": 0.0,
+        "trials": 2000,
+        "sample_ratio_fires": 0.0015,
+        "reconciliation_fires": 0.0
+      },
+      {
+        "identities": 2000,
+        "loss": 0.01,
+        "trials": 2000,
+        "sample_ratio_fires": 0.002,
+        "reconciliation_fires": 0.001
+      },
+      {
+        "identities": 2000,
+        "loss": 0.02,
+        "trials": 2000,
+        "sample_ratio_fires": 0.001,
+        "reconciliation_fires": 0.4795
+      },
+      {
+        "identities": 2000,
+        "loss": 0.03,
+        "trials": 2000,
+        "sample_ratio_fires": 0.005,
+        "reconciliation_fires": 0.9755
+      },
+      {
+        "identities": 2000,
+        "loss": 0.05,
+        "trials": 2000,
+        "sample_ratio_fires": 0.016,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 2000,
+        "loss": 0.075,
+        "trials": 2000,
+        "sample_ratio_fires": 0.062,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 2000,
+        "loss": 0.1,
+        "trials": 2000,
+        "sample_ratio_fires": 0.158,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 2000,
+        "loss": 0.15,
+        "trials": 2000,
+        "sample_ratio_fires": 0.5765,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 2000,
+        "loss": 0.2,
+        "trials": 2000,
+        "sample_ratio_fires": 0.9315,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 2000,
+        "loss": 0.3,
+        "trials": 2000,
+        "sample_ratio_fires": 1.0,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 10000,
+        "loss": 0.0,
+        "trials": 500,
+        "sample_ratio_fires": 0.0,
+        "reconciliation_fires": 0.0
+      },
+      {
+        "identities": 10000,
+        "loss": 0.01,
+        "trials": 500,
+        "sample_ratio_fires": 0.002,
+        "reconciliation_fires": 0.0
+      },
+      {
+        "identities": 10000,
+        "loss": 0.02,
+        "trials": 500,
+        "sample_ratio_fires": 0.008,
+        "reconciliation_fires": 0.536
+      },
+      {
+        "identities": 10000,
+        "loss": 0.03,
+        "trials": 500,
+        "sample_ratio_fires": 0.038,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 10000,
+        "loss": 0.05,
+        "trials": 500,
+        "sample_ratio_fires": 0.218,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 10000,
+        "loss": 0.075,
+        "trials": 500,
+        "sample_ratio_fires": 0.698,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 10000,
+        "loss": 0.1,
+        "trials": 500,
+        "sample_ratio_fires": 0.972,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 10000,
+        "loss": 0.15,
+        "trials": 500,
+        "sample_ratio_fires": 1.0,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 10000,
+        "loss": 0.2,
+        "trials": 500,
+        "sample_ratio_fires": 1.0,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 10000,
+        "loss": 0.3,
+        "trials": 500,
+        "sample_ratio_fires": 1.0,
+        "reconciliation_fires": 1.0
+      }
+    ],
+    "exposure_loss_both_arms": [
+      {
+        "identities": 400,
+        "loss": 0.0,
+        "trials": 2000,
+        "sample_ratio_fires": 0.002,
+        "reconciliation_fires": 0.0
+      },
+      {
+        "identities": 400,
+        "loss": 0.01,
+        "trials": 2000,
+        "sample_ratio_fires": 0.0005,
+        "reconciliation_fires": 0.1745
+      },
+      {
+        "identities": 400,
+        "loss": 0.02,
+        "trials": 2000,
+        "sample_ratio_fires": 0.001,
+        "reconciliation_fires": 0.7145
+      },
+      {
+        "identities": 400,
+        "loss": 0.03,
+        "trials": 2000,
+        "sample_ratio_fires": 0.0,
+        "reconciliation_fires": 0.958
+      },
+      {
+        "identities": 400,
+        "loss": 0.05,
+        "trials": 2000,
+        "sample_ratio_fires": 0.0015,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 400,
+        "loss": 0.075,
+        "trials": 2000,
+        "sample_ratio_fires": 0.0,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 400,
+        "loss": 0.1,
+        "trials": 2000,
+        "sample_ratio_fires": 0.0015,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 400,
+        "loss": 0.15,
+        "trials": 2000,
+        "sample_ratio_fires": 0.0005,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 400,
+        "loss": 0.2,
+        "trials": 2000,
+        "sample_ratio_fires": 0.0015,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 400,
+        "loss": 0.3,
+        "trials": 2000,
+        "sample_ratio_fires": 0.0005,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 2000,
+        "loss": 0.0,
+        "trials": 2000,
+        "sample_ratio_fires": 0.0005,
+        "reconciliation_fires": 0.0
+      },
+      {
+        "identities": 2000,
+        "loss": 0.01,
+        "trials": 2000,
+        "sample_ratio_fires": 0.0005,
+        "reconciliation_fires": 0.006
+      },
+      {
+        "identities": 2000,
+        "loss": 0.02,
+        "trials": 2000,
+        "sample_ratio_fires": 0.0005,
+        "reconciliation_fires": 0.741
+      },
+      {
+        "identities": 2000,
+        "loss": 0.03,
+        "trials": 2000,
+        "sample_ratio_fires": 0.0005,
+        "reconciliation_fires": 0.999
+      },
+      {
+        "identities": 2000,
+        "loss": 0.05,
+        "trials": 2000,
+        "sample_ratio_fires": 0.0015,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 2000,
+        "loss": 0.075,
+        "trials": 2000,
+        "sample_ratio_fires": 0.001,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 2000,
+        "loss": 0.1,
+        "trials": 2000,
+        "sample_ratio_fires": 0.0015,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 2000,
+        "loss": 0.15,
+        "trials": 2000,
+        "sample_ratio_fires": 0.001,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 2000,
+        "loss": 0.2,
+        "trials": 2000,
+        "sample_ratio_fires": 0.0015,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 2000,
+        "loss": 0.3,
+        "trials": 2000,
+        "sample_ratio_fires": 0.001,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 10000,
+        "loss": 0.0,
+        "trials": 500,
+        "sample_ratio_fires": 0.0,
+        "reconciliation_fires": 0.0
+      },
+      {
+        "identities": 10000,
+        "loss": 0.01,
+        "trials": 500,
+        "sample_ratio_fires": 0.0,
+        "reconciliation_fires": 0.0
+      },
+      {
+        "identities": 10000,
+        "loss": 0.02,
+        "trials": 500,
+        "sample_ratio_fires": 0.002,
+        "reconciliation_fires": 0.742
+      },
+      {
+        "identities": 10000,
+        "loss": 0.03,
+        "trials": 500,
+        "sample_ratio_fires": 0.0,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 10000,
+        "loss": 0.05,
+        "trials": 500,
+        "sample_ratio_fires": 0.002,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 10000,
+        "loss": 0.075,
+        "trials": 500,
+        "sample_ratio_fires": 0.002,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 10000,
+        "loss": 0.1,
+        "trials": 500,
+        "sample_ratio_fires": 0.0,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 10000,
+        "loss": 0.15,
+        "trials": 500,
+        "sample_ratio_fires": 0.002,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 10000,
+        "loss": 0.2,
+        "trials": 500,
+        "sample_ratio_fires": 0.0,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 10000,
+        "loss": 0.3,
+        "trials": 500,
+        "sample_ratio_fires": 0.004,
+        "reconciliation_fires": 1.0
+      }
+    ],
+    "conversion_loss_one_arm": [
+      {
+        "identities": 400,
+        "loss": 0.0,
+        "trials": 2000,
+        "sample_ratio_fires": 0.0,
+        "reconciliation_fires": 0.0
+      },
+      {
+        "identities": 400,
+        "loss": 0.01,
+        "trials": 2000,
+        "sample_ratio_fires": 0.002,
+        "reconciliation_fires": 0.305
+      },
+      {
+        "identities": 400,
+        "loss": 0.02,
+        "trials": 2000,
+        "sample_ratio_fires": 0.003,
+        "reconciliation_fires": 0.522
+      },
+      {
+        "identities": 400,
+        "loss": 0.03,
+        "trials": 2000,
+        "sample_ratio_fires": 0.0015,
+        "reconciliation_fires": 0.69
+      },
+      {
+        "identities": 400,
+        "loss": 0.05,
+        "trials": 2000,
+        "sample_ratio_fires": 0.001,
+        "reconciliation_fires": 0.8525
+      },
+      {
+        "identities": 400,
+        "loss": 0.075,
+        "trials": 2000,
+        "sample_ratio_fires": 0.0025,
+        "reconciliation_fires": 0.9485
+      },
+      {
+        "identities": 400,
+        "loss": 0.1,
+        "trials": 2000,
+        "sample_ratio_fires": 0.0015,
+        "reconciliation_fires": 0.982
+      },
+      {
+        "identities": 400,
+        "loss": 0.15,
+        "trials": 2000,
+        "sample_ratio_fires": 0.003,
+        "reconciliation_fires": 0.998
+      },
+      {
+        "identities": 400,
+        "loss": 0.2,
+        "trials": 2000,
+        "sample_ratio_fires": 0.0005,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 400,
+        "loss": 0.3,
+        "trials": 2000,
+        "sample_ratio_fires": 0.001,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 2000,
+        "loss": 0.0,
+        "trials": 2000,
+        "sample_ratio_fires": 0.001,
+        "reconciliation_fires": 0.0
+      },
+      {
+        "identities": 2000,
+        "loss": 0.01,
+        "trials": 2000,
+        "sample_ratio_fires": 0.0025,
+        "reconciliation_fires": 0.0835
+      },
+      {
+        "identities": 2000,
+        "loss": 0.02,
+        "trials": 2000,
+        "sample_ratio_fires": 0.0005,
+        "reconciliation_fires": 0.463
+      },
+      {
+        "identities": 2000,
+        "loss": 0.03,
+        "trials": 2000,
+        "sample_ratio_fires": 0.0,
+        "reconciliation_fires": 0.7895
+      },
+      {
+        "identities": 2000,
+        "loss": 0.05,
+        "trials": 2000,
+        "sample_ratio_fires": 0.001,
+        "reconciliation_fires": 0.985
+      },
+      {
+        "identities": 2000,
+        "loss": 0.075,
+        "trials": 2000,
+        "sample_ratio_fires": 0.001,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 2000,
+        "loss": 0.1,
+        "trials": 2000,
+        "sample_ratio_fires": 0.0005,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 2000,
+        "loss": 0.15,
+        "trials": 2000,
+        "sample_ratio_fires": 0.0005,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 2000,
+        "loss": 0.2,
+        "trials": 2000,
+        "sample_ratio_fires": 0.0015,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 2000,
+        "loss": 0.3,
+        "trials": 2000,
+        "sample_ratio_fires": 0.0005,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 10000,
+        "loss": 0.0,
+        "trials": 500,
+        "sample_ratio_fires": 0.0,
+        "reconciliation_fires": 0.0
+      },
+      {
+        "identities": 10000,
+        "loss": 0.01,
+        "trials": 500,
+        "sample_ratio_fires": 0.002,
+        "reconciliation_fires": 0.0
+      },
+      {
+        "identities": 10000,
+        "loss": 0.02,
+        "trials": 500,
+        "sample_ratio_fires": 0.0,
+        "reconciliation_fires": 0.452
+      },
+      {
+        "identities": 10000,
+        "loss": 0.03,
+        "trials": 500,
+        "sample_ratio_fires": 0.002,
+        "reconciliation_fires": 0.976
+      },
+      {
+        "identities": 10000,
+        "loss": 0.05,
+        "trials": 500,
+        "sample_ratio_fires": 0.004,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 10000,
+        "loss": 0.075,
+        "trials": 500,
+        "sample_ratio_fires": 0.0,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 10000,
+        "loss": 0.1,
+        "trials": 500,
+        "sample_ratio_fires": 0.002,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 10000,
+        "loss": 0.15,
+        "trials": 500,
+        "sample_ratio_fires": 0.002,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 10000,
+        "loss": 0.2,
+        "trials": 500,
+        "sample_ratio_fires": 0.004,
+        "reconciliation_fires": 1.0
+      },
+      {
+        "identities": 10000,
+        "loss": 0.3,
+        "trials": 500,
+        "sample_ratio_fires": 0.0,
+        "reconciliation_fires": 1.0
+      }
+    ]
+  }
+}

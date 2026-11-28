@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" width="760" role="img"
+     aria-label="Share of simulated 400-identity windows flagged, by loss rate: counting what was sent catches small losses that the sample-ratio test misses">
+  <style>
+    .card { fill: #ffffff; stroke: #d0d7de; }
+    text { font-family: -apple-system, Segoe UI, Helvetica, Arial, sans-serif; fill: #1f2328; }
+    .h1 { font-size: 20px; font-weight: 700; }
+    .h2 { font-size: 14px; fill: #57606a; }
+    .ptitle { font-size: 13px; font-weight: 600; }
+    .tick { font-size: 11px; fill: #57606a; }
+    .grid { stroke: #eaeef2; stroke-width: 1; }
+    .axis { stroke: #8c959f; stroke-width: 1; }
+    .recon { stroke: #257de0; }
+    .ratio { stroke: #f47230; }
+    .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+    .dot-recon { fill: #257de0; stroke: #ffffff; stroke-width: 2; }
+    .dot-ratio { fill: #f47230; stroke: #ffffff; stroke-width: 2; }
+    .legend { font-size: 13px; }
+    .foot { font-size: 12px; fill: #57606a; }
+  </style>
+  <rect x="0.5" y="0.5" width="759" height="409" rx="10" class="card"/>
+  <text x="28" y="40" class="h1">At 400 identities, a ratio test misses most loss. Counting doesn't.</text>
+  <text x="28" y="64" class="h2">Share of simulated windows each check flags, by how much of the data is lost</text>
+  <line x1="28" y1="88" x2="54" y2="88" class="line recon"/>
+  <text x="62" y="92" class="legend">Counting what was sent</text>
+  <line x1="258" y1="88" x2="284" y2="88" class="line ratio" stroke-dasharray="6 4"/>
+  <text x="292" y="92" class="legend">Sample-ratio test</text>
+  <text x="62" y="128" class="ptitle">Exposures lost in one arm</text>
+  <line x1="62" y1="310.0" x2="258" y2="310.0" class="grid"/>
+  <text x="54" y="314.0" text-anchor="end" class="tick">0%</text>
+  <line x1="62" y1="225.0" x2="258" y2="225.0" class="grid"/>
+  <text x="54" y="229.0" text-anchor="end" class="tick">50%</text>
+  <line x1="62" y1="140.0" x2="258" y2="140.0" class="grid"/>
+  <text x="54" y="144.0" text-anchor="end" class="tick">100%</text>
+  <line x1="62" y1="310" x2="258" y2="310" class="axis"/>
+  <text x="62.0" y="326" text-anchor="middle" class="tick">0%</text>
+  <text x="127.3" y="326" text-anchor="middle" class="tick">10%</text>
+  <text x="192.7" y="326" text-anchor="middle" class="tick">20%</text>
+  <text x="258.0" y="326" text-anchor="middle" class="tick">30%</text>
+  <polyline points="62.0,310.0 68.5,294.7 75.1,232.6 81.6,177.4 94.7,143.1 111.0,140.0 127.3,140.0 160.0,140.0 192.7,140.0 258.0,140.0" class="line recon"/>
+  <circle cx="62.0" cy="310.0" r="4" class="dot-recon"><title>Counting what was sent: 0.0% of windows flagged at 0.0% loss</title></circle>
+  <circle cx="68.5" cy="294.7" r="4" class="dot-recon"><title>Counting what was sent: 9.0% of windows flagged at 1.0% loss</title></circle>
+  <circle cx="75.1" cy="232.6" r="4" class="dot-recon"><title>Counting what was sent: 45.5% of windows flagged at 2.0% loss</title></circle>
+  <circle cx="81.6" cy="177.4" r="4" class="dot-recon"><title>Counting what was sent: 78.0% of windows flagged at 3.0% loss</title></circle>
+  <circle cx="94.7" cy="143.1" r="4" class="dot-recon"><title>Counting what was sent: 98.2% of windows flagged at 5.0% loss</title></circle>
+  <circle cx="111.0" cy="140.0" r="4" class="dot-recon"><title>Counting what was sent: 100.0% of windows flagged at 7.5% loss</title></circle>
+  <circle cx="127.3" cy="140.0" r="4" class="dot-recon"><title>Counting what was sent: 100.0% of windows flagged at 10.0% loss</title></circle>
+  <circle cx="160.0" cy="140.0" r="4" class="dot-recon"><title>Counting what was sent: 100.0% of windows flagged at 15.0% loss</title></circle>
+  <circle cx="192.7" cy="140.0" r="4" class="dot-recon"><title>Counting what was sent: 100.0% of windows flagged at 20.0% loss</title></circle>
+  <circle cx="258.0" cy="140.0" r="4" class="dot-recon"><title>Counting what was sent: 100.0% of windows flagged at 30.0% loss</title></circle>
+  <polyline points="62.0,309.7 68.5,309.9 75.1,309.7 81.6,309.7 94.7,309.4 111.0,308.8 127.3,307.4 160.0,303.2 192.7,289.9 258.0,225.3" class="line ratio" stroke-dasharray="6 4"/>
+  <circle cx="62.0" cy="309.7" r="4" class="dot-ratio"><title>Sample-ratio test: 0.2% of windows flagged at 0.0% loss</title></circle>
+  <circle cx="68.5" cy="309.9" r="4" class="dot-ratio"><title>Sample-ratio test: 0.1% of windows flagged at 1.0% loss</title></circle>
+  <circle cx="75.1" cy="309.7" r="4" class="dot-ratio"><title>Sample-ratio test: 0.2% of windows flagged at 2.0% loss</title></circle>
+  <circle cx="81.6" cy="309.7" r="4" class="dot-ratio"><title>Sample-ratio test: 0.1% of windows flagged at 3.0% loss</title></circle>
+  <circle cx="94.7" cy="309.4" r="4" class="dot-ratio"><title>Sample-ratio test: 0.4% of windows flagged at 5.0% loss</title></circle>
+  <circle cx="111.0" cy="308.8" r="4" class="dot-ratio"><title>Sample-ratio test: 0.7% of windows flagged at 7.5% loss</title></circle>
+  <circle cx="127.3" cy="307.4" r="4" class="dot-ratio"><title>Sample-ratio test: 1.5% of windows flagged at 10.0% loss</title></circle>
+  <circle cx="160.0" cy="303.2" r="4" class="dot-ratio"><title>Sample-ratio test: 4.0% of windows flagged at 15.0% loss</title></circle>
+  <circle cx="192.7" cy="289.9" r="4" class="dot-ratio"><title>Sample-ratio test: 11.8% of windows flagged at 20.0% loss</title></circle>
+  <circle cx="258.0" cy="225.3" r="4" class="dot-ratio"><title>Sample-ratio test: 49.8% of windows flagged at 30.0% loss</title></circle>
+  <text x="292" y="128" class="ptitle">Exposures lost in both arms</text>
+  <line x1="292" y1="310.0" x2="488" y2="310.0" class="grid"/>
+  <line x1="292" y1="225.0" x2="488" y2="225.0" class="grid"/>
+  <line x1="292" y1="140.0" x2="488" y2="140.0" class="grid"/>
+  <line x1="292" y1="310" x2="488" y2="310" class="axis"/>
+  <text x="292.0" y="326" text-anchor="middle" class="tick">0%</text>
+  <text x="357.3" y="326" text-anchor="middle" class="tick">10%</text>
+  <text x="422.7" y="326" text-anchor="middle" class="tick">20%</text>
+  <text x="488.0" y="326" text-anchor="middle" class="tick">30%</text>
+  <polyline points="292.0,310.0 298.5,280.3 305.1,188.5 311.6,147.1 324.7,140.0 341.0,140.0 357.3,140.0 390.0,140.0 422.7,140.0 488.0,140.0" class="line recon"/>
+  <circle cx="292.0" cy="310.0" r="4" class="dot-recon"><title>Counting what was sent: 0.0% of windows flagged at 0.0% loss</title></circle>
+  <circle cx="298.5" cy="280.3" r="4" class="dot-recon"><title>Counting what was sent: 17.4% of windows flagged at 1.0% loss</title></circle>
+  <circle cx="305.1" cy="188.5" r="4" class="dot-recon"><title>Counting what was sent: 71.5% of windows flagged at 2.0% loss</title></circle>
+  <circle cx="311.6" cy="147.1" r="4" class="dot-recon"><title>Counting what was sent: 95.8% of windows flagged at 3.0% loss</title></circle>
+  <circle cx="324.7" cy="140.0" r="4" class="dot-recon"><title>Counting what was sent: 100.0% of windows flagged at 5.0% loss</title></circle>
+  <circle cx="341.0" cy="140.0" r="4" class="dot-recon"><title>Counting what was sent: 100.0% of windows flagged at 7.5% loss</title></circle>
+  <circle cx="357.3" cy="140.0" r="4" class="dot-recon"><title>Counting what was sent: 100.0% of windows flagged at 10.0% loss</title></circle>
+  <circle cx="390.0" cy="140.0" r="4" class="dot-recon"><title>Counting what was sent: 100.0% of windows flagged at 15.0% loss</title></circle>
+  <circle cx="422.7" cy="140.0" r="4" class="dot-recon"><title>Counting what was sent: 100.0% of windows flagged at 20.0% loss</title></circle>
+  <circle cx="488.0" cy="140.0" r="4" class="dot-recon"><title>Counting what was sent: 100.0% of windows flagged at 30.0% loss</title></circle>
+  <polyline points="292.0,309.7 298.5,309.9 305.1,309.8 311.6,310.0 324.7,309.7 341.0,310.0 357.3,309.7 390.0,309.9 422.7,309.7 488.0,309.9" class="line ratio" stroke-dasharray="6 4"/>
+  <circle cx="292.0" cy="309.7" r="4" class="dot-ratio"><title>Sample-ratio test: 0.2% of windows flagged at 0.0% loss</title></circle>
+  <circle cx="298.5" cy="309.9" r="4" class="dot-ratio"><title>Sample-ratio test: 0.1% of windows flagged at 1.0% loss</title></circle>
+  <circle cx="305.1" cy="309.8" r="4" class="dot-ratio"><title>Sample-ratio test: 0.1% of windows flagged at 2.0% loss</title></circle>
+  <circle cx="311.6" cy="310.0" r="4" class="dot-ratio"><title>Sample-ratio test: 0.0% of windows flagged at 3.0% loss</title></circle>
+  <circle cx="324.7" cy="309.7" r="4" class="dot-ratio"><title>Sample-ratio test: 0.1% of windows flagged at 5.0% loss</title></circle>
+  <circle cx="341.0" cy="310.0" r="4" class="dot-ratio"><title>Sample-ratio test: 0.0% of windows flagged at 7.5% loss</title></circle>
+  <circle cx="357.3" cy="309.7" r="4" class="dot-ratio"><title>Sample-ratio test: 0.1% of windows flagged at 10.0% loss</title></circle>
+  <circle cx="390.0" cy="309.9" r="4" class="dot-ratio"><title>Sample-ratio test: 0.1% of windows flagged at 15.0% loss</title></circle>
+  <circle cx="422.7" cy="309.7" r="4" class="dot-ratio"><title>Sample-ratio test: 0.1% of windows flagged at 20.0% loss</title></circle>
+  <circle cx="488.0" cy="309.9" r="4" class="dot-ratio"><title>Sample-ratio test: 0.1% of windows flagged at 30.0% loss</title></circle>
+  <text x="522" y="128" class="ptitle">Conversions lost in one arm</text>
+  <line x1="522" y1="310.0" x2="718" y2="310.0" class="grid"/>
+  <line x1="522" y1="225.0" x2="718" y2="225.0" class="grid"/>
+  <line x1="522" y1="140.0" x2="718" y2="140.0" class="grid"/>
+  <line x1="522" y1="310" x2="718" y2="310" class="axis"/>
+  <text x="522.0" y="326" text-anchor="middle" class="tick">0%</text>
+  <text x="587.3" y="326" text-anchor="middle" class="tick">10%</text>
+  <text x="652.7" y="326" text-anchor="middle" class="tick">20%</text>
+  <text x="718.0" y="326" text-anchor="middle" class="tick">30%</text>
+  <polyline points="522.0,310.0 528.5,258.1 535.1,221.3 541.6,192.7 554.7,165.1 571.0,148.8 587.3,143.1 620.0,140.3 652.7,140.0 718.0,140.0" class="line recon"/>
+  <circle cx="522.0" cy="310.0" r="4" class="dot-recon"><title>Counting what was sent: 0.0% of windows flagged at 0.0% loss</title></circle>
+  <circle cx="528.5" cy="258.1" r="4" class="dot-recon"><title>Counting what was sent: 30.5% of windows flagged at 1.0% loss</title></circle>
+  <circle cx="535.1" cy="221.3" r="4" class="dot-recon"><title>Counting what was sent: 52.2% of windows flagged at 2.0% loss</title></circle>
+  <circle cx="541.6" cy="192.7" r="4" class="dot-recon"><title>Counting what was sent: 69.0% of windows flagged at 3.0% loss</title></circle>
+  <circle cx="554.7" cy="165.1" r="4" class="dot-recon"><title>Counting what was sent: 85.2% of windows flagged at 5.0% loss</title></circle>
+  <circle cx="571.0" cy="148.8" r="4" class="dot-recon"><title>Counting what was sent: 94.8% of windows flagged at 7.5% loss</title></circle>
+  <circle cx="587.3" cy="143.1" r="4" class="dot-recon"><title>Counting what was sent: 98.2% of windows flagged at 10.0% loss</title></circle>
+  <circle cx="620.0" cy="140.3" r="4" class="dot-recon"><title>Counting what was sent: 99.8% of windows flagged at 15.0% loss</title></circle>
+  <circle cx="652.7" cy="140.0" r="4" class="dot-recon"><title>Counting what was sent: 100.0% of windows flagged at 20.0% loss</title></circle>
+  <circle cx="718.0" cy="140.0" r="4" class="dot-recon"><title>Counting what was sent: 100.0% of windows flagged at 30.0% loss</title></circle>
+  <polyline points="522.0,310.0 528.5,309.7 535.1,309.5 541.6,309.7 554.7,309.8 571.0,309.6 587.3,309.7 620.0,309.5 652.7,309.9 718.0,309.8" class="line ratio" stroke-dasharray="6 4"/>
+  <circle cx="522.0" cy="310.0" r="4" class="dot-ratio"><title>Sample-ratio test: 0.0% of windows flagged at 0.0% loss</title></circle>
+  <circle cx="528.5" cy="309.7" r="4" class="dot-ratio"><title>Sample-ratio test: 0.2% of windows flagged at 1.0% loss</title></circle>
+  <circle cx="535.1" cy="309.5" r="4" class="dot-ratio"><title>Sample-ratio test: 0.3% of windows flagged at 2.0% loss</title></circle>
+  <circle cx="541.6" cy="309.7" r="4" class="dot-ratio"><title>Sample-ratio test: 0.1% of windows flagged at 3.0% loss</title></circle>
+  <circle cx="554.7" cy="309.8" r="4" class="dot-ratio"><title>Sample-ratio test: 0.1% of windows flagged at 5.0% loss</title></circle>
+  <circle cx="571.0" cy="309.6" r="4" class="dot-ratio"><title>Sample-ratio test: 0.2% of windows flagged at 7.5% loss</title></circle>
+  <circle cx="587.3" cy="309.7" r="4" class="dot-ratio"><title>Sample-ratio test: 0.1% of windows flagged at 10.0% loss</title></circle>
+  <circle cx="620.0" cy="309.5" r="4" class="dot-ratio"><title>Sample-ratio test: 0.3% of windows flagged at 15.0% loss</title></circle>
+  <circle cx="652.7" cy="309.9" r="4" class="dot-ratio"><title>Sample-ratio test: 0.1% of windows flagged at 20.0% loss</title></circle>
+  <circle cx="718.0" cy="309.8" r="4" class="dot-ratio"><title>Sample-ratio test: 0.1% of windows flagged at 30.0% loss</title></circle>
+  <text x="373.0" y="346" text-anchor="middle" class="tick">share of exposures or conversions lost</text>
+  <text x="28" y="376" class="foot">Simulation using aa-canary's own check functions and thresholds: 2000 windows per point, 50/50 A/A, conversion rate 0.2.</text>
+  <text x="28" y="394" class="foot">Data, and the same curves at 2,000 and 10,000 identities: results/sensitivity/sensitivity.json</text>
+</svg>
