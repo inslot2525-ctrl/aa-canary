@@ -1,0 +1,24 @@
+{
+  "lock_tag": "holdout-lock",
+  "lock_commit_time": 1795872118,
+  "delay_seconds": 600,
+  "chain_info": {
+    "public_key": "868f005eb8e6e4ca0a47c8a77ceaa5309a47978a7c71bc5cce96366b5d7a569937c529eeda66c7293784a9402801af31",
+    "period": 30,
+    "genesis_time": 1595431050,
+    "hash": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+    "groupHash": "176f93498eac9ca337150b46d21dd58673ea4e3581185f869672e59fa4cb390a",
+    "schemeID": "pedersen-bls-chained",
+    "metadata": {
+      "beaconID": "default"
+    }
+  },
+  "round": 6681390,
+  "round_time": 1795872720,
+  "beacon": {
+    "round": 6681390,
+    "randomness": "2c4fb375d0a9cc86251786714498ca9968c648ad0b3abdd7b8a9e869bac82a7e",
+    "signature": "965f6dd5c91f4e739d0451898850b7023871b1ee16afdda00b0177b7766e0d34a911bc16f4c442d1be71d6785f6632cd02b633d652a33c828d1878db18e3bb94e59d643a506e305b7885898d00a4d71d8e86c65cbe107f47e1749eacf2eb62a6",
+    "previous_signature": "b073800abc682a235eec7cad3414f9c18ee9f9d276673cd914b9818e3102d7f6f2fc7bafa5998bee39468502b78f2797131bc6110b3b8be0c6abde28a22f6129d6b5982e5486c91d41f0a0e06f47a57fc9da0025955dce02a196e7bb0cc35d96"
+  }
+}

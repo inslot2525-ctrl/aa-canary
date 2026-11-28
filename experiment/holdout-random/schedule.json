@@ -1,0 +1,159 @@
+{
+  "_note": "Randomized blind holdout, drawn by scripts/draw_holdout.py from a drand beacon round published after the holdout-lock tag. Do not edit.",
+  "n": 400,
+  "windows": [
+    {
+      "fault": "none",
+      "seed": 421961
+    },
+    {
+      "fault": {
+        "name": "r12_mixed_exposure_and_conversion",
+        "exposure_loss": {
+          "control": 0.054
+        },
+        "conversion_loss": {
+          "treatment": 0.2
+        }
+      },
+      "seed": 256729,
+      "family": "mixed_exposure_and_conversion"
+    },
+    {
+      "fault": "none",
+      "seed": 850639
+    },
+    {
+      "fault": {
+        "name": "r10_exposure_loss_one_arm",
+        "exposure_loss": {
+          "treatment": 0.27
+        }
+      },
+      "seed": 422755,
+      "family": "exposure_loss_one_arm"
+    },
+    {
+      "fault": "none",
+      "seed": 368314
+    },
+    {
+      "fault": "none",
+      "seed": 837679
+    },
+    {
+      "fault": {
+        "name": "r08_collector_down",
+        "stop_after": 0.487
+      },
+      "seed": 207940,
+      "family": "collector_down"
+    },
+    {
+      "fault": {
+        "name": "r14_conversion_loss_both_arms",
+        "conversion_loss": {
+          "control": 0.303,
+          "treatment": 0.46
+        }
+      },
+      "seed": 983352,
+      "family": "conversion_loss_both_arms"
+    },
+    {
+      "fault": {
+        "name": "r07_nonconverter_exposure_loss",
+        "exposure_loss": {
+          "treatment": 0.071
+        },
+        "loss_only_nonconverters": true
+      },
+      "seed": 972176,
+      "family": "nonconverter_exposure_loss"
+    },
+    {
+      "fault": {
+        "name": "r16_exposure_loss_both_arms",
+        "exposure_loss": {
+          "control": 0.214,
+          "treatment": 0.178
+        }
+      },
+      "seed": 821987,
+      "family": "exposure_loss_both_arms"
+    },
+    {
+      "fault": {
+        "name": "r17_conversion_loss_one_arm",
+        "conversion_loss": {
+          "treatment": 0.102
+        }
+      },
+      "seed": 255496,
+      "family": "conversion_loss_one_arm"
+    },
+    {
+      "fault": {
+        "name": "r15_mixed_exposure_and_conversion",
+        "exposure_loss": {
+          "control": 0.04
+        },
+        "conversion_loss": {
+          "treatment": 0.198
+        }
+      },
+      "seed": 334075,
+      "family": "mixed_exposure_and_conversion"
+    },
+    {
+      "fault": {
+        "name": "r09_mixed_exposure_and_conversion",
+        "exposure_loss": {
+          "control": 0.191
+        },
+        "conversion_loss": {
+          "treatment": 0.087
+        }
+      },
+      "seed": 512180,
+      "family": "mixed_exposure_and_conversion"
+    },
+    {
+      "fault": {
+        "name": "r06_event_rename",
+        "event_suffix": "_v2"
+      },
+      "seed": 624133,
+      "family": "event_rename"
+    },
+    {
+      "fault": {
+        "name": "r11_conversion_loss_one_arm",
+        "conversion_loss": {
+          "control": 0.107
+        }
+      },
+      "seed": 130148,
+      "family": "conversion_loss_one_arm"
+    },
+    {
+      "fault": "none",
+      "seed": 304140
+    },
+    {
+      "fault": "none",
+      "seed": 309034
+    },
+    {
+      "fault": {
+        "name": "r13_exposure_loss_both_arms",
+        "exposure_loss": {
+          "control": 0.106,
+          "treatment": 0.068
+        }
+      },
+      "seed": 200160,
+      "family": "exposure_loss_both_arms"
+    }
+  ]
+}
