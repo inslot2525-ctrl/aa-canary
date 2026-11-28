@@ -7,4 +7,4 @@ COPY experiment/thresholds.json ./experiment/thresholds.json
 RUN useradd --create-home canary && mkdir -p results && chown canary results
 USER canary
 ENTRYPOINT ["python", "-u", "-m", "canary"]
-CMD ["watch", "--every", "15"]
+CMD ["watch", "--every", "60"]

@@ -60,7 +60,7 @@ describes an A/A test as calibration, suggests cross-checking the experiment
 tool's basic numbers against an independent source, and warns that one clean
 run is only a checkpoint: "A clean result does not buy you permanent trust."
 aa-canary does both continuously. The ledger is the independent source, and a
-fresh A/A window runs every few minutes.
+fresh A/A window runs on a schedule (hourly by default).
 
 Flagsmith's [statistics docs](https://docs.flagsmith.com/experimentation/statistics)
 describe a sample-ratio warning (one-in-a-thousand imbalance, from 100
@@ -142,6 +142,27 @@ wolf gets switched off, `confirm_statistical_failures` can require one
 confirmation window before a statistics-only failure turns the canary red.
 It is off by default, and every number on this page was measured with it off.
 
+**What running it costs.** Each window sends 400 identities, and each one is a
+single Flagsmith identity request; Flagsmith's usage data doesn't list the
+conversion events (`results/flagsmith-checks/api-usage.json`). This instance's
+subscription metadata reports an allowance of 50,000 API calls a month; we
+haven't tested what happens past it. The false-alarm rate below is the observed
+2 of 20, a small sample (95% interval about 1% to 32%).
+
+| Window every | Identity requests a day | A month | False reds a day at 2 in 20 |
+|---|---:|---:|---:|
+| 15 minutes | 38,400 | about 1.15 million | about 10 |
+| 1 hour | 9,600 | about 288,000 | about 2.4 |
+| 6 hours | 1,600 | about 48,000 | about 0.4 |
+
+So the cadence is a trade-off: frequent windows catch a broken pipeline sooner
+but cost more and raise more false alarms. The default is hourly, which fits
+the 90-minute limit on a verdict's age. Every 6 hours fits a 50,000-call
+allowance: run `canary watch --every 360` and set `CANARY_MAX_AGE_MINUTES=420`,
+or the verdict goes stale between windows and the gate closes.
+`confirm_statistical_failures` should cut false reds further, since both false
+alarms were statistical, but we haven't measured by how much.
+
 What this shows, and what it doesn't: at 400 identities, **reconciliation did
 all of the catching**. The sample-ratio check never fired on its own, even for
 a 21% one-sided loss (p ≈ 0.02). A ratio test needs much more traffic to see
@@ -195,7 +216,7 @@ Offline tests: `python -m unittest discover -s tests`.
 ### Run the canary permanently (Docker)
 
 ```bash
-docker compose --env-file .env.stack --profile canary up -d   # one A/A window every 15 minutes
+docker compose --env-file .env.stack --profile canary up -d   # one A/A window every hour
 docker compose --env-file .env.stack --profile canary run --rm canary status
 ```
 
@@ -258,7 +279,7 @@ export CANARY_PROJECT_ID=12
 export CANARY_ENVIRONMENT_KEY=...      # the environment your experiments run in
 canary init                            # creates the trust flag, checks the warehouse connection
 canary window                          # one A/A window
-canary watch --every 15                # the permanent canary
+canary watch --every 60                # the permanent canary (cost: see above)
 ```
 
 Gate rollouts with `canary ship --experiment <id> --winner <variant>`, the

@@ -194,7 +194,7 @@ def main(argv=None):
     p.add_argument("--no-publish", action="store_true")
     p.set_defaults(func=cmd_window)
     p = sub.add_parser("watch")
-    p.add_argument("--every", type=float, default=15, help="minutes between windows")
+    p.add_argument("--every", type=float, default=60, help="minutes between windows")
     p.add_argument("--n", type=int, default=400)
     p.add_argument("--seed", type=int, default=1000)
     p.set_defaults(func=cmd_watch)

@@ -1,0 +1,32 @@
+{
+  "what": "Flagsmith usage counters vs identities the canary sent. Each canary identity is one remote-evaluation identity request (get_experiment_flag); track_event calls are not listed in usage-data. The counter updates in batches, so the latest day lags. Nov 26 also includes test runs whose records were not saved.",
+  "read_at": "2026-11-28T12:44:53+00:00",
+  "total_count": {
+    "count": 27189
+  },
+  "usage_data": [
+    {
+      "day": "2026-11-26",
+      "flags": 18,
+      "identities": 26763,
+      "traits": 0,
+      "environment_document": 0
+    },
+    {
+      "day": "2026-11-28",
+      "flags": 8,
+      "identities": 400,
+      "traits": 0,
+      "environment_document": 0
+    }
+  ],
+  "identities_in_saved_records_by_day": {
+    "2026-11-26": 21400,
+    "2026-11-28": 1600
+  },
+  "subscription_metadata": {
+    "max_api_calls": 50000,
+    "max_projects": 1,
+    "payment_source": null
+  }
+}
