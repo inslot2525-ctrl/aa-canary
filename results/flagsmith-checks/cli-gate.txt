@@ -1,0 +1,21 @@
+Flagsmith CLI as a deploy gate on the canary trust flag
+Date: 2026-11-28 (IST). CLI v2.0.0 (flagsmith_2.0.0_windows_amd64.zip from
+github.com/Flagsmith/flagsmith-cli releases, sha256 e4f5b33df93199c81142546e9cb1af5a9a48e28673084b54f6c2d4f5dcb66e19,
+matches the release checksums.txt). Flagsmith 2.294.0 at http://127.0.0.1:8100.
+Env: FLAGSMITH_API_URL=http://127.0.0.1:8100 (bare host; with /api/v1/ appended the CLI received HTML and
+failed), environment key in FLAGSMITH_ENVIRONMENT_KEY_127_0_0_1_8100 (the CLI asked for the per-host name).
+Command: flagsmith eval canary_pipeline_trusted --test
+
+Case 1: no key configured
+  Error: no environment key ... exit code: 1                      -> blocks
+
+Case 2: verdict TRUSTED but stale (last window 2026-11-26T20:37Z, about 36 h old)
+  canary status:  RED    canary verdict is stale (2158 min old, limit 90)
+  CLI:            Enabled on, Value {"verdict":"TRUSTED","window":"w20261126203538",...}
+                  exit code: 0                                    -> PASSES (the CLI does not check age)
+
+Case 3: verdict UNTRUSTED (canary window --fault conversion_loss, window w20261128083620)
+  canary status:  RED    canary verdict UNTRUSTED: conversion_reconciliation
+  CLI:            Enabled off, Value {"verdict":"UNTRUSTED","window":"w20261128083620",...}
+                  Error: canary_pipeline_trusted is disabled
+                  exit code: 1                                    -> blocks

@@ -206,6 +206,24 @@ environment's client-side key, never an admin key.
     environment-key: ${{ secrets.FLAGSMITH_ENVIRONMENT_KEY }}
 ```
 
+### Gate a deploy with the Flagsmith CLI
+
+Because the verdict is a normal flag, Flagsmith's own
+[CLI](https://docs.flagsmith.com/integrating-with-flagsmith/CLI) can gate a
+deploy with no aa-canary code installed:
+
+```bash
+export FLAGSMITH_API_URL=https://flagsmith.example.com     # bare host, no /api/v1/
+export FLAGSMITH_ENVIRONMENT_KEY_flagsmith_example_com=... # per-host key name, see the CLI docs
+flagsmith eval canary_pipeline_trusted --test && ./deploy.sh
+```
+
+Tested with CLI v2.0.0 (`results/flagsmith-checks/cli-gate.txt`): it exits 1
+when the canary is red and when no key is set. It does **not** check the
+verdict's age: a 36-hour-old green verdict passed while `canary status` said
+stale. If the canary can stop running unnoticed, use `canary status` or the
+Action above, which also fail on a stale verdict.
+
 ### Use it on your own Flagsmith
 
 ```bash
@@ -220,7 +238,7 @@ canary watch --every 15                # the permanent canary
 ```
 
 Gate rollouts with `canary ship --experiment <id> --winner <variant>`, the
-GitHub Action above, or by reading the `canary_pipeline_trusted` flag yourself:
+GitHub Action or Flagsmith CLI above, or by reading the `canary_pipeline_trusted` flag yourself:
 treat off, missing or stale as "do not ship".
 
 ## What the evaluation does not cover
