@@ -69,9 +69,9 @@ history secret scan and CI all pass.
 |---|---|---|
 | Done 11:45 | Claude | Holdout finished: **12 of 12 faulty windows flagged, 0 of 6 clean** (`results/holdout-random/`). README, results page, pre-registration Deviations updated |
 | **12:00** | | **Numbers frozen.** Nothing in `results/` changes after this |
-| 12:00-13:00 | Aditya | Record the video (`docs/DEMO.md`): OBS split view, voice-over |
-| 13:00-13:30 | Aditya | **Make the repo public**, turn on Pages from `/site`, check everything logged out |
-| 13:30-14:30 | Both | **Submit** (repo URL, video URL, Track 03, both members), screenshot the confirmation |
+| 12:00-15:00 | **Om** | **The whole video**, following `docs/DEMO.md` Parts 0-4: set up the stack, screen recording, voice-over, edit, upload Unlisted, push `results/video-take/`, send Aditya the link |
+| 12:00-13:00 | Aditya | **Make the repo public**, turn on Pages from `/site`, check everything logged out |
+| 15:00-16:00 | Aditya | Add the video link to the README, **submit** (repo URL, video URL, Track 03, both members), screenshot the confirmation |
 | Until 20:00 | Both | Standby. No changes to `results/` |
 
 ## Rules we keep
