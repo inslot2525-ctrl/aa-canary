@@ -98,4 +98,12 @@ tagged code. Verdicts stay hidden until every window has run.
 
 ## Deviations
 
-None yet.
+- **Interrupted run, resumed with the same schedule.** On Nov 28 the host ran low on memory and the matrix
+  process was killed during slot 3 (window `w20261128134352`), after its traffic was sent and before any
+  results were read or any verdict was computed. Its ledger is kept in `results/holdout-random/` and it has
+  no verdict file. On Nov 29 at 10:21 IST the run was resumed from slot 3 with the same schedule and seeds,
+  on unchanged code (`git diff holdout-lock` shows no change under `canary/` or to
+  `experiment/thresholds.json`). Slots 0 to 2 were not rerun. Verdicts stayed hidden until all 18 windows
+  had run.
+- After the run: the `canary init` help text was changed from "watch --every 15" to "--every 60" to match
+  the hourly default. Text only; the verifier did not change.

@@ -1,0 +1,183 @@
+{
+  "window": "w20261128133423",
+  "finished_at": "2026-11-28T13:41:44+00:00",
+  "fault": {
+    "name": "r12_mixed_exposure_and_conversion",
+    "exposure_loss": {
+      "control": 0.054
+    },
+    "conversion_loss": {
+      "treatment": 0.2
+    }
+  },
+  "seed": 256729,
+  "identities": 400,
+  "conversion_rate": 0.2,
+  "experiment": {
+    "experiment_id": 86,
+    "feature_id": 87,
+    "option_id": 86,
+    "metric_id": 86,
+    "flag": "aa_canary_w20261128133423",
+    "event": "aa_convert_w20261128133423"
+  },
+  "declared_split": {
+    "treatment": 50.0,
+    "control": 50.0
+  },
+  "sent": {
+    "identities": 400,
+    "exposures": {
+      "treatment": 191,
+      "control": 209
+    },
+    "conversions": {
+      "control": 47,
+      "treatment": 34
+    },
+    "not_in_experiment": 0,
+    "sdk_dropped_events": 0,
+    "fault_dropped": {
+      "exposures": {
+        "control": 6
+      },
+      "conversions": {
+        "treatment": 9
+      }
+    },
+    "seconds": 65.5
+  },
+  "counted": {
+    "exposures": {
+      "control": 203,
+      "treatment": 191
+    },
+    "conversions": {
+      "control": 46,
+      "treatment": 25
+    }
+  },
+  "flagsmith": {
+    "srm_p_value": null,
+    "inference": {
+      "treatment": {
+        "lift": -0.422376508081038,
+        "ci_low": -0.6801513989662711,
+        "ci_high": -0.16460161719580496,
+        "chance_to_win": 0.0006602316044285184
+      }
+    },
+    "as_of": "2026-11-28T13:41:38.326240Z",
+    "last_error_at": null
+  },
+  "verdict": "UNTRUSTED",
+  "failed": [
+    "exposure_reconciliation",
+    "conversion_reconciliation",
+    "aa_no_winner"
+  ],
+  "checks": [
+    {
+      "check": "results_available",
+      "ok": true,
+      "blocking": true,
+      "detail": {
+        "as_of": "2026-11-28T13:41:38.326240Z",
+        "last_error_at": null,
+        "identities_counted": 394
+      }
+    },
+    {
+      "check": "sample_ratio",
+      "ok": true,
+      "blocking": true,
+      "detail": {
+        "declared_split": {
+          "treatment": 50.0,
+          "control": 50.0
+        },
+        "counted": {
+          "control": 203,
+          "treatment": 191
+        },
+        "p_value": 0.5454771958710669,
+        "alpha": 0.001,
+        "flagsmith_srm_p_value": null,
+        "not_checked": null
+      }
+    },
+    {
+      "check": "exposure_reconciliation",
+      "ok": false,
+      "blocking": true,
+      "detail": [
+        {
+          "arm": "control",
+          "sent": 209,
+          "counted": 203,
+          "ratio": 0.9713,
+          "ok": false
+        },
+        {
+          "arm": "treatment",
+          "sent": 191,
+          "counted": 191,
+          "ratio": 1.0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "check": "conversion_reconciliation",
+      "ok": false,
+      "blocking": true,
+      "detail": [
+        {
+          "arm": "control",
+          "sent": 47,
+          "counted": 46,
+          "ratio": 0.9787,
+          "ok": false
+        },
+        {
+          "arm": "treatment",
+          "sent": 34,
+          "counted": 25,
+          "ratio": 0.7353,
+          "ok": false
+        }
+      ]
+    },
+    {
+      "check": "aa_no_winner",
+      "ok": false,
+      "blocking": true,
+      "detail": {
+        "chance_to_win": {
+          "treatment": 0.0006602316044285184
+        },
+        "allowed": [
+          0.01,
+          0.99
+        ]
+      }
+    }
+  ],
+  "thresholds": {
+    "srm_alpha": 0.001,
+    "exposure_loss_tolerance": 0.02,
+    "conversion_loss_tolerance": 0.02,
+    "over_tolerance": 0.0,
+    "aa_chance_to_win_low": 0.01,
+    "aa_chance_to_win_high": 0.99,
+    "verdict_max_age_minutes": 90,
+    "confirm_statistical_failures": false,
+    "srm_min_identities": 100,
+    "winner_chance_to_win": 0.95,
+    "min_identities_per_arm": 50,
+    "min_conversions_per_arm": 5,
+    "_status": "DRAFT. Om reviews and co-signs before the holdout lock. Do not change after the lock."
+  },
+  "is_confirmation": false,
+  "slot": 1
+}

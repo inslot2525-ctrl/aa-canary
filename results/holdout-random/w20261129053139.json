@@ -1,0 +1,183 @@
+{
+  "window": "w20261129053139",
+  "finished_at": "2026-11-29T05:38:20+00:00",
+  "fault": {
+    "name": "r09_mixed_exposure_and_conversion",
+    "exposure_loss": {
+      "control": 0.191
+    },
+    "conversion_loss": {
+      "treatment": 0.087
+    }
+  },
+  "seed": 512180,
+  "identities": 400,
+  "conversion_rate": 0.2,
+  "experiment": {
+    "experiment_id": 98,
+    "feature_id": 99,
+    "option_id": 98,
+    "metric_id": 98,
+    "flag": "aa_canary_w20261129053139",
+    "event": "aa_convert_w20261129053139"
+  },
+  "declared_split": {
+    "treatment": 50.0,
+    "control": 50.0
+  },
+  "sent": {
+    "identities": 400,
+    "exposures": {
+      "treatment": 217,
+      "control": 183
+    },
+    "conversions": {
+      "control": 35,
+      "treatment": 49
+    },
+    "not_in_experiment": 0,
+    "sdk_dropped_events": 0,
+    "fault_dropped": {
+      "exposures": {
+        "control": 32
+      },
+      "conversions": {
+        "treatment": 4
+      }
+    },
+    "seconds": 28.3
+  },
+  "counted": {
+    "exposures": {
+      "control": 151,
+      "treatment": 217
+    },
+    "conversions": {
+      "control": 26,
+      "treatment": 45
+    }
+  },
+  "flagsmith": {
+    "srm_p_value": null,
+    "inference": {
+      "treatment": {
+        "lift": 0.2043601559730592,
+        "ci_low": -0.3221258716874019,
+        "ci_high": 0.7308461836335204,
+        "chance_to_win": 0.7766049110219573
+      }
+    },
+    "as_of": "2026-11-29T05:38:14.653060Z",
+    "last_error_at": null
+  },
+  "verdict": "UNTRUSTED",
+  "failed": [
+    "sample_ratio",
+    "exposure_reconciliation",
+    "conversion_reconciliation"
+  ],
+  "checks": [
+    {
+      "check": "results_available",
+      "ok": true,
+      "blocking": true,
+      "detail": {
+        "as_of": "2026-11-29T05:38:14.653060Z",
+        "last_error_at": null,
+        "identities_counted": 368
+      }
+    },
+    {
+      "check": "sample_ratio",
+      "ok": false,
+      "blocking": true,
+      "detail": {
+        "declared_split": {
+          "treatment": 50.0,
+          "control": 50.0
+        },
+        "counted": {
+          "control": 151,
+          "treatment": 217
+        },
+        "p_value": 0.0005806665459492133,
+        "alpha": 0.001,
+        "flagsmith_srm_p_value": null,
+        "not_checked": null
+      }
+    },
+    {
+      "check": "exposure_reconciliation",
+      "ok": false,
+      "blocking": true,
+      "detail": [
+        {
+          "arm": "control",
+          "sent": 183,
+          "counted": 151,
+          "ratio": 0.8251,
+          "ok": false
+        },
+        {
+          "arm": "treatment",
+          "sent": 217,
+          "counted": 217,
+          "ratio": 1.0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "check": "conversion_reconciliation",
+      "ok": false,
+      "blocking": true,
+      "detail": [
+        {
+          "arm": "control",
+          "sent": 35,
+          "counted": 26,
+          "ratio": 0.7429,
+          "ok": false
+        },
+        {
+          "arm": "treatment",
+          "sent": 49,
+          "counted": 45,
+          "ratio": 0.9184,
+          "ok": false
+        }
+      ]
+    },
+    {
+      "check": "aa_no_winner",
+      "ok": true,
+      "blocking": true,
+      "detail": {
+        "chance_to_win": {
+          "treatment": 0.7766049110219573
+        },
+        "allowed": [
+          0.01,
+          0.99
+        ]
+      }
+    }
+  ],
+  "thresholds": {
+    "srm_alpha": 0.001,
+    "exposure_loss_tolerance": 0.02,
+    "conversion_loss_tolerance": 0.02,
+    "over_tolerance": 0.0,
+    "aa_chance_to_win_low": 0.01,
+    "aa_chance_to_win_high": 0.99,
+    "verdict_max_age_minutes": 90,
+    "confirm_statistical_failures": false,
+    "srm_min_identities": 100,
+    "winner_chance_to_win": 0.95,
+    "min_identities_per_arm": 50,
+    "min_conversions_per_arm": 5,
+    "_status": "DRAFT. Om reviews and co-signs before the holdout lock. Do not change after the lock."
+  },
+  "is_confirmation": false,
+  "slot": 12
+}

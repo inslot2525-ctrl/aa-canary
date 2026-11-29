@@ -129,8 +129,9 @@ behaviour, including a real rollout through the gate, is in
 
 7 of 7 faulty windows flagged, 0 of 2 clean windows flagged. These are **dev**
 faults that the thresholds could be tuned on (they weren't). They were written
-by the same person who wrote the verifier, so read 7 of 7 as a dev result, not
-a measured detection rate (see below).
+by the same person who wrote the verifier, so read 7 of 7 as a dev result. The
+measured detection rate comes from the randomized blind holdout below: **12 of
+12** faulty windows flagged, 0 of 6 clean.
 
 **False alarms** (20 more clean windows, `results/dev-clean-20/`): **2 of 20**
 clean windows were flagged. One failed the sample-ratio check (Flagsmith served
@@ -309,25 +310,64 @@ Gate rollouts with `canary ship --experiment <id> --winner <variant>`, the
 GitHub Action or Flagsmith CLI above, or by reading the `canary_pipeline_trusted` flag yourself:
 treat off, missing or stale as "do not ship".
 
-## What the evaluation does not cover
+## Randomized blind holdout
 
-**The sealed holdout did not run.** We planned one: a teammate who didn't build
-the verifier would write clean and faulty windows with parameters the builder
-never saw, commit only the schedule's SHA-256, freeze thresholds and code at a
-`prereg-lock` tag, and then run it. The schedule wasn't sealed before our own
-cutoff, so there is no holdout result, and we haven't reported one.
+The dev results above use faults written by the verifier's author. To measure
+detection on faults nobody picked, the code, thresholds and a schedule
+generator were frozen at the git tag `holdout-lock` (Nov 28, 18:51 IST). The
+schedule was then drawn from public randomness published after that tag:
+[drand](https://drand.love) round 6681390 (19:02 IST), the first round at
+least 10 minutes after the lock. The randomness picked how many windows were
+clean, which fault family each faulty window got, and every loss rate (as low
+as 4%). Verdicts stayed hidden until all 18 windows had run
+(`results/holdout-random/`, analysis in `analysis.json`, protocol in
+`experiment/PREREGISTRATION.md`).
 
-What that means for the numbers above:
+| | Flagged | 95% interval (Clopper-Pearson) |
+|---|---|---|
+| Faulty windows (detection) | **12 of 12** | 73.5% to 100% |
+| Clean windows (false alarms) | **0 of 6** | 0% to 45.9% |
 
-- The thresholds were never tuned. Every run used the defaults in
-  `experiment/thresholds.json`.
-- The faults were written by the person who wrote the checks. Faults chosen
-  by someone else could do better or worse.
-- The 2 of 20 false-alarm rate comes from clean windows, which don't depend on
-  who chose the faults.
+| Slot | Fault drawn | Events the fault removed | Verdict | Checks that fired |
+|---|---|---|---|---|
+| 0, 2, 4, 5, 15, 16 | none | 0 | TRUSTED (all 6) | — |
+| 1 | 5.4% control exposures + 20% treatment conversions | 15 | UNTRUSTED | exposure + conversion reconciliation, A/A |
+| 3 | 27% treatment exposures | 56 | UNTRUSTED | exposure + conversion reconciliation |
+| 6 | collector stops after 48.7% of traffic | 240 | UNTRUSTED | exposure + conversion reconciliation |
+| 7 | 30.3% / 46% conversions, both arms | 38 | UNTRUSTED | conversion reconciliation |
+| 8 | 7.1% treatment non-converter exposures | 14 | UNTRUSTED | exposure reconciliation |
+| 9 | 21.4% / 17.8% exposures, both arms | 79 | UNTRUSTED | exposure + conversion reconciliation |
+| 10 | 10.2% treatment conversions | 5 | UNTRUSTED | conversion reconciliation |
+| 11 | 4% control exposures + 19.8% treatment conversions | 18 | UNTRUSTED | exposure + conversion reconciliation, A/A |
+| 12 | 19.1% control exposures + 8.7% treatment conversions | 36 | UNTRUSTED | sample ratio, exposure + conversion reconciliation |
+| 13 | conversion event renamed (`_v2`) | 0 dropped, all renamed | UNTRUSTED | conversion reconciliation |
+| 14 | 10.7% control conversions | 3 | UNTRUSTED | conversion reconciliation |
+| 17 | 10.6% / 6.8% exposures, both arms | 32 | UNTRUSTED | exposure + conversion reconciliation |
 
-The tooling for a blind test is in the repository, if you want to run one
-against your own faults. Someone else writes a schedule (format:
+The sample-ratio check fired in 1 of the 12 faulty windows; reconciliation
+fired in all 12. The smallest fault caught removed 3 conversion events.
+
+What this does and doesn't show:
+
+- The fault **families** come from our own catalogue (8 of its 9 were drawn;
+  the small-SDK-buffer family wasn't). Randomness chose the parameters, not
+  the kinds of fault. A fault type we never thought of is not covered.
+- 18 windows is a small sample: the intervals above are wide, and a 0 of 6
+  false-alarm count is consistent with the 2 of 20 rate seen in dev.
+- The run was interrupted once by low memory on the host (slot 3, before any
+  verdict) and resumed from that slot with the same seeds; see Deviations in
+  the pre-registration.
+
+Check it yourself: `python scripts/draw_holdout.py check` confirms the saved
+round is the one the lock-time rule picks, re-fetches it from drand and
+compares its randomness with the saved beacon, then redraws the schedule and
+confirms it matches the one that ran.
+`python scripts/analyze_holdout.py results/holdout-random experiment/holdout-random/schedule.json`
+recomputes the tables.
+
+### Run a blind test with your own faults
+
+Someone else writes a schedule (format:
 `experiment/dev-schedule.json`, custom fault specs in `canary/faults.py`),
 then `python scripts/seal.py seal <schedule>` and commits the hash.
 `canary matrix <schedule> --sealed experiment/holdout.sha256` refuses a
@@ -347,9 +387,11 @@ thresholds with the results. The protocol is in `experiment/PREREGISTRATION.md`.
 - Tested only with the Flagsmith-database warehouse on self-hosted 2.294.0,
   which Flagsmith's docs describe as meant for trying out experimentation.
   ClickHouse and Databricks warehouses are untested.
-- At 400 identities per window, only reconciliation fired in our dev runs. The
-  sample-ratio check needs much more traffic to see moderate loss.
-- No blind holdout: every fault tested was written by the verifier's author.
+- At 400 identities per window, the sample-ratio check fired in 1 of 12
+  faulty holdout windows; it needs much more traffic to see moderate loss.
+- The randomized holdout drew parameters at random but fault families from our
+  own catalogue, and ran 18 windows. A teammate-written blind holdout was
+  planned but never ran.
 
 ## Built Nov 26-29, 2026
 

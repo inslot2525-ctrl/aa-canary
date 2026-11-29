@@ -77,7 +77,7 @@ def cmd_init(_args):
               '{"warehouse_type": "postgres", "config": {"source": "flagsmith_database"}} to '
               "/api/v1/environments/<key>/warehouse-connections/")
         return 1
-    print("ready: run `python -m canary window`, then `python -m canary watch --every 15`")
+    print("ready: run `python -m canary window`, then `python -m canary watch --every 60`")
     return 0
 
 

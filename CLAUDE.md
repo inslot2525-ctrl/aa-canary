@@ -71,6 +71,6 @@ python scripts/report.py results/dev-sweep-1
 
 ## Current state
 
-See `docs/TEAM_STATUS.md`. As of Sun Nov 29, 10:30 IST: the software is built and pushed, CI is green, a
-fresh clone passes the offline checks, and the history secret scan is clean. The randomized holdout is
-running; numbers freeze at 12:00 IST. Still to do: the video, making the repo public, the submission.
+See `docs/TEAM_STATUS.md`. As of Sun Nov 29, 11:45 IST: the software is built and pushed, CI is green, a
+fresh clone passes the offline checks, and the history secret scan is clean. The randomized holdout finished:
+12 of 12 faulty windows flagged, 0 of 6 clean (`results/holdout-random/analysis.json`). Numbers are frozen. Still to do: the video, making the repo public, the submission.

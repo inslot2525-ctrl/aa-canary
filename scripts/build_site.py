@@ -75,10 +75,11 @@ def main():
     sections = []
     demos = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((RESULTS / "demo").glob("*.json"))]
     sections.append(demo_section(demos))
-    order = {"holdout": 0, "dev-sweep-1": 1, "dev-clean-20": 2}
+    order = {"holdout-random": 0, "holdout": 0, "dev-sweep-1": 1, "dev-clean-20": 2}
     folders = [p for p in RESULTS.iterdir() if p.is_dir() and (p / "summary.json").exists()]
     for folder in sorted(folders, key=lambda p: (order.get(p.name, 9), p.name)):
-        title = {"holdout": "Holdout (sealed faults, thresholds locked before the run)",
+        title = {"holdout-random": "Randomized blind holdout (schedule drawn from drand after the code was locked)",
+                 "holdout": "Holdout (sealed faults, thresholds locked before the run)",
          "dev-sweep-1": "Dev fault sweep", "dev-clean-20": "Dev clean windows (false-alarm check)"}.get(
             folder.name, f"Dev run: {folder.name}")
         sections.append(matrix_section(title, json.loads((folder / "summary.json").read_text(encoding="utf-8"))))

@@ -1,0 +1,815 @@
+{
+  "protocol": "experiment/PREREGISTRATION.md, Randomized holdout",
+  "schedule": "experiment/holdout-random/schedule.json",
+  "primary": {
+    "detection": {
+      "detected": 12,
+      "faulty_windows": 12,
+      "rate": 1.0,
+      "ci95": [
+        0.7354,
+        1.0
+      ]
+    },
+    "false_alarms": {
+      "flagged": 0,
+      "clean_windows": 6,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.4593
+      ]
+    }
+  },
+  "by_family": {
+    "clean": {
+      "windows": 6,
+      "flagged": 0
+    },
+    "mixed_exposure_and_conversion": {
+      "windows": 3,
+      "flagged": 3
+    },
+    "exposure_loss_one_arm": {
+      "windows": 1,
+      "flagged": 1
+    },
+    "collector_down": {
+      "windows": 1,
+      "flagged": 1
+    },
+    "conversion_loss_both_arms": {
+      "windows": 1,
+      "flagged": 1
+    },
+    "nonconverter_exposure_loss": {
+      "windows": 1,
+      "flagged": 1
+    },
+    "exposure_loss_both_arms": {
+      "windows": 2,
+      "flagged": 2
+    },
+    "conversion_loss_one_arm": {
+      "windows": 2,
+      "flagged": 2
+    },
+    "event_rename": {
+      "windows": 1,
+      "flagged": 1
+    }
+  },
+  "loss_windows_where_the_fault_removed_nothing": [],
+  "rows": [
+    {
+      "slot": 0,
+      "window": "w20261128133238",
+      "family": "clean",
+      "fault": "none",
+      "verdict": "TRUSTED",
+      "failed": [],
+      "events_removed_by_fault": {
+        "exposures": {},
+        "conversions": {}
+      },
+      "events_removed_total": 0,
+      "sdk_dropped_events": 0,
+      "sent": {
+        "exposures": {
+          "treatment": 216,
+          "control": 184
+        },
+        "conversions": {
+          "control": 33,
+          "treatment": 34
+        }
+      },
+      "counted": {
+        "exposures": {
+          "control": 184,
+          "treatment": 216
+        },
+        "conversions": {
+          "control": 33,
+          "treatment": 34
+        }
+      }
+    },
+    {
+      "slot": 1,
+      "window": "w20261128133423",
+      "family": "mixed_exposure_and_conversion",
+      "fault": {
+        "name": "r12_mixed_exposure_and_conversion",
+        "exposure_loss": {
+          "control": 0.054
+        },
+        "conversion_loss": {
+          "treatment": 0.2
+        }
+      },
+      "verdict": "UNTRUSTED",
+      "failed": [
+        "exposure_reconciliation",
+        "conversion_reconciliation",
+        "aa_no_winner"
+      ],
+      "events_removed_by_fault": {
+        "exposures": {
+          "control": 6
+        },
+        "conversions": {
+          "treatment": 9
+        }
+      },
+      "events_removed_total": 15,
+      "sdk_dropped_events": 0,
+      "sent": {
+        "exposures": {
+          "treatment": 191,
+          "control": 209
+        },
+        "conversions": {
+          "control": 47,
+          "treatment": 34
+        }
+      },
+      "counted": {
+        "exposures": {
+          "control": 203,
+          "treatment": 191
+        },
+        "conversions": {
+          "control": 46,
+          "treatment": 25
+        }
+      }
+    },
+    {
+      "slot": 2,
+      "window": "w20261128134144",
+      "family": "clean",
+      "fault": "none",
+      "verdict": "TRUSTED",
+      "failed": [],
+      "events_removed_by_fault": {
+        "exposures": {},
+        "conversions": {}
+      },
+      "events_removed_total": 0,
+      "sdk_dropped_events": 0,
+      "sent": {
+        "exposures": {
+          "control": 193,
+          "treatment": 207
+        },
+        "conversions": {
+          "treatment": 38,
+          "control": 40
+        }
+      },
+      "counted": {
+        "exposures": {
+          "control": 193,
+          "treatment": 207
+        },
+        "conversions": {
+          "control": 40,
+          "treatment": 38
+        }
+      }
+    },
+    {
+      "slot": 3,
+      "window": "w20261129045142",
+      "family": "exposure_loss_one_arm",
+      "fault": {
+        "name": "r10_exposure_loss_one_arm",
+        "exposure_loss": {
+          "treatment": 0.27
+        }
+      },
+      "verdict": "UNTRUSTED",
+      "failed": [
+        "exposure_reconciliation",
+        "conversion_reconciliation"
+      ],
+      "events_removed_by_fault": {
+        "exposures": {
+          "treatment": 56
+        },
+        "conversions": {}
+      },
+      "events_removed_total": 56,
+      "sdk_dropped_events": 0,
+      "sent": {
+        "exposures": {
+          "treatment": 200,
+          "control": 200
+        },
+        "conversions": {
+          "control": 54,
+          "treatment": 37
+        }
+      },
+      "counted": {
+        "exposures": {
+          "control": 200,
+          "treatment": 144
+        },
+        "conversions": {
+          "control": 54,
+          "treatment": 29
+        }
+      }
+    },
+    {
+      "slot": 4,
+      "window": "w20261129045825",
+      "family": "clean",
+      "fault": "none",
+      "verdict": "TRUSTED",
+      "failed": [],
+      "events_removed_by_fault": {
+        "exposures": {},
+        "conversions": {}
+      },
+      "events_removed_total": 0,
+      "sdk_dropped_events": 0,
+      "sent": {
+        "exposures": {
+          "treatment": 200,
+          "control": 200
+        },
+        "conversions": {
+          "control": 40,
+          "treatment": 47
+        }
+      },
+      "counted": {
+        "exposures": {
+          "control": 200,
+          "treatment": 200
+        },
+        "conversions": {
+          "control": 40,
+          "treatment": 47
+        }
+      }
+    },
+    {
+      "slot": 5,
+      "window": "w20261129050000",
+      "family": "clean",
+      "fault": "none",
+      "verdict": "TRUSTED",
+      "failed": [],
+      "events_removed_by_fault": {
+        "exposures": {},
+        "conversions": {}
+      },
+      "events_removed_total": 0,
+      "sdk_dropped_events": 0,
+      "sent": {
+        "exposures": {
+          "control": 188,
+          "treatment": 212
+        },
+        "conversions": {
+          "control": 28,
+          "treatment": 51
+        }
+      },
+      "counted": {
+        "exposures": {
+          "control": 188,
+          "treatment": 212
+        },
+        "conversions": {
+          "control": 28,
+          "treatment": 51
+        }
+      }
+    },
+    {
+      "slot": 6,
+      "window": "w20261129050134",
+      "family": "collector_down",
+      "fault": {
+        "name": "r08_collector_down",
+        "stop_after": 0.487
+      },
+      "verdict": "UNTRUSTED",
+      "failed": [
+        "exposure_reconciliation",
+        "conversion_reconciliation"
+      ],
+      "events_removed_by_fault": {
+        "exposures": {
+          "control": 107,
+          "treatment": 98
+        },
+        "conversions": {
+          "control": 21,
+          "treatment": 14
+        }
+      },
+      "events_removed_total": 240,
+      "sdk_dropped_events": 0,
+      "sent": {
+        "exposures": {
+          "control": 209,
+          "treatment": 191
+        },
+        "conversions": {
+          "treatment": 32,
+          "control": 40
+        }
+      },
+      "counted": {
+        "exposures": {
+          "control": 102,
+          "treatment": 93
+        },
+        "conversions": {
+          "control": 19,
+          "treatment": 18
+        }
+      }
+    },
+    {
+      "slot": 7,
+      "window": "w20261129050815",
+      "family": "conversion_loss_both_arms",
+      "fault": {
+        "name": "r14_conversion_loss_both_arms",
+        "conversion_loss": {
+          "control": 0.303,
+          "treatment": 0.46
+        }
+      },
+      "verdict": "UNTRUSTED",
+      "failed": [
+        "conversion_reconciliation"
+      ],
+      "events_removed_by_fault": {
+        "exposures": {},
+        "conversions": {
+          "control": 19,
+          "treatment": 19
+        }
+      },
+      "events_removed_total": 38,
+      "sdk_dropped_events": 0,
+      "sent": {
+        "exposures": {
+          "treatment": 198,
+          "control": 202
+        },
+        "conversions": {
+          "treatment": 40,
+          "control": 40
+        }
+      },
+      "counted": {
+        "exposures": {
+          "control": 202,
+          "treatment": 198
+        },
+        "conversions": {
+          "control": 21,
+          "treatment": 21
+        }
+      }
+    },
+    {
+      "slot": 8,
+      "window": "w20261129050952",
+      "family": "nonconverter_exposure_loss",
+      "fault": {
+        "name": "r07_nonconverter_exposure_loss",
+        "exposure_loss": {
+          "treatment": 0.071
+        },
+        "loss_only_nonconverters": true
+      },
+      "verdict": "UNTRUSTED",
+      "failed": [
+        "exposure_reconciliation"
+      ],
+      "events_removed_by_fault": {
+        "exposures": {
+          "treatment": 14
+        },
+        "conversions": {}
+      },
+      "events_removed_total": 14,
+      "sdk_dropped_events": 0,
+      "sent": {
+        "exposures": {
+          "treatment": 199,
+          "control": 201
+        },
+        "conversions": {
+          "treatment": 44,
+          "control": 35
+        }
+      },
+      "counted": {
+        "exposures": {
+          "control": 201,
+          "treatment": 185
+        },
+        "conversions": {
+          "control": 35,
+          "treatment": 44
+        }
+      }
+    },
+    {
+      "slot": 9,
+      "window": "w20261129051635",
+      "family": "exposure_loss_both_arms",
+      "fault": {
+        "name": "r16_exposure_loss_both_arms",
+        "exposure_loss": {
+          "control": 0.214,
+          "treatment": 0.178
+        }
+      },
+      "verdict": "UNTRUSTED",
+      "failed": [
+        "exposure_reconciliation",
+        "conversion_reconciliation"
+      ],
+      "events_removed_by_fault": {
+        "exposures": {
+          "treatment": 41,
+          "control": 38
+        },
+        "conversions": {}
+      },
+      "events_removed_total": 79,
+      "sdk_dropped_events": 0,
+      "sent": {
+        "exposures": {
+          "control": 196,
+          "treatment": 204
+        },
+        "conversions": {
+          "control": 44,
+          "treatment": 45
+        }
+      },
+      "counted": {
+        "exposures": {
+          "control": 158,
+          "treatment": 163
+        },
+        "conversions": {
+          "control": 33,
+          "treatment": 37
+        }
+      }
+    },
+    {
+      "slot": 10,
+      "window": "w20261129052319",
+      "family": "conversion_loss_one_arm",
+      "fault": {
+        "name": "r17_conversion_loss_one_arm",
+        "conversion_loss": {
+          "treatment": 0.102
+        }
+      },
+      "verdict": "UNTRUSTED",
+      "failed": [
+        "conversion_reconciliation"
+      ],
+      "events_removed_by_fault": {
+        "exposures": {},
+        "conversions": {
+          "treatment": 5
+        }
+      },
+      "events_removed_total": 5,
+      "sdk_dropped_events": 0,
+      "sent": {
+        "exposures": {
+          "treatment": 197,
+          "control": 203
+        },
+        "conversions": {
+          "treatment": 46,
+          "control": 46
+        }
+      },
+      "counted": {
+        "exposures": {
+          "control": 203,
+          "treatment": 197
+        },
+        "conversions": {
+          "control": 46,
+          "treatment": 41
+        }
+      }
+    },
+    {
+      "slot": 11,
+      "window": "w20261129052456",
+      "family": "mixed_exposure_and_conversion",
+      "fault": {
+        "name": "r15_mixed_exposure_and_conversion",
+        "exposure_loss": {
+          "control": 0.04
+        },
+        "conversion_loss": {
+          "treatment": 0.198
+        }
+      },
+      "verdict": "UNTRUSTED",
+      "failed": [
+        "exposure_reconciliation",
+        "conversion_reconciliation",
+        "aa_no_winner"
+      ],
+      "events_removed_by_fault": {
+        "exposures": {
+          "control": 8
+        },
+        "conversions": {
+          "treatment": 10
+        }
+      },
+      "events_removed_total": 18,
+      "sdk_dropped_events": 0,
+      "sent": {
+        "exposures": {
+          "treatment": 202,
+          "control": 198
+        },
+        "conversions": {
+          "control": 48,
+          "treatment": 39
+        }
+      },
+      "counted": {
+        "exposures": {
+          "control": 190,
+          "treatment": 202
+        },
+        "conversions": {
+          "control": 47,
+          "treatment": 29
+        }
+      }
+    },
+    {
+      "slot": 12,
+      "window": "w20261129053139",
+      "family": "mixed_exposure_and_conversion",
+      "fault": {
+        "name": "r09_mixed_exposure_and_conversion",
+        "exposure_loss": {
+          "control": 0.191
+        },
+        "conversion_loss": {
+          "treatment": 0.087
+        }
+      },
+      "verdict": "UNTRUSTED",
+      "failed": [
+        "sample_ratio",
+        "exposure_reconciliation",
+        "conversion_reconciliation"
+      ],
+      "events_removed_by_fault": {
+        "exposures": {
+          "control": 32
+        },
+        "conversions": {
+          "treatment": 4
+        }
+      },
+      "events_removed_total": 36,
+      "sdk_dropped_events": 0,
+      "sent": {
+        "exposures": {
+          "treatment": 217,
+          "control": 183
+        },
+        "conversions": {
+          "control": 35,
+          "treatment": 49
+        }
+      },
+      "counted": {
+        "exposures": {
+          "control": 151,
+          "treatment": 217
+        },
+        "conversions": {
+          "control": 26,
+          "treatment": 45
+        }
+      }
+    },
+    {
+      "slot": 13,
+      "window": "w20261129053820",
+      "family": "event_rename",
+      "fault": {
+        "name": "r06_event_rename",
+        "event_suffix": "_v2"
+      },
+      "verdict": "UNTRUSTED",
+      "failed": [
+        "conversion_reconciliation"
+      ],
+      "events_removed_by_fault": {
+        "exposures": {},
+        "conversions": {}
+      },
+      "events_removed_total": 0,
+      "sdk_dropped_events": 0,
+      "sent": {
+        "exposures": {
+          "control": 202,
+          "treatment": 198
+        },
+        "conversions": {
+          "control": 38,
+          "treatment": 34
+        }
+      },
+      "counted": {
+        "exposures": {
+          "control": 202,
+          "treatment": 198
+        },
+        "conversions": {
+          "control": 0,
+          "treatment": 0
+        }
+      }
+    },
+    {
+      "slot": 14,
+      "window": "w20261129053957",
+      "family": "conversion_loss_one_arm",
+      "fault": {
+        "name": "r11_conversion_loss_one_arm",
+        "conversion_loss": {
+          "control": 0.107
+        }
+      },
+      "verdict": "UNTRUSTED",
+      "failed": [
+        "conversion_reconciliation"
+      ],
+      "events_removed_by_fault": {
+        "exposures": {},
+        "conversions": {
+          "control": 3
+        }
+      },
+      "events_removed_total": 3,
+      "sdk_dropped_events": 0,
+      "sent": {
+        "exposures": {
+          "treatment": 203,
+          "control": 197
+        },
+        "conversions": {
+          "treatment": 46,
+          "control": 37
+        }
+      },
+      "counted": {
+        "exposures": {
+          "control": 197,
+          "treatment": 203
+        },
+        "conversions": {
+          "control": 34,
+          "treatment": 46
+        }
+      }
+    },
+    {
+      "slot": 15,
+      "window": "w20261129054136",
+      "family": "clean",
+      "fault": "none",
+      "verdict": "TRUSTED",
+      "failed": [],
+      "events_removed_by_fault": {
+        "exposures": {},
+        "conversions": {}
+      },
+      "events_removed_total": 0,
+      "sdk_dropped_events": 0,
+      "sent": {
+        "exposures": {
+          "treatment": 180,
+          "control": 220
+        },
+        "conversions": {
+          "control": 46,
+          "treatment": 29
+        }
+      },
+      "counted": {
+        "exposures": {
+          "control": 220,
+          "treatment": 180
+        },
+        "conversions": {
+          "control": 46,
+          "treatment": 29
+        }
+      }
+    },
+    {
+      "slot": 16,
+      "window": "w20261129054314",
+      "family": "clean",
+      "fault": "none",
+      "verdict": "TRUSTED",
+      "failed": [],
+      "events_removed_by_fault": {
+        "exposures": {},
+        "conversions": {}
+      },
+      "events_removed_total": 0,
+      "sdk_dropped_events": 0,
+      "sent": {
+        "exposures": {
+          "control": 191,
+          "treatment": 209
+        },
+        "conversions": {
+          "control": 37,
+          "treatment": 46
+        }
+      },
+      "counted": {
+        "exposures": {
+          "control": 191,
+          "treatment": 209
+        },
+        "conversions": {
+          "control": 37,
+          "treatment": 46
+        }
+      }
+    },
+    {
+      "slot": 17,
+      "window": "w20261129054452",
+      "family": "exposure_loss_both_arms",
+      "fault": {
+        "name": "r13_exposure_loss_both_arms",
+        "exposure_loss": {
+          "control": 0.106,
+          "treatment": 0.068
+        }
+      },
+      "verdict": "UNTRUSTED",
+      "failed": [
+        "exposure_reconciliation",
+        "conversion_reconciliation"
+      ],
+      "events_removed_by_fault": {
+        "exposures": {
+          "treatment": 15,
+          "control": 17
+        },
+        "conversions": {}
+      },
+      "events_removed_total": 32,
+      "sdk_dropped_events": 0,
+      "sent": {
+        "exposures": {
+          "control": 185,
+          "treatment": 215
+        },
+        "conversions": {
+          "treatment": 50,
+          "control": 27
+        }
+      },
+      "counted": {
+        "exposures": {
+          "control": 168,
+          "treatment": 200
+        },
+        "conversions": {
+          "control": 24,
+          "treatment": 49
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schedule_sha256": "021cc8ec686f006e4ba52461a2490abaee85742a2530f1c744ef6a240026facf",
+  "sealed": false,
+  "code_commit": "4a41a92a36676d218794f65876c0a51dd13bafc2",
+  "thresholds": {
+    "srm_alpha": 0.001,
+    "exposure_loss_tolerance": 0.02,
+    "conversion_loss_tolerance": 0.02,
+    "over_tolerance": 0.0,
+    "aa_chance_to_win_low": 0.01,
+    "aa_chance_to_win_high": 0.99,
+    "verdict_max_age_minutes": 90,
+    "confirm_statistical_failures": false,
+    "srm_min_identities": 100,
+    "winner_chance_to_win": 0.95,
+    "min_identities_per_arm": 50,
+    "min_conversions_per_arm": 5,
+    "_status": "DRAFT. Om reviews and co-signs before the holdout lock. Do not change after the lock."
+  }
+}

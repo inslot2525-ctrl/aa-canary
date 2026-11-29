@@ -70,10 +70,10 @@ under 5 MB, and add it under the README title.
 | 4. *Try to ship the winner* (1:05-1:25) | `canary status` RED, dashboard flag OFF, `ship` REFUSED | "The verdict lives in a Flagsmith flag, so any deploy script or our GitHub Action can read it. We try to ship the winner, and the gate refuses." |
 | 5. *Fix the pipeline* and *The old experiment still can't ship* (1:25-1:50) | Window TRUSTED, status GREEN, `ship` REFUSED | "Fix the pipeline and the canary turns green. But the old experiment still can't ship: it was collecting data while the pipeline was broken. That data is damaged, so the experiment has to be rerun." |
 | 6. *Rerun it on the fixed pipeline* (1:50-2:05) | demo_shop output | "Rerun on the fixed pipeline, the same button shows no winner. The 99% came from the pipeline, not the button." |
-| 7. Results page, then README top (2:05-2:30) | `site/index.html`, README | "We tested it on seven kinds of pipeline fault and twenty clean runs: every fault caught, two false alarms. Every number is in the repo. aa-canary: don't ship a winner your pipeline made up." |
+| 7. Results page, then README top (2:05-2:30) | `site/index.html`, README | "Then a blind test: we locked the code, and public randomness picked the faults afterwards. Twelve faulty runs, all twelve caught, and no false alarms in six clean ones. It's a small sample, and every number is in the repo. aa-canary: don't ship a winner your pipeline made up." |
 
-The holdout didn't run (no `prereg-lock` tag by the Saturday cutoff), so scene 7 has no holdout line.
-Don't mention a holdout in the video.
+Scene 7 numbers come from `results/holdout-random/analysis.json` (12 of 12 faulty flagged, 0 of 6 clean flagged).
+Show the holdout table on the results page. Don't call it "proof", and don't mention the teammate holdout (it never ran).
 
 Rules for the video
 - Every number on screen must exist in `results/`.

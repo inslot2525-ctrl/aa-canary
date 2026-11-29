@@ -34,7 +34,7 @@ All commands are in [`RUNBOOK.md`](RUNBOOK.md).
 | Flagsmith's docs | Their A/A guide says one clean A/A run "does not buy you permanent trust". The canary runs continuously. Their docs suggest `max_buffer_items=1` for short scripts; under rapid traffic it lost all 74 conversions in our test (`docs/FLAGSMITH_NOTES.md`). |
 | Competitors | About 11 entries do "don't ship a bad experiment". None counts what was sent. See the scan in the team chat. |
 
-> **13:15 update: the holdout is dropped.** No `prereg-lock` tag reached GitHub by the cutoff. The README,
+> **13:15 update: the teammate holdout is dropped** (replaced by the randomized holdout, see Sunday). No `prereg-lock` tag reached GitHub by the cutoff. The README,
 > pre-registration and video script now say plainly that it didn't run. **Om: don't push a holdout hash or tag
 > now**; a late one can't be checked as blind. Everything below that mentions the holdout is cancelled.
 
@@ -58,7 +58,7 @@ The holdout was dropped at 13:15 (no tag by the cutoff), as planned. Video and s
   About box (website field). The description and topics are already set.
 - Sunday morning, after the last change: tag a release `v1.0.0` with a two-line note, so the repo reads as finished.
 
-## Sunday Nov 29 (updated 10:40 IST)
+## Sunday Nov 29 (updated 11:45 IST)
 
 **Done since Saturday evening:** randomized blind holdout locked (tag `holdout-lock`) and drawn from public
 randomness (drand round 6681390); sensitivity curve in the README; plain-English verdict in the flag;
@@ -67,7 +67,7 @@ history secret scan and CI all pass.
 
 | Time | Who | What |
 |---|---|---|
-| Now-11:50 | Claude | Holdout finishes in the background; then analysis, README, results page |
+| Done 11:45 | Claude | Holdout finished: **12 of 12 faulty windows flagged, 0 of 6 clean** (`results/holdout-random/`). README, results page, pre-registration Deviations updated |
 | **12:00** | | **Numbers frozen.** Nothing in `results/` changes after this |
 | 12:00-13:00 | Aditya | Record the video (`docs/DEMO.md`): OBS split view, voice-over |
 | 13:00-13:30 | Aditya | **Make the repo public**, turn on Pages from `/site`, check everything logged out |
@@ -76,7 +76,7 @@ history secret scan and CI all pass.
 
 ## Rules we keep
 
-- Don't claim any holdout result. The README says it didn't run.
+- The only holdout result is the randomized one (`results/holdout-random/`). The teammate holdout never ran; never claim a result for it.
 - Every number in the README and video exists in `results/`. Say "no fault detected in the tested paths", never "proves".
 - Never commit `.env*` files. If a secret leaks, rotate it and don't rewrite history.
 - Credit Flagsmith draft PR #8798 for the SRM issue. Don't present `srm_p_value: null` as our discovery.
