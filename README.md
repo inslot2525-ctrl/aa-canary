@@ -22,8 +22,8 @@ refuses the rollout (`results/demo/`, `results/dev-sweep-1/`).
 
 ## What it is
 
-A permanent A/A experiment on self-hosted Flagsmith. Every few minutes it sends
-known identities through the same SDK and pipeline as your real experiments,
+A permanent A/A experiment on self-hosted Flagsmith. On a schedule (hourly by
+default) it sends known identities through the same SDK and pipeline as your real experiments,
 keeps a ledger of what it sent, and checks what Flagsmith counted:
 
 - **sent vs counted, per arm:** exposures and conversions (catches loss that
@@ -145,9 +145,11 @@ It is off by default, and every number on this page was measured with it off.
 **What running it costs.** Each window sends 400 identities, and each one is a
 single Flagsmith identity request; Flagsmith's usage data doesn't list the
 conversion events (`results/flagsmith-checks/api-usage.json`). This instance's
-subscription metadata reports an allowance of 50,000 API calls a month; we
-haven't tested what happens past it. The false-alarm rate below is the observed
-2 of 20, a small sample (95% interval about 1% to 32%).
+subscription metadata reports an allowance of 50,000 API calls a month. In the
+2.294.0 source, self-hosted Flagsmith only restricts an organisation over its
+allowance when `ENABLE_API_USAGE_ALERTING` is on, which is off by default; we
+haven't run past the limit to confirm. The false reds in the table use the
+observed 2 of 20, a small sample (95% interval about 1% to 32%).
 
 | Window every | Identity requests a day | A month | False reds a day at 2 in 20 |
 |---|---:|---:|---:|
