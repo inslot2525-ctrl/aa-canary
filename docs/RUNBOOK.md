@@ -30,6 +30,12 @@ A window uses about 450 calls. If the limit is ever enforced and the stack stops
 
 ## 1. Holdout (the main result)
 
+> **Replaced.** This teammate-written holdout never ran. The holdout that did run is the randomized one in
+> `experiment/PREREGISTRATION.md` ("Randomized holdout"): locked at tag `holdout-lock`, schedule drawn from
+> drand round 6681390, verify with `python scripts/draw_holdout.py check`, analyse with
+> `python scripts/analyze_holdout.py results/holdout-random experiment/holdout-random/schedule.json`.
+> The steps below are kept for anyone who wants a teammate-written holdout of their own.
+
 Only the holdout author sees the schedule before the run. The builder never sees it.
 
 1. **Write** `holdout-schedule.json` **outside the repo folder**: 12-16 windows, about a third clean

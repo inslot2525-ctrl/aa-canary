@@ -58,13 +58,21 @@ The holdout was dropped at 13:15 (no tag by the cutoff), as planned. Video and s
   About box (website field). The description and topics are already set.
 - Sunday morning, after the last change: tag a release `v1.0.0` with a two-line note, so the repo reads as finished.
 
-## Sunday Nov 29
+## Sunday Nov 29 (updated 10:40 IST)
 
-| Time | Both |
-|---|---|
-| 08:00-12:00 | Broken links only. Final video only if it's clearly better |
-| 13:30-14:30 | **Submit** (repo URL, video URL, Track 03, both members), and screenshot the confirmation |
-| Until 20:00 | Standby |
+**Done since Saturday evening:** randomized blind holdout locked (tag `holdout-lock`) and drawn from public
+randomness (drand round 6681390); sensitivity curve in the README; plain-English verdict in the flag;
+`canary replay`; webhook alerts tested; Flagsmith CLI gate tested; measured running cost. Fresh-clone check,
+history secret scan and CI all pass.
+
+| Time | Who | What |
+|---|---|---|
+| Now-11:50 | Claude | Holdout finishes in the background; then analysis, README, results page |
+| **12:00** | | **Numbers frozen.** Nothing in `results/` changes after this |
+| 12:00-13:00 | Aditya | Record the video (`docs/DEMO.md`): OBS split view, voice-over |
+| 13:00-13:30 | Aditya | **Make the repo public**, turn on Pages from `/site`, check everything logged out |
+| 13:30-14:30 | Both | **Submit** (repo URL, video URL, Track 03, both members), screenshot the confirmation |
+| Until 20:00 | Both | Standby. No changes to `results/` |
 
 ## Rules we keep
 
