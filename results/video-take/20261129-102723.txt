@@ -1,0 +1,98 @@
+
+===================================================================
+  Demo Shop tests a new checkout button. The button does nothing.
+===================================================================
+
+==============================================================================
+  Every check on the experiment's own numbers passes, even Flagsmith's rule for a winner
+==============================================================================
+$ python -m canary verify --experiment 40 --winner treatment --no-gate
+Experiment 40: New checkout button (1126182618)
+  Flagsmith says: treatment 99.3% chance to win; conversions counted {'control': 71, 'treatment': 116}
+  PASS  results computed (2000 identities, as of 2026-11-26T18:30:12.523394Z)
+  PASS  split {'control': 972, 'treatment': 1028} vs declared {'treatment': 50.0, 'control': 50.0}: p = 0.21 (Flagsmith's own value: None)
+  Experiment checks: all pass
+  Winner rule for 'treatment' (Flagsmith's >95% and 50/5 floor, plus interval clear of zero): met
+
+============================================================================
+  aa-canary: an A/A test through the same pipeline, counting what was sent
+============================================================================
+$ python -m canary window --fault conversion_loss
+window w20261129101953: creating A/A experiment aa_canary_w20261129101953
+window w20261129101953: sending 400 known identities
+  sent 100/400 identities (8s)
+  sent 200/400 identities (16s)
+  sent 300/400 identities (23s)
+  sent 400/400 identities (31s)
+window w20261129101953: sent {'treatment': 203, 'control': 197} exposures, {'treatment': 28, 'control': 32} conversions
+  results attempt 1: 400 identities counted (sent 400)
+window w20261129101953: trust flag updated
+verdict: UNTRUSTED (failed: conversion_reconciliation)
+$ python -m canary status
+RED    canary verdict UNTRUSTED: conversion_reconciliation
+       UNTRUSTED: control conversions: 32 sent, 22 counted (-31%). Don't ship experiment winners until it is green.
+
+==========================
+  Try to ship the winner
+==========================
+$ python -m canary ship --experiment 40 --winner treatment --dry-run
+canary: canary verdict UNTRUSTED: conversion_reconciliation
+experiment 40: declared {'treatment': 50.0, 'control': 50.0}, counted {'control': 972, 'treatment': 1028}, our SRM p=0.21049770005533763, Flagsmith SRM p=None
+REFUSED: canary verdict UNTRUSTED: conversion_reconciliation; experiment 40 started 2026-11-26T18:26:19.589856Z and was collecting data while the canary was red (last red 2026-11-29T10:21:30+00:00); rerun it
+
+============================================
+  Fix the pipeline. The canary goes green.
+============================================
+$ python -m canary window
+window w20261129102145: creating A/A experiment aa_canary_w20261129102145
+window w20261129102145: sending 400 known identities
+  sent 100/400 identities (8s)
+  sent 200/400 identities (16s)
+  sent 300/400 identities (23s)
+  sent 400/400 identities (31s)
+window w20261129102145: sent {'control': 207, 'treatment': 193} exposures, {'control': 31, 'treatment': 29} conversions
+  results attempt 1: 400 identities counted (sent 400)
+window w20261129102145: trust flag updated
+verdict: TRUSTED
+$ python -m canary status
+GREEN  canary verdict TRUSTED (0 min old, window w20261129102145)
+
+==============================================================================
+  The old experiment still can't ship: it collected data while the pipeline was broken
+==============================================================================
+$ python -m canary ship --experiment 40 --winner treatment --dry-run
+canary: canary verdict TRUSTED (0 min old, window w20261129102145)
+experiment 40: declared {'treatment': 50.0, 'control': 50.0}, counted {'control': 972, 'treatment': 1028}, our SRM p=0.21049770005533763, Flagsmith SRM p=None
+REFUSED: experiment 40 started 2026-11-26T18:26:19.589856Z and was collecting data while the canary was red (last red 2026-11-29T10:21:30+00:00); rerun it
+
+==================================
+  Rerun it on the fixed pipeline
+==================================
+$ python scripts/demo_shop.py --n 2000 --seed 22
+experiment 122: checkout_button_1129102337
+  sent 100/2000 identities (9s)
+  sent 200/2000 identities (17s)
+  sent 300/2000 identities (24s)
+  sent 400/2000 identities (32s)
+  sent 500/2000 identities (40s)
+  sent 600/2000 identities (47s)
+  sent 700/2000 identities (55s)
+  sent 800/2000 identities (64s)
+  sent 900/2000 identities (71s)
+  sent 1000/2000 identities (79s)
+  sent 1100/2000 identities (87s)
+  sent 1200/2000 identities (94s)
+  sent 1300/2000 identities (102s)
+  sent 1400/2000 identities (110s)
+  sent 1500/2000 identities (118s)
+  sent 1600/2000 identities (126s)
+  sent 1700/2000 identities (134s)
+  sent 1800/2000 identities (142s)
+  sent 1900/2000 identities (150s)
+  sent 2000/2000 identities (157s)
+sent {'control': 1004, 'treatment': 996} exposures, {'treatment': 102, 'control': 99} conversions
+  results attempt 1: 2000 identities counted
+Flagsmith counted {'control': 1004, 'treatment': 996}, conversions {'control': 99, 'treatment': 102}
+Flagsmith chance that treatment wins: 0.6093
+Flagsmith srm_p_value: None
+next: python -m canary ship --experiment 122 --winner treatment --dry-run
