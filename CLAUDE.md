@@ -34,9 +34,10 @@ healthy split (p = 0.21) that only reconciliation catches (`results/demo/`, `doc
 | `canary/window.py` | One window end to end, optional confirmation window, writes `results/<run>/w*.json` |
 | `canary/trust.py` | Publish and read the trust flag (fail closed), `last_untrusted_at` taint rule |
 | `canary/ship.py` | Gate and ship: Pause, set the winner to 100%, check 20 new identities, End |
-| `canary/__main__.py` | CLI: init, window, watch, matrix (with `--sealed`), verify, status, ship, faults |
-| `scripts/` | bootstrap, make_env, demo_shop, demo_video, report, build_site, make_figures, seal, check_rollout_order, secret_scan |
-| `experiment/` | Pre-registration, thresholds, dev schedules, holdout hash |
+| `canary/__main__.py` | CLI: init, window, watch, matrix (with `--sealed`), verify, status, ship, faults, replay |
+| `canary/replay.py` | The 99.3% fake win from saved results, through the real checks, no Flagsmith needed |
+| `scripts/` | bootstrap, make_env, demo_shop, demo_video, report, build_site, make_figures, seal, check_rollout_order, secret_scan, draw_holdout (randomized holdout from drand), analyze_holdout, sensitivity + make_sensitivity_figure |
+| `experiment/` | Pre-registration, thresholds, dev schedules, `holdout-random/` (drand beacon + drawn schedule) |
 | `results/` | Every number we cite. Never edit by hand |
 
 ## Commands
@@ -54,10 +55,10 @@ python scripts/report.py results/dev-sweep-1
    (`git config core.hooksPath .githooks`) blocks most mistakes. If a key leaks, rotate it; don't rewrite history.
 2. **Numbers:** every number in the README, the results page or the video must come from a file in `results/`.
    Regenerate the page with `scripts/build_site.py` and figures with `scripts/make_figures.py`; never type numbers in.
-3. **Holdout blinding:** the holdout schedule is written only by its author (Om). Before the `prereg-lock`
-   tag is on GitHub, nobody else (and no assistant in anyone else's session) reads it. After the lock, the
-   thresholds (`experiment/thresholds.json`) and the verifier (`canary/verify.py`, `canary/stats.py`,
-   `canary/window.py`) must not change. Any change goes under "Deviations" in the pre-registration.
+3. **Holdout integrity:** the holdout that ran is the randomized one (tag `holdout-lock`, drand round
+   6681390, `experiment/PREREGISTRATION.md`). Its results in `results/holdout-random/` are never edited or
+   rerun selectively. The teammate-written holdout (`prereg-lock`) never ran; never claim a result for it.
+   Any change to thresholds or the verifier after the lock goes under "Deviations" in the pre-registration.
 4. **Claims:** say "no fault detected in the tested paths", never "proves the data is correct". Say "synthetic,
    labelled traffic". Never say "first" or "only". Credit Flagsmith draft PR #8798 for the SRM-on-rollout issue,
    and don't present `srm_p_value: null` as our discovery (other teams found it too).
@@ -70,6 +71,6 @@ python scripts/report.py results/dev-sweep-1
 
 ## Current state
 
-See `docs/TEAM_STATUS.md`. As of Sat Nov 28, 13:20 IST: the software is built. The sealed holdout was
-dropped (no `prereg-lock` tag by the cutoff) and the README says so; never claim a holdout result. The
-video, the public repo and the submission are still to do.
+See `docs/TEAM_STATUS.md`. As of Sun Nov 29, 10:30 IST: the software is built and pushed, CI is green, a
+fresh clone passes the offline checks, and the history secret scan is clean. The randomized holdout is
+running; numbers freeze at 12:00 IST. Still to do: the video, making the repo public, the submission.
